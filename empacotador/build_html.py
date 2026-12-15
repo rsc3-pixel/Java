@@ -20,9 +20,12 @@ MODULOS = [
     ("Módulo 5", "Java Moderno (8+)", "modulo5"),
     ("Módulo 6", "Spring Boot", "modulo6"),
     ("Módulo 7", "Revisão: Prova de POO", "modulo7"),
+    ("Módulo 8", "Revisão: 2ª Prova de POO", "modulo8"),
 ]
 
 PARTES = [
+    # So o modulo 8 tem passo a passo; nos outros o arquivo nao existe e e pulado.
+    ("passo_a_passo.md", "Passo a passo", "book"),
     ("teoria.md", "Teoria", "book"),
     ("lista_exercicios.md", "Exercícios", "pencil"),
     ("lista_exercicios_prep.md", "Simulado", "check"),
@@ -529,7 +532,7 @@ def construir():
             corpo, indice = markdown(ler(caminho), ident)
             secoes.append((ident, f"{rotulo}: {nome_parte}", corpo))
             filhos.append({"id": ident, "t": nome_parte, "icone": icone,
-                           "sub": [x for x in indice if x["n"] == 2][:14]})
+                           "sub": [x for x in indice if x["n"] == 2][:20]})
 
         # O modulo 6 e um projeto Maven; os demais tem .java soltos.
         if pasta == "modulo6":

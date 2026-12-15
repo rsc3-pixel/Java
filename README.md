@@ -1,6 +1,6 @@
 # ☕ Curso de Java: do básico ao Spring Boot
 
-Repositório de estudos de Java estruturado em 6 módulos progressivos, do primeiro `System.out.println` até uma API REST funcional com Spring Boot e banco de dados, mais um módulo extra de revisão para a prova de POO da CESAR School.
+Repositório de estudos de Java estruturado em 6 módulos progressivos, do primeiro `System.out.println` até uma API REST funcional com Spring Boot e banco de dados, mais dois módulos extras de revisão para as provas de POO da CESAR School.
 
 **➡️ Comece pelo [roadmap.md](./roadmap.md), que é o índice completo do curso.**
 
@@ -17,6 +17,7 @@ Repositório de estudos de Java estruturado em 6 módulos progressivos, do prime
 | [5](./modulo5/) | Java Moderno | generics, lambdas, Streams, `Optional`, `java.time` |
 | [6](./modulo6/) | Spring Boot | Maven, JDBC, JPA, arquitetura em camadas, API REST |
 | [7](./modulo7/) | Revisão: Prova de POO | as listas do professor, um simulado no estilo da prova do período passado e o mapa de onde estudar cada assunto |
+| [8](./modulo8/) | Revisão: 2ª Prova de POO | exceções, threads, o Spring do cadastro de clientes, a 4ª lista, a prova do período passado resolvida e um simulado de 48 questões |
 
 Cada módulo contém teoria explicada, dois exemplos comentados linha a linha, dois desafios guiados para você completar, uma lista de 50 exercícios de implementação e um simulado de 50 questões com gabarito comentado.
 
