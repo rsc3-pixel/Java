@@ -82,7 +82,7 @@ System.out.println(Arrays.toString(a));
 
 ### 11. Qual é a forma recomendada de declarar uma lista?
 *   a) `ArrayList<String> l = new ArrayList<>();`
-*   b) `List<String> l = new ArrayList<>();` — declarar pela interface facilita trocar a implementação.
+*   b) `List<String> l = new ArrayList<>();`: declarar pela interface facilita trocar a implementação.
 *   c) `List l = new List();`
 *   d) `Collection<String> l = new List<>();`
 

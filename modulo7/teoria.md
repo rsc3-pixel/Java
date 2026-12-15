@@ -1,369 +1,609 @@
-# Módulo 7: Revisão para a Prova de POO (CESAR School)
+# Módulo 7: Revisão da 1ª prova de POO, um passo de cada vez
 
-Este módulo não ensina matéria nova. Ele existe por um motivo só: a primeira prova de POO do prof. Maurício Braga. Os módulos 2, 3, 5 e 6 já cobrem quase todo o conteúdo dos slides, mas alguns pontos ficaram de fora ou apareceram de passagem. Eles estão aqui, com foco no jeito que o professor cobra.
+Este módulo junta a matéria da **1ª prova de POO** (prof. Maurício Braga) e treina **o jeito que o professor cobra**: verdadeiro ou falso, "o que será impresso", "qual linha compila" e uma classe discursiva.
 
 > [!IMPORTANT]
-> **Sobre a "prova" citada neste módulo:** é a prova **do período passado**, repassada por outros alunos. Ela serve para mostrar o **estilo** do professor (verdadeiro ou falso, "o que será impresso", "qual atribuição compila", uma classe discursiva), **não** o conteúdo da prova deste período. As questões novas vão ser outras, e temas que não apareceram nela (classes abstratas, interfaces, `final`, `equals`, Spring) podem cair agora. Por isso eles também estão aqui, nas seções 11 a 13.
+> **Antes deste módulo, faça o [Módulo 2](../modulo2/teoria.md).** Ele ensina classe, construtor, encapsulamento, herança e polimorfismo do zero. Aqui a gente **aprofunda** o que o professor cobra e que o Módulo 2 só mostrou de passagem.
 
-> [!TIP]
-> Ordem sugerida para a véspera: leia a seção 1 (o mapa), estude as seções 4, 5 e 6 (o raciocínio que o estilo do professor mais exige), depois as seções 11 a 13, rode o [Exemplo 1](../modulo7/Exemplo1.java) **tentando prever a saída antes**, e termine com o [Simulado](../modulo7/lista_exercicios_prep.md).
+> [!NOTE]
+> A prova citada nos passos é a **do período passado**, repassada por outros alunos. Ela mostra o **estilo** do professor, não as questões que vão cair. Use para treinar o raciocínio.
+
+O formato é o mesmo dos outros módulos: **uma ideia**, **código numerado**, **o dedo**, **a regra** e **sua vez** (tente no papel antes de abrir a resposta).
 
 ---
 
-## 1. O mapa: conteúdo do professor → onde estudar no curso
+## Passo 0: O mapa (o que estudar e onde)
 
-| Slide / lista do professor | Onde está no curso | Prioridade |
+| Assunto do professor | Onde aprender | Onde aprofundar |
 | :--- | :--- | :--- |
-| Classes e objetos, construtores, `this` | [Módulo 2](../modulo2/teoria.md), seções 1 a 3 | Alta |
-| Abstração, encapsulamento, modificadores, get/set | [Módulo 2](../modulo2/teoria.md), seção 4 | Alta |
-| `static` e `final` | [Módulo 2](../modulo2/teoria.md), seção 5 + seções 7 e 12 deste módulo | Média |
-| Pacotes e a regra da URL | **Seção 2 deste módulo** | Alta (a discursiva do período passado cobrou) |
-| Herança, `super`, construtores na herança | [Módulo 2](../modulo2/teoria.md), seção 6 + seção 3 deste módulo | Alta |
-| Sobrecarga de métodos | [Módulo 1](../modulo1/teoria.md), seção 9 + seção 4 deste módulo | Alta |
-| Sobrescrita e polimorfismo | [Módulo 2](../modulo2/teoria.md), seção 7 + **seções 5 e 6 deste módulo** | **Máxima** |
-| Classes abstratas e interfaces | [Módulo 2](../modulo2/teoria.md), seções 8 e 9 + **seção 11 deste módulo** | Alta |
-| `toString`, `equals`, `hashCode` | [Módulo 3](../modulo3/teoria.md), seção 7 + seções 8 e 12 deste módulo | Média |
-| Anotações (`@Override`, `@Deprecated`, criar a sua) | **Seção 9 deste módulo** | Média |
-| Generics (`Repositorio<T>`, `Caixa<T>`, `Par<K,V>`) | [Módulo 5](../modulo5/teoria.md), seção 1 + [Módulo 3](../modulo3/teoria.md), seção 3 | Média |
-| Spring Boot (conversor, cadastro com JPA) | **Seção 13 deste módulo** + [Módulo 6](../modulo6/teoria.md), seções 5 a 9 e 11 | Média |
-
-As prioridades acima vêm do peso de cada tema nos slides e nas listas, e não só do que apareceu na prova do período passado.
-
-**O que você pode pular para esta prova:** Módulo 4 inteiro (exceções e arquivos), e no Módulo 5 tudo depois de generics (lambdas, streams, `Optional`, datas). Nada disso apareceu nos slides.
+| Classe, objeto, construtor, `this` | Módulo 2, Passos 1 a 6 | |
+| Encapsulamento, get/set, modificadores | Módulo 2, Passos 7 e 8 | |
+| Pacotes e a regra da URL | | **Passo 1** |
+| Herança e construtores na herança | Módulo 2, Passos 10 e 11 | **Passo 2** |
+| Sobrecarga e sobrescrita | Módulo 1, Passo 19; Módulo 2, Passos 12 e 16 | **Passo 3** |
+| Polimorfismo e o que fica fora dele | Módulo 2, Passos 13 a 15 | **Passo 4** (prioridade máxima) |
+| Conversões ("qual atribuição compila") | Módulo 2, Passo 13 | **Passo 5** |
+| `static` e `final` | Módulo 2, Passo 9 | **Passos 6 e 7** |
+| `toString`, `equals`, `hashCode` | Módulo 2, Passo 19 | **Passo 8** |
+| Anotações | | **Passo 9** |
+| Interfaces e classes abstratas | Módulo 2, Passos 17 e 18 | **Passos 10 e 11** |
+| Spring Boot dos exemplos do professor | Módulo 6 | **Passo 12** |
+| A questão discursiva | Módulo 2, colinha | **Passo 13** |
 
 ---
 
-## 2. Pacotes e a regra da URL
+## Passo 1: Pacotes e a regra da URL
 
-Pacote é uma pasta com sobrenome. A regra do professor (slide 15 de Abstração):
+**A ideia:** um **pacote** é a **pasta** onde a classe mora, com um nome que não se repete no mundo. Para garantir isso, usa-se o **site da empresa ao contrário**, mais o nome do sistema. Analogia: o endereço de correio escrito do maior para o menor: país, cidade, rua, casa.
 
-*   Tudo em **minúsculas**, sem espaço, hífen ou underscore.
-*   É o domínio **ao contrário**, seguido do projeto: `país.tipo.organização.departamento.sistema`.
+Como montar, passo a passo, para "sistema MusicBox, site `www.soundwave.com`":
+
+| Passo | O que fazer | Resultado |
+| :--- | :--- | :--- |
+| 1 | tire o `www` (é o nome do servidor, não da empresa) | `soundwave.com` |
+| 2 | inverta a ordem das partes | `com.soundwave` |
+| 3 | acrescente o sistema no fim | `com.soundwave.musicbox` |
+| 4 | tudo em **minúsculas**, sem espaço, hífen ou acento | `com.soundwave.musicbox` |
+
+Mais exemplos:
 
 | Enunciado | Pacote |
 | :--- | :--- |
-| Sistema MusicBox, site `www.soundwave.com` | `com.soundwave.musicbox` |
-| Cadastro da SEFAZ-PE | `br.gov.sefazpe.dti.spo.cadastro` |
-| Exercício da CESAR School | `br.cesarschool.poo.exercicio1` |
+| SmartBook, `www.bookcenter.com` | `com.bookcenter.smartbook` |
+| StreamFlix, `www.streamflix.com.br` | `br.com.streamflix.streamflix` |
+| Matrícula, `www.cesar.school` | `school.cesar.matricula` |
 
-O `www` some, porque é o nome do servidor e não da organização. A declaração `package` é a **primeira linha** do arquivo, antes dos `import`.
-
-> [!NOTE]
-> Os arquivos deste curso usam `package modulo7;` porque o pacote precisa bater com a pasta onde o arquivo está. Na prova, escreva o pacote que o enunciado pede.
-
----
-
-## 3. Construtores na herança: o `super()` invisível
-
-A regra que mais gera erro de compilação em prova:
-
-1.  Construtor **não é herdado**. Cada classe tem os seus.
-2.  Todo construtor chama um construtor da mãe **na primeira linha**. Se você não escrever, o compilador insere `super();` sozinho.
-3.  Se a mãe **não tem** construtor vazio, esse `super()` invisível não encontra ninguém e o código **não compila**.
+No arquivo, o `package` é a **primeira linha**, antes de qualquer `import`:
 
 ```java
-class Pai {
-    Pai(int x) { }          // declarou um construtor: o vazio automático deixa de existir
-}
-class Filho extends Pai {
-    Filho() { }             // ERRO: o compilador tenta super(), que não existe
-}
-class FilhoCerto extends Pai {
-    FilhoCerto() { super(10); }   // OK: chamou explicitamente o que existe
-}
+1   package com.soundwave.musicbox;
+2
+3   import java.util.ArrayList;
+4
+5   public class Musica extends Midia { ... }
 ```
 
-`this(...)` e `super(...)` disputam a mesma primeira linha, por isso **nunca aparecem juntos** no mesmo construtor. Quando você usa `this(...)`, quem chama o `super` é o construtor para onde você delegou.
+**Regra:** pacote = site ao contrário (sem `www`) + sistema, tudo minúsculo. `package` na linha 1.
+
+### Sua vez
+Sistema "Vendas", site `www.loja-azul.com.br`. Qual o pacote?
+
+> [!TIP]
+> **Resposta: `br.com.lojaazul.vendas`.** Sem `www`, invertido (`br.com.loja-azul`), e o hífen sai porque não é permitido em nome de pacote. No fim, o sistema em minúsculas.
 
 ---
 
-## 4. Sobrecarga × sobrescrita (a tabela que resolve a questão de V ou F)
+## Passo 2: O `super()` invisível e o `this(...)` (revisão com pegadinha)
 
-| | Sobrecarga (overload) | Sobrescrita (override) |
+**A ideia:** o Módulo 2 (Passo 11) mostrou que todo construtor da filha começa chamando a mãe com `super(...)`, e que o Java põe um `super()` invisível se você não escrever. O que o professor cobra a mais: `this(...)` e `super(...)` **disputam a mesma primeira linha**. Por isso **nunca aparecem juntos** no mesmo construtor.
+
+```java
+1   class Pai {
+2       Pai(int x) { }
+3   }
+4   class Filho extends Pai {
+5       Filho() {
+6           this(1);                  // delega para o construtor de baixo
+7       }
+8       Filho(int y) {
+9           super(y);                 // este é quem chama a mãe
+10      }
+11  }
+```
+
+| Construtor | 1ª linha | Quem chama a mãe |
 | :--- | :--- | :--- |
-| Onde | Na **mesma** classe (ou herdada) | Na **filha**, redefinindo o da mãe |
-| Nome | Igual | Igual |
-| Parâmetros | **Obrigatoriamente diferentes** | **Idênticos** |
-| Retorno | **Pode** ser diferente (não é obrigatório) | Igual (ou um subtipo) |
-| Visibilidade | Livre | **Não pode diminuir** (`public` na mãe exige `public` na filha) |
-| Quem decide qual roda | O **compilador**, pelos tipos dos argumentos | A **JVM na execução**, pelo tipo real do objeto |
-| Anotação | Nenhuma | `@Override` (recomendada; o professor exige) |
+| `Filho()` | `this(1)` | ninguém diretamente: ele delega para `Filho(int)` |
+| `Filho(int)` | `super(y)` | este |
 
-Dois erros clássicos:
+Compila. A mãe é construída uma vez só, pelo caminho `Filho()` → `Filho(int)` → `Pai(int)`.
 
-*   Mudar **só o retorno** não é sobrecarga, é erro de compilação: `int calcular()` e `double calcular()` na mesma classe não compilam.
-*   Mudar o tipo de um parâmetro achando que sobrescreveu (slide 25: `getSalario(float)` contra `getSalario(double)`). Sem `@Override`, isso vira uma **sobrecarga silenciosa** e o método da mãe continua rodando. Com `@Override`, o compilador acusa o erro. É exatamente para isso que a anotação existe.
+**Regras:**
+* Construtor **não é herdado**: cada classe tem os seus.
+* A 1ª linha de todo construtor é `this(...)` **ou** `super(...)`. Se não houver nenhum, o Java põe `super()`.
+* Mãe sem construtor vazio + filha sem `super(...)` explícito = **não compila**.
+
+### Sua vez
+Se a linha 6 fosse `this(1); super(2);`, compilaria?
+
+> [!TIP]
+> **Resposta: não.** O `super(2)` deixaria de ser a primeira linha (*call to super must be first statement in constructor*). Um construtor tem uma primeira linha só: ou `this`, ou `super`.
 
 ---
 
-## 5. Quem NÃO participa do polimorfismo: `private`, `static` e `final`
+## Passo 3: Sobrecarga ou sobrescrita (os detalhes que viram V ou F)
 
-Esta é a seção da questão 04 da prova do período passado. Leia devagar: mesmo que a questão deste período seja outra, o raciocínio de "prever a saída" é o que o professor gosta de cobrar.
+**A ideia:** o Módulo 2 (Passo 16) ensinou a diferença. O professor cobra também os detalhes de **retorno** e **visibilidade**:
 
-O polimorfismo funciona assim: quando você chama um método sobrescrevível, a JVM olha o **objeto real** na hora de executar e roda a versão dele. Isso se chama **ligação dinâmica** (*dynamic binding*).
+| | Sobrecarga (*overload*) | Sobrescrita (*override*) |
+| :--- | :--- | :--- |
+| Onde | mesma classe (ou herdada) | filha redefinindo a mãe |
+| Parâmetros | **obrigatoriamente diferentes** | **idênticos** |
+| Retorno | pode mudar, mas **mudar só o retorno não basta** | igual (ou um tipo filho) |
+| Visibilidade | livre | **não pode fechar** (`public` na mãe exige `public` na filha) |
+| Quem escolhe | o compilador, pelos argumentos | o objeto real, rodando |
 
-Mas três tipos de método ficam fora desse mecanismo, e o compilador já amarra a chamada **em tempo de compilação** (*ligação estática*):
-
-| Método | Por que não é sobrescrito |
-| :--- | :--- |
-| `private` | A filha nem enxerga. Se ela declarar um com o mesmo nome, é um **método novo**, sem relação nenhuma com o da mãe. |
-| `static` | Pertence à classe, não ao objeto. A filha pode "esconder" (*hiding*), mas não sobrescrever. |
-| `final` | Proibido sobrescrever. Tentar é erro de compilação. |
-
-**A questão do período passado, passo a passo:**
+E a pegadinha do slide 25: a filha **acha** que sobrescreveu, mas mudou o tipo do parâmetro.
 
 ```java
-class Alfa {
-    private void showA()   { System.out.print("Classe Alfa -> showA "); }
-    protected void showB() { System.out.print("Classe Alfa -> showB "); }
-    protected void execute() { showA(); showB(); }
-}
-public class Beta extends Alfa {
-    private void showA()   { System.out.print("Classe Beta -> showA "); }
-    protected void showB() { System.out.print("Classe Beta -> showB "); }
-    public static void main(String[] args) {
-        Beta obj = new Beta();
-        obj.execute();
-    }
-}
+1   class Emp {
+2       double getSalario(double aumento) { return 1000 + aumento; }
+3   }
+4   class Chefe extends Emp {
+5       double getSalario(float aumento) { return 5000 + aumento; }   // float, não double!
+6   }
+7
+8   Emp e = new Chefe();
+9   System.out.println(e.getSalario(10));
 ```
 
-1.  `obj.execute()`: Beta não tem `execute`, então roda o **herdado de Alfa**.
-2.  Dentro do `execute` de Alfa, `showA()` é **private**. O compilador, ao compilar a classe Alfa, amarrou essa chamada ao `showA` **de Alfa**. O `showA` de Beta é outro método com o mesmo nome. Imprime `Classe Alfa -> showA`.
-3.  `showB()` é **protected**: Beta sobrescreveu de verdade. Na execução, a JVM vê que o objeto é um Beta e roda `Classe Beta -> showB`.
+| Linha | O que acontece |
+| :--- | :--- |
+| 5 | `float` é diferente de `double`: **não é sobrescrita**, é um método novo (sobrecarga) |
+| 9 | a caixa é `Emp`. O compilador só conhece o `getSalario(double)` da mãe |
+| 9 | o Chefe **não sobrescreveu** esse método, então roda o da mãe: 1000 + 10 |
+| saída | `1010.0` (e não 5010.0, como o autor queria) |
+
+**Regras:**
+* `int calcular()` e `double calcular()` na mesma classe **não compilam**: só o retorno é diferente.
+* Sobrescrever **não pode diminuir** o acesso: `public void m()` na mãe e `void m()` na filha não compila. Aumentar pode.
+* `@Override` na linha 5 faria o erro aparecer na hora: *method does not override*. Use sempre.
+
+### Sua vez
+Marque V ou F:
+1. Dois métodos com o mesmo nome, mesmos parâmetros e retornos diferentes são uma sobrecarga válida.
+2. Na sobrescrita, a filha pode trocar `void m()` (sem modificador) por `public void m()`.
+3. Sem `@Override`, um erro de tipo no parâmetro pode passar sem o compilador avisar.
+
+> [!TIP]
+> **Resposta: 1 F, 2 V, 3 V.** (1) Só o retorno diferente não compila. (2) Abrir o acesso é permitido; fechar é proibido. (3) Vira uma sobrecarga silenciosa, como no código acima.
+
+---
+
+## Passo 4: Quem fica FORA do polimorfismo (`private`, `static`, `final`)
+
+**A ideia:** o polimorfismo (Módulo 2, Passos 13 e 15) faz a chamada ir para a versão **do objeto real**. Três tipos de método **não entram nesse jogo**: a chamada é decidida pelo compilador, olhando **o código onde ela está escrita** ou **o tipo da caixa**.
+
+| Método | Por que fica fora |
+| :--- | :--- |
+| `private` | a filha nem enxerga. Um método com o mesmo nome na filha é **outro método**, sem relação |
+| `static` | é da classe, não do objeto. Quem decide é o **tipo da caixa** |
+| `final` | proibido sobrescrever: tentar **não compila** |
+
+Analogia do `private`: é uma gaveta trancada da mãe. A filha pode ter uma gaveta com a mesma etiqueta, mas, quando **a mãe** abre a gaveta, abre **a dela**.
+
+**A questão 04 da prova do período passado:**
+
+```java
+1   class Alfa {
+2       private void showA()     { System.out.print("Classe Alfa -> showA "); }
+3       protected void showB()   { System.out.print("Classe Alfa -> showB "); }
+4       protected void execute() { showA(); showB(); }
+5   }
+6   public class Beta extends Alfa {
+7       private void showA()     { System.out.print("Classe Beta -> showA "); }
+8       protected void showB()   { System.out.print("Classe Beta -> showB "); }
+9       public static void main(String[] args) {
+10          Beta obj = new Beta();
+11          obj.execute();
+12      }
+13  }
+```
+
+| Passo | Onde | O que acontece | Imprime |
+| :--- | :--- | :--- | :--- |
+| 1 | linha 11 | Beta não tem `execute`: roda o herdado de Alfa (linha 4) | |
+| 2 | linha 4, `showA()` | `showA` é **private** em Alfa: a chamada fica amarrada ao `showA` **de Alfa** (linha 2) | `Classe Alfa -> showA ` |
+| 3 | linha 4, `showB()` | `showB` é **protected** e Beta sobrescreveu. O objeto real é um Beta: roda a linha 8 | `Classe Beta -> showB ` |
 
 **Saída:** `Classe Alfa -> showA Classe Beta -> showB` (alternativa C).
 
-A analogia: o método `private` é uma anotação na gaveta trancada da mãe. A filha pode ter uma gaveta com a mesma etiqueta, mas quando a mãe abre a gaveta, abre **a dela**. Já o `protected` é um interruptor na parede da casa: quem mora lá (o objeto real) decide o que ele acende.
-
-> [!IMPORTANT]
-> Se `showA` fosse `protected` em Alfa **e** em Beta, a saída mudaria para `Classe Beta -> showA Classe Beta -> showB`. O [Exemplo 1](../modulo7/Exemplo1.java) roda as duas versões lado a lado.
-
----
-
-## 6. Conversões: o que compila, o que não compila e o que explode
-
-A regra de ouro, cobrada na prova do período passado como "qual atribuição é válida":
-
-> **A variável de tipo mais genérico aceita um objeto de tipo mais específico. O contrário não.**
-
-Pense em caixas com etiqueta: a caixa "Dispositivo" aceita qualquer smartphone, porque todo smartphone **é um** dispositivo. A caixa "Smartphone" não aceita um dispositivo qualquer, porque nem todo dispositivo é smartphone.
-
-Com a hierarquia `Object ← Dispositivo ← Smartphone ← SmartphoneAndroid` e `Dispositivo ← Computador ← Notebook`:
-
-| Linha | Resultado | Por quê |
-| :--- | :--- | :--- |
-| `Object o1 = new Computador();` | Compila | Tudo é um `Object` |
-| `Dispositivo d3 = new SmartphoneAndroid();` | Compila | Neta cabe na caixa da avó |
-| `Smartphone s2 = new SmartphoneAndroid();` | Compila | Filha cabe na caixa da mãe |
-| `Computador c1 = new Notebook();` | Compila | Idem |
-| `Smartphone s1 = new Object();` | **Não compila** | `Object` não é um `Smartphone` |
-| `Computador c2 = new Smartphone();` | **Não compila** | São "primos": nenhum herda do outro |
-| `Smartphone s3 = (Smartphone) new Dispositivo();` | Compila, mas **`ClassCastException`** na execução | O cast é uma promessa; o objeto real não a cumpre |
-
-Duas consequências que o professor cobra:
-
-*   **O tipo da variável decide o que você PODE chamar.** `Animal a = new Cachorro(); a.cocar();` não compila se `cocar()` só existe em Cachorro, mesmo o objeto sendo um cachorro.
-*   **O tipo do objeto decide QUAL versão roda.** `a.interagir()` roda a versão de Cachorro.
-
----
-
-## 7. `static`: uma cópia só (a pegadinha do slide 35)
+E o `static`, com o tipo da caixa decidindo:
 
 ```java
-ex1.setRotulo("Abacate");
-ex2.setRotulo("Laranja");
-System.out.println(ex1.getRotulo());  // Laranja
-System.out.println(ex2.getRotulo());  // Laranja
+1   class A { static void s() { System.out.println("A"); } }
+2   class B extends A { static void s() { System.out.println("B"); } }
+3   A x = new B();
+4   x.s();
 ```
 
-`rotulo` é `static`, então existe **uma** variável para a classe inteira. A segunda chamada sobrescreveu a primeira. É como o quadro de avisos da sala: qualquer aluno que escreve nele muda o que todos leem. Por isso o professor recomenda chamar pelo nome da classe (`ExemploStatic.setRotulo(...)`), que deixa claro que não é de um objeto específico.
+Imprime `A`. A caixa é do tipo `A`, e para `static` é isso que conta, não o objeto real.
 
-Método `static` não acessa atributo de instância (não existe `this` dentro dele). É por isso que o `main` não enxerga os atributos da própria classe sem criar um objeto.
+**Regra:** `private`, `static` e `final` não são sobrescritos. Para `private`, vale a versão da classe onde a chamada está escrita; para `static`, a do tipo da caixa; `final` nem compila se a filha tentar.
 
----
+### Sua vez
+No código da Alfa e Beta, troque `private` por `protected` no `showA` **das duas classes**. O que imprime?
 
-## 8. Os três métodos de `Object`
-
-Toda classe herda de `Object`, direta ou indiretamente, e com isso ganha:
-
-| Método | Comportamento padrão | Quando sobrescrever |
-| :--- | :--- | :--- |
-| `toString()` | `NomeDaClasse@1b6d3586` (classe + hash) | Sempre que for imprimir o objeto |
-| `equals(Object o)` | Compara **endereço de memória** (igual a `==`) | Quando dois objetos com os mesmos dados devem ser "iguais" |
-| `hashCode()` | Número derivado do endereço | **Sempre junto com `equals`**: objetos iguais precisam ter o mesmo hash, senão o `HashSet`/`HashMap` se perde |
-
-Todos são sobrescritas, então levam `@Override`.
+> [!TIP]
+> **Resposta: `Classe Beta -> showA Classe Beta -> showB`.** Agora o `showA` também é sobrescrito de verdade, e as duas chamadas vão para o objeto real, que é um Beta.
 
 ---
 
-## 9. Anotações
+## Passo 5: Conversões ("qual atribuição compila?")
 
-Anotação é uma etiqueta colada no código, que alguém lê depois: o compilador, uma ferramenta ou o próprio programa em execução.
+**A ideia:** uma caixa de tipo **mais geral** aceita um objeto **mais específico**. O contrário, não. Analogia: a caixa "Dispositivo" aceita qualquer celular, porque todo celular **é um** dispositivo. A caixa "Smartphone" não aceita um dispositivo qualquer: ele pode ser um computador.
 
-**As três categorias dos slides:**
+A hierarquia da prova passada:
 
-| Categoria | Formato | Exemplo |
+```
+Object
+  └── Dispositivo
+        ├── Smartphone
+        │     └── SmartphoneAndroid
+        └── Computador
+              └── Notebook
+```
+
+Para cada linha, o dedo faz uma pergunta: **"o objeto da direita É UM tipo da caixa da esquerda?"**
+
+| Linha | O objeto é um...? | Resultado |
 | :--- | :--- | :--- |
-| Marcadora | Só o nome | `@Override`, `@Deprecated`, `@Entity` |
-| Valor único | Um valor entre parênteses | `@SuppressWarnings("unchecked")` |
-| Completa | Vários pares `nome = valor` | `@Size(min = 3, max = 50, message = "...")` |
+| `Object o1 = new Computador();` | Computador é um Object? Sim (tudo é) | compila |
+| `Dispositivo d3 = new SmartphoneAndroid();` | a neta é uma Dispositivo? Sim | compila |
+| `Computador c1 = new Notebook();` | Notebook é um Computador? Sim | compila |
+| `Smartphone s1 = new Object();` | um Object qualquer é Smartphone? Não | **não compila** |
+| `Computador c2 = new Smartphone();` | são "primos": nenhum herda do outro | **não compila** |
+| `Smartphone s3 = (Smartphone) new Dispositivo();` | o **cast** força o compilador a aceitar, mas o objeto real não é um Smartphone | compila, mas **erro em execução**: `ClassCastException` |
 
-**Anotações "só documentam"? Não.** Essa foi a alternativa G da prova do período passado, e é **falsa**:
+O **cast** `(Smartphone)` é uma **promessa** ao compilador: "confie, este objeto é um Smartphone". O compilador aceita; quem confere é a execução, e se a promessa for falsa, o programa para com `ClassCastException`.
 
-*   `@Override` faz o compilador **recusar** o código se a sobrescrita estiver errada.
-*   No Spring, `@Entity` faz o Hibernate **criar uma tabela**, `@GetMapping("/")` faz uma URL **responder**, `@NotBlank` faz uma requisição **ser rejeitada**. Tire a anotação e o programa se comporta diferente.
+**Regras:** geral ← específico compila sozinho. Específico ← geral só com cast, e o cast estoura em execução se o objeto real não for daquele tipo. Primos nunca, nem com cast.
 
-**Criando a sua (lista 3, exercício 3):**
+### Sua vez
+```java
+1   Dispositivo d = new Smartphone();
+2   Smartphone s = d;
+3   Smartphone t = (Smartphone) d;
+```
+A linha 2 compila? E a 3?
+
+> [!TIP]
+> **Resposta: a 2 não compila; a 3 compila e funciona.** Na linha 2, o compilador só olha o **tipo da caixa** `d`, que é `Dispositivo`, e nem todo dispositivo é smartphone. Na linha 3, o cast resolve, e como o objeto real **é** um Smartphone, a execução não estoura.
+
+---
+
+## Passo 6: `static` no setter (a pegadinha do slide 35)
+
+**A ideia:** o Módulo 2 (Passo 9) mostrou que `static` é **um quadro só para a classe inteira**. A pegadinha: chamar o método **por objetos diferentes** dá a impressão de que cada um tem o seu valor.
 
 ```java
-import java.lang.annotation.ElementType;
-import java.lang.annotation.Retention;
-import java.lang.annotation.RetentionPolicy;
-import java.lang.annotation.Target;
-
-@Retention(RetentionPolicy.RUNTIME)   // QUANDO ela existe: até a execução
-@Target(ElementType.TYPE)             // ONDE pode ser usada: só em classes (e interfaces)
-@interface EntidadePersistente { }    // repare: @interface, não interface
-
-@EntidadePersistente
-class Cliente { private int id; private String nome; }
+1   class ExemploStatic {
+2       private static String rotulo;
+3       static void setRotulo(String r) { rotulo = r; }
+4       static String getRotulo() { return rotulo; }
+5   }
+6
+7   ExemploStatic ex1 = new ExemploStatic();
+8   ExemploStatic ex2 = new ExemploStatic();
+9   ex1.setRotulo("Abacate");
+10  ex2.setRotulo("Laranja");
+11  System.out.println(ex1.getRotulo());
+12  System.out.println(ex2.getRotulo());
 ```
 
-*   `@Retention` responde "até quando a etiqueta dura": `SOURCE` (some na compilação), `CLASS` (vai para o `.class` mas a JVM ignora, é o padrão) ou `RUNTIME` (o programa consegue ler rodando).
-*   `@Target` responde "onde posso colar": `TYPE` (classe), `METHOD`, `FIELD` (atributo) etc. Colar em lugar errado é erro de compilação.
-*   Com `RUNTIME`, o programa lê a etiqueta assim: `Cliente.class.isAnnotationPresent(EntidadePersistente.class)`. É exatamente o que o Spring faz com `@Entity`. O [Exemplo 2](../modulo7/Exemplo2.java) demonstra isso.
-
----
-
-## 10. Interfaces: as regras de "múltiplo"
-
-| Afirmação | Verdadeira? |
+| Linha | O quadro `rotulo` (um só) |
 | :--- | :--- |
-| Uma classe pode herdar (`extends`) de várias classes | **Não** |
-| Uma classe pode implementar (`implements`) várias interfaces | Sim |
-| Uma classe pode herdar de uma e implementar várias ao mesmo tempo | Sim: `class A extends B implements C, D` |
-| Uma interface pode herdar de outra interface | **Sim**, com `extends` |
-| Uma interface pode herdar de **várias** interfaces | Sim: `interface X extends Y, Z` |
-| Interface pode ser instanciada com `new` | Não |
-| Atributo em interface | Só constante: é `public static final` mesmo sem escrever |
+| 9 | "Abacate" |
+| 10 | "Laranja" (apagou o Abacate) |
+| 11 | imprime `Laranja` |
+| 12 | imprime `Laranja` |
 
-Classe que implementa a interface e não implementa todos os métodos precisa ser declarada `abstract`.
+Por isso o professor recomenda chamar pelo **nome da classe**: `ExemploStatic.setRotulo("Laranja")`. Fica claro que não é de nenhum objeto.
+
+**Regra:** `static` não pertence a nenhum objeto. Chamar por `ex1` ou `ex2` é a mesma coisa que chamar pela classe.
+
+### Sua vez
+Se `rotulo` **não** fosse `static` (e os métodos também não), o que as linhas 11 e 12 imprimiriam?
+
+> [!TIP]
+> **Resposta: `Abacate` e `Laranja`.** Sem `static`, cada objeto tem o seu próprio `rotulo` (um caderno por aluno), e um não apaga o do outro.
 
 ---
 
-## 11. Classes abstratas × interfaces
+## Passo 7: `final` (não pode mudar)
 
-Não apareceram na prova do período passado, mas ocupam 12 slides de Polimorfismo. Boa candidata a cair agora.
+**A ideia:** `final` quer dizer "**definitivo**". O efeito depende de onde está:
+
+| Onde | Efeito | Analogia |
+| :--- | :--- | :--- |
+| atributo ou variável | recebe valor **uma vez só** | tatuagem |
+| método | a filha **não pode sobrescrever** | receita registrada |
+| classe | **ninguém pode herdar** dela | fim da linhagem |
+
+```java
+1   class Conta {
+2       private final int numero;
+3       public static final double TAXA = 0.05;
+4
+5       public Conta(int numero) {
+6           this.numero = numero;        // a única atribuição permitida
+7       }
+8       public void mudar() {
+9           numero = 5;                  // NÃO COMPILA
+10      }
+11  }
+```
+
+| Linha | Por quê |
+| :--- | :--- |
+| 2 | `final` sem valor: o construtor **é obrigado** a dar um (se não der, não compila) |
+| 3 | `static final` = **constante** da classe, com nome em MAIÚSCULAS |
+| 6 | primeira e única atribuição: ok |
+| 9 | segunda atribuição: *cannot assign a value to final variable* |
+
+**Regras:** atributo `final` recebe valor na declaração ou no construtor, e nunca mais. Método `final` não é sobrescrito. `final class` não tem filhas (`String` é assim).
+
+### Sua vez
+`final class Carro { }` e depois `class Fusca extends Carro { }`. Compila?
+
+> [!TIP]
+> **Resposta: não.** `Carro` é `final`: ninguém pode herdar dela (*cannot inherit from final Carro*).
+
+---
+
+## Passo 8: `equals` e `hashCode` (comparar objetos pelo conteúdo)
+
+**A ideia:** toda classe herda de `Object` três métodos: `toString()` (Módulo 2, Passo 19), `equals()` e `hashCode()`. O `equals` original faz o **mesmo que `==`**: compara **endereços**. Se você quer que dois pedidos com o mesmo código sejam "iguais", precisa **sobrescrever**.
+
+```java
+1   class Pedido {
+2       int codigo;
+3       Pedido(int c) { codigo = c; }
+4
+5       @Override
+6       public boolean equals(Object o) {           // o parâmetro TEM que ser Object
+7           if (this == o) return true;             // é o mesmo objeto: igual
+8           if (!(o instanceof Pedido)) return false; // outro tipo ou null: diferente
+9           Pedido outro = (Pedido) o;              // cast seguro (a linha 8 garantiu)
+10          return this.codigo == outro.codigo;     // o critério: mesmo código
+11      }
+12
+13      @Override
+14      public int hashCode() {
+15          return Integer.hashCode(codigo);        // o mesmo critério do equals
+16      }
+17  }
+18
+19  Pedido p1 = new Pedido(7);
+20  Pedido p2 = new Pedido(7);
+21  System.out.println(p1 == p2);
+22  System.out.println(p1.equals(p2));
+```
+
+| Linha | Pergunta | Saída |
+| :--- | :--- | :--- |
+| 21 | é o mesmo objeto? (dois `new`) | `false` |
+| 22 | `equals` sobrescrito: linha 7 não, linha 8 passa, linha 10 compara 7 com 7 | `true` |
+| sem as linhas 5 a 16 | o `equals` de `Object` compara endereço | `false` |
+
+**Por que o `hashCode` junto?** Estruturas como `HashSet` (Módulo 3) **primeiro** olham o `hashCode` para achar a "gaveta" do objeto, e só depois usam o `equals`. Objetos iguais precisam ter o mesmo `hashCode`, senão caem em gavetas diferentes e o `HashSet` guarda os dois como se fossem diferentes.
+
+**A pegadinha:** escrever `equals(Pedido o)` em vez de `equals(Object o)`. Isso é **sobrecarga**, não sobrescrita (Passo 3): o `HashSet` continua usando o `equals(Object)` de `Object`. Com `@Override`, não compila e você descobre na hora.
+
+**Regras:** `equals(Object o)` com `Object` no parâmetro; sobrescreveu o `equals`, sobrescreva o `hashCode` com o mesmo critério.
+
+### Sua vez
+Com o `equals` e o `hashCode` acima, quantos elementos tem o conjunto?
+```java
+Set<Pedido> set = new HashSet<>();
+set.add(new Pedido(7));
+set.add(new Pedido(7));
+System.out.println(set.size());
+```
+
+> [!TIP]
+> **Resposta: `1`.** Os dois pedidos têm o mesmo `hashCode` e o `equals` diz que são iguais: o segundo é visto como repetido e não entra. Sem as sobrescritas, daria `2`.
+
+---
+
+## Passo 9: Anotações (etiquetas que alguém lê)
+
+**A ideia:** uma **anotação** é uma **etiqueta** colada no código, começando com `@`. Ela não é um comentário: **alguém lê e age**, seja o compilador, seja o programa rodando, seja um framework como o Spring.
+
+| Tipo | Formato | Exemplo |
+| :--- | :--- | :--- |
+| marcadora | só o nome | `@Override`, `@Deprecated`, `@Entity` |
+| valor único | um valor entre parênteses | `@SuppressWarnings("unchecked")` |
+| completa | vários `nome = valor` | `@Size(min = 3, max = 50, message = "...")` |
+
+**"Anotações só documentam"? Falso** (alternativa G da prova passada). O `@Override` faz o compilador **recusar** código errado; no Spring, o `@Entity` **cria uma tabela**.
+
+Criando a sua (lista 3, exercício 3):
+
+```java
+1   import java.lang.annotation.*;
+2
+3   @Retention(RetentionPolicy.RUNTIME)     // ATÉ QUANDO a etiqueta existe
+4   @Target(ElementType.TYPE)               // ONDE pode ser colada
+5   @interface EntidadePersistente { }      // repare: @interface
+6
+7   @EntidadePersistente
+8   class Cliente { }
+9
+10  System.out.println(Cliente.class.isAnnotationPresent(EntidadePersistente.class));
+```
+
+Desmontando:
+
+| Pedaço | Pergunta que responde | Opções |
+| :--- | :--- | :--- |
+| `@Retention` | até quando a etiqueta dura? | `SOURCE` (some ao compilar), `CLASS` (vai para o `.class`, mas o programa não lê; é o padrão), `RUNTIME` (o programa lê rodando) |
+| `@Target` | onde posso colar? | `TYPE` (classe), `METHOD`, `FIELD` (atributo)... |
+| `@interface` | "estou criando uma anotação" | |
+| linha 10 | o programa pergunta: "a classe Cliente tem essa etiqueta?" | imprime `true` |
+
+**Regras:** colar a anotação num lugar fora do `@Target` não compila. Para o programa ler a etiqueta rodando, precisa de `RUNTIME`.
+
+### Sua vez
+Se a linha 3 fosse `@Retention(RetentionPolicy.CLASS)`, o que a linha 10 imprimiria?
+
+> [!TIP]
+> **Resposta: `false`.** Com `CLASS`, a etiqueta vai para o arquivo compilado, mas a JVM não a carrega para o programa enxergar. Só `RUNTIME` deixa ler durante a execução.
+
+---
+
+## Passo 10: Interfaces, as regras do "múltiplo"
+
+**A ideia:** o Módulo 2 (Passo 18) ensinou o que é interface. O professor cobra as regras de quantidade, em V ou F:
+
+| Afirmação | V ou F |
+| :--- | :--- |
+| Uma classe pode herdar (`extends`) de várias classes | **F** |
+| Uma classe pode implementar várias interfaces | V |
+| Uma classe pode herdar de uma e implementar várias | V: `class A extends B implements C, D` |
+| Uma interface pode herdar de várias interfaces | V: `interface X extends Y, Z` (interface usa `extends`!) |
+| Interface pode ser instanciada com `new` | **F** |
+| Interface pode ter atributo que muda | **F**: todo atributo de interface é `public static final` (constante), mesmo sem escrever |
+
+E a regra que vira pegadinha de compilação:
+
+```java
+1   interface I {
+2       void a();
+3       void b();
+4   }
+5   class C implements I {
+6       public void a() { }
+7   }
+```
+
+Não compila: `C` prometeu cumprir a interface `I` inteira, mas só fez o `a()`. Há duas saídas: implementar `b()` também, ou declarar `abstract class C`, deixando a obrigação para as filhas.
+
+**Regra:** quem implementa uma interface implementa **todos** os métodos dela, ou vira `abstract`.
+
+### Sua vez
+`interface Config { int MAX = 10; }` e depois, num método, `Config.MAX = 20;`. Compila?
+
+> [!TIP]
+> **Resposta: não.** Atributo de interface é sempre `public static final`, mesmo sem estar escrito. É uma constante: *cannot assign a value to static final variable MAX*.
+
+---
+
+## Passo 11: Classes abstratas, as combinações proibidas
+
+**A ideia:** o Módulo 2 (Passo 17) ensinou a classe abstrata. O que vira pegadinha são as **combinações que não fazem sentido**, e por isso não compilam:
+
+| Código | Compila? | Por quê |
+| :--- | :--- | :--- |
+| `abstract final void m();` | **não** | `abstract` exige sobrescrever; `final` proíbe |
+| `abstract private void m();` | **não** | a filha não enxerga um `private`, então não teria como implementar |
+| `abstract void m() { }` | **não** | método abstrato não tem corpo, nem `{ }` vazio: termina em `;` |
+| `class A { abstract void m(); }` | **não** | um único método abstrato obriga a **classe** a ser `abstract` |
+| `abstract class A { A() { } }` | sim | abstrata **pode ter construtor**: ele roda pelo `super()` das filhas |
+
+Comparando as duas, porque costuma cair:
 
 | | Classe abstrata | Interface |
 | :--- | :--- | :--- |
-| Palavra-chave | `abstract class` | `interface` |
-| Pode dar `new`? | Não | Não |
-| Métodos | Abstratos **e** concretos | Só abstratos (é o que os slides ensinam) |
-| Atributos | Quaisquer | Só constantes: `public static final` implícito |
-| Construtor | **Tem** (roda via `super()` das filhas) | Não tem |
-| Como a filha usa | `extends` (uma só) | `implements` (quantas quiser) |
-| Quando usar | Parentes que **compartilham código** | Classes diferentes que **cumprem o mesmo contrato** |
+| `new` | não | não |
+| Atributos | quaisquer | só constantes |
+| Construtor | tem | não tem |
+| Métodos | abstratos e normais | abstratos (é o que os slides ensinam) |
+| Como usar | `extends` (uma) | `implements` (várias) |
+| Quando usar | parentes que **compartilham código** | classes diferentes que **cumprem o mesmo contrato** |
 
-```java
-abstract class Figura {
-    private String cor;                          // abstrata pode ter atributo
-    public Figura(String cor) { this.cor = cor; } // e construtor
-    public String getCor() { return cor; }        // e método concreto
-    public abstract double area();                // sem corpo: termina em ;
-}
+**Regra:** abstrato = "alguém vai completar depois". Tudo que impede esse "completar depois" (`final`, `private`, corpo `{ }`) não compila junto com `abstract`.
 
-class Circulo extends Figura {
-    private double raio;
-    public Circulo(String cor, double raio) { super(cor); this.raio = raio; }
+### Sua vez
+V ou F: "Uma classe abstrata não pode ter construtor, porque não pode ser instanciada."
 
-    @Override
-    public double area() { return Math.PI * raio * raio; }  // OBRIGATÓRIO implementar
-}
-
-Figura f = new Circulo("azul", 2);   // compila: variável abstrata, objeto concreto
-Figura g = new Figura("azul");       // NÃO compila: classe abstrata
-```
-
-As regras que viram pegadinha:
-
-*   Filha concreta que **não** implementa todos os métodos abstratos **não compila**. A saída é implementar ou declarar a filha também `abstract`.
-*   Método abstrato não tem corpo, nem `{ }` vazio: termina em `;`.
-*   `abstract` e `final` juntos não compilam: um exige ser sobrescrito, o outro proíbe.
-*   `abstract` e `private` juntos também não: a filha não enxergaria o método para implementar.
-*   Um único método `abstract` já torna a classe obrigatoriamente abstrata.
+> [!TIP]
+> **Resposta: F.** Ela não vira objeto **sozinha**, mas a parte dela nasce dentro de cada filha. O construtor da abstrata roda pelo `super(...)` do construtor da filha (Módulo 2, Passo 11).
 
 ---
 
-## 12. `final` e `equals` na prática
+## Passo 12: Spring Boot nos exemplos do professor (reconhecer as peças)
 
-**`final` em atributo** precisa receber valor **uma única vez**: na declaração ou no construtor. Qualquer atribuição depois disso não compila.
+**A ideia:** é pouco provável a prova pedir código Spring no papel. É bem possível pedir para **reconhecer** as peças. O Spring é POO aplicada: cada peça é uma classe com uma função, e as **anotações** (Passo 9) dizem ao Spring o que cada uma é. Analogia: um restaurante. O **Controller** é o garçom (recebe o pedido), o **Service** é o cozinheiro (a regra), o **Repository** é a despensa (o banco), e o **Model** é o prato (os dados).
 
-```java
-class Conta {
-    private final int numero;                          // sem valor aqui...
-    public Conta(int numero) { this.numero = numero; } // ...então o construtor é obrigado a dar
-    public void mudar() { numero = 5; }                // NÃO compila: cannot assign a value to final variable
-}
-```
-
-Constante de verdade é `static final`, com nome em maiúsculas: `public static final double TAXA = 0.05;`.
-
-**Sobrescrevendo `equals`** (o esqueleto que costuma ser pedido):
-
-```java
-@Override
-public boolean equals(Object o) {              // o parâmetro TEM que ser Object
-    if (this == o) return true;                // mesmo objeto: igual, sem mais perguntas
-    if (!(o instanceof Pedido)) return false;  // outro tipo (ou null): diferente
-    Pedido outro = (Pedido) o;                 // cast seguro, o instanceof garantiu
-    return this.codigo == outro.codigo;        // o critério de igualdade é seu
-}
-
-@Override
-public int hashCode() {
-    return Integer.hashCode(codigo);           // mesmo critério do equals
-}
-```
-
-A pegadinha: escrever `equals(Pedido o)` em vez de `equals(Object o)` cria uma **sobrecarga**, não uma sobrescrita. Com `@Override` o compilador denuncia; sem ele, o `HashSet` continua usando o `equals` de `Object` e o bug fica escondido. É o mesmo mecanismo do `float` contra `double` da seção 4.
-
----
-
-## 13. Spring Boot nos exemplos do professor
-
-O professor passou dois exemplos neste período: o conversor de temperaturas e o cadastro de clientes com JPA. É pouco provável que a prova peça código Spring no papel, mas é bem possível que peça para **reconhecer** as peças, e o Spring é POO pura aplicada:
-
-| Camada | No exemplo do professor | Anotação | O conceito de POO por trás |
+| Camada | No exemplo do professor | Anotação | O conceito de POO |
 | :--- | :--- | :--- | :--- |
-| Model | `Cliente`, `TemperaturaDTO` | `@Entity`, `@Id`, `@GeneratedValue` | Encapsulamento: atributos `private` com get/set |
-| Repository | `ClienteRepository` | `@Repository` | Uma **interface que herda de interface genérica**: `extends JpaRepository<Cliente, Long>` |
-| Service | `ClienteService`, `TemperaturaService` | `@Service` | Onde fica a regra de negócio (a validação de temperatura mínima, por exemplo) |
-| Controller | `ClienteController`, `TemperaturaController` | `@Controller`, `@GetMapping`, `@PostMapping` | Recebe a requisição, chama o Service, devolve o nome da página |
+| Model | `Cliente` | `@Entity`, `@Id`, `@GeneratedValue` | encapsulamento: atributos `private` com get/set |
+| Repository | `ClienteRepository` | (herda de `JpaRepository`) | interface que herda de interface |
+| Service | `ClienteService` | `@Service` | a regra de negócio |
+| Controller | `ClienteController` | `@Controller`, `@GetMapping`, `@PostMapping` | recebe o pedido e chama o Service |
 
-Detalhes que dão boa questão:
+Desmontando a linha mais estranha:
 
-*   Em `JpaRepository<Cliente, Long>`, o primeiro tipo é a entidade e o segundo é o **tipo do `@Id`**. É generics com dois parâmetros, como o `Par<K, V>` da lista 3.
-*   O Controller recebe o Service **pelo construtor** (`public ClienteController(ClienteService service)`). Ninguém dá `new ClienteService()`: o Spring cria e entrega. Isso é **injeção de dependência**.
-*   `@Controller` com `return "clientes";` renderiza a página `templates/clientes.html` (Thymeleaf). Já o `@RestController` do Módulo 6 devolve os dados (JSON). É a diferença entre os exemplos do professor e o projeto do curso.
-*   `@NotBlank(message = "...")`, `@Size(min = 3, max = 50, message = "...")`, `@Email`, `@Min`, `@Max`: são as anotações **completas** e **de valor único** da seção 9, e o `@Valid` no Controller é o que faz o Spring conferi-las.
-*   `@PathVariable Long id` pega o valor de dentro da URL (`/editar/5`); `@RequestParam String valor` pega um campo do formulário.
+```java
+public interface ClienteRepository extends JpaRepository<Cliente, Long> { }
+```
+
+| Pedaço | O que significa |
+| :--- | :--- |
+| `interface ... extends` | interface herdando de interface (Passo 10) |
+| `JpaRepository` | interface pronta do Spring, com `save`, `findAll`, `findById`, `deleteById` |
+| `<Cliente, Long>` | **generics**: o 1º é a classe guardada; o 2º é o **tipo do `@Id`** |
+| `{ }` vazio | você não escreve nada: o Spring cria a classe que implementa tudo |
+
+Outros detalhes que dão boa questão:
+* O Controller recebe o Service **pelo construtor**: `public ClienteController(ClienteService service)`. Ninguém escreve `new ClienteService()`: o Spring cria e entrega. Isso se chama **injeção de dependência**.
+* `@Controller` com `return "clientes";` mostra a página `clientes.html`. Já `@RestController` devolve dados (JSON).
+* `@NotBlank`, `@Size(min = 3, ...)`, `@Email` são anotações de validação, e o `@Valid` no Controller é quem manda conferir.
+* `@PathVariable Long id` pega um valor de dentro da URL (`/editar/5`).
+
+**Regra:** reconheça a camada pela anotação; `JpaRepository<Entidade, TipoDoId>`; dependências chegam pelo construtor.
+
+### Sua vez
+Se o `@Id` do `Cliente` fosse `private int codigo;`, como ficaria o `extends` do repositório?
+
+> [!TIP]
+> **Resposta: `extends JpaRepository<Cliente, Integer>`.** Generics não aceita tipo primitivo (`int`): usa-se a classe equivalente, `Integer` (para `long` é `Long`, para `double` é `Double`). O Módulo 3 explica essas classes "embrulho".
 
 ---
 
-## 14. Checklist da questão discursiva (tipo "Classe Musica")
+## Passo 13: A questão discursiva (o molde e o checklist)
 
-Antes de entregar, confira linha por linha:
+**A ideia:** a questão maior da prova pede **uma classe completa**. É sempre o mesmo molde, a colinha do Módulo 2 com o pacote na frente. Exemplo da prova passada: "classe `Musica`, sistema MusicBox (`www.soundwave.com`), herda de `Midia`, com nome e duração em segundos; um construtor só com o nome (duração **zero**) e outro com os dois; use encapsulamento e `toString`".
 
-- [ ] `package` na primeira linha, seguindo a regra da URL
-- [ ] `extends` na classe pedida
-- [ ] Atributos **`private`**
-- [ ] Todos os construtores pedidos; o menor delegando para o maior com `this(...)`
-- [ ] Valores padrão pedidos no enunciado (ex.: duração igual a **zero**)
-- [ ] Getters e setters (é o que o professor entende por "utilizar encapsulamento")
-- [ ] `@Override` em **todo** método sobrescrito, inclusive `toString()`
+Montando com o dedo, pedaço por pedaço:
+
+| Pedaço | O que escrever | De onde vem |
+| :--- | :--- | :--- |
+| 1 | `package com.soundwave.musicbox;` | Passo 1 |
+| 2 | `public class Musica extends Midia {` | "herda de Midia" |
+| 3 | `private String nome;` e `private int duracao;` | encapsulamento; duração em segundos é `int` |
+| 4 | `public Musica(String nome) { this(nome, 0); }` | "só o nome, duração zero" (Módulo 2, Passo 6) |
+| 5 | `public Musica(String nome, int duracao) { setNome(nome); setDuracao(duracao); }` | o completo reaproveita os setters |
+| 6 | getters e setters dos dois | "use encapsulamento" |
+| 7 | `@Override public String toString() { ... }` com **todos** os atributos | "toString" |
+
+**Checklist antes de entregar:**
+
+- [ ] `package` na primeira linha, pela regra da URL
+- [ ] `extends` da classe pedida
+- [ ] atributos **`private`**
+- [ ] todos os construtores pedidos; o menor chama o maior com `this(...)` na 1ª linha
+- [ ] o valor padrão do enunciado (por exemplo, duração **zero**)
+- [ ] getters e setters
+- [ ] `@Override` em todo método sobrescrito, inclusive o `toString()`
 - [ ] `toString()` mostrando **todos** os atributos
-- [ ] Tipos coerentes: duração em segundos é `int`, preço é `double`
+- [ ] tipos coerentes: segundos em `int`, preço em `double`
 
-A resposta modelo está no [Exemplo 2](../modulo7/Exemplo2.java). Tente escrever a sua no papel **antes** de abrir.
+**Regra:** a discursiva é o molde da colinha. Quem tem o molde decorado só precisa ler o enunciado com cuidado.
+
+### Sua vez
+Escreva a classe `Musica` inteira **no papel**, seguindo a tabela. Depois compare com a resposta modelo.
+
+> [!TIP]
+> **Resposta:** a classe completa está no [Exemplo 2](../modulo7/Exemplo2.java). Confira item por item pelo checklist. Na versão da 2ª prova, o setter valida com `throw new IllegalArgumentException(...)` (Módulo 8, Passo 12).
+
+---
+
+## Resumo: as regras do módulo
+
+| # | Regra |
+| :--- | :--- |
+| 1 | Pacote = site ao contrário, sem `www`, + sistema, tudo minúsculo; `package` na linha 1 |
+| 2 | 1ª linha do construtor: `this(...)` **ou** `super(...)`, nunca os dois |
+| 3 | Só o retorno diferente não é sobrecarga; sobrescrita não fecha o acesso; parâmetro de outro tipo vira sobrecarga silenciosa |
+| 4 | `private`, `static` e `final` ficam fora do polimorfismo |
+| 5 | Geral ← específico compila; o contrário só com cast, que estoura se o objeto real não for daquele tipo |
+| 6 | `static` é um só, não importa por qual objeto você chame |
+| 7 | `final`: atributo recebe valor uma vez; método não é sobrescrito; classe não tem filhas |
+| 8 | `equals(Object o)` + `hashCode` com o mesmo critério |
+| 9 | Anotação não é comentário; `RUNTIME` para o programa ler; `@Target` diz onde colar |
+| 10 | Implementa a interface inteira ou vira `abstract`; atributo de interface é constante |
+| 11 | `abstract` não combina com `final`, `private` nem corpo `{ }`; abstrata tem construtor |
+| 12 | `JpaRepository<Entidade, TipoDoId>`; dependência chega pelo construtor |
+| 13 | A discursiva é o molde: pacote, extends, private, dois construtores, get/set, `toString` |

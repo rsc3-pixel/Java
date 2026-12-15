@@ -155,7 +155,7 @@ public class Exercicio2 {
      *          c) Copie os alunos para uma List (List<Aluno> lista = new ArrayList<>(entrada.getValue()))
      *             PENSE: por que copiar para uma List? Porque Set não tem ordem e
      *             Collections.sort() só funciona em List.
-     *          d) Ordene com Collections.sort(lista) — isso usa o compareTo do TODO 3.
+     *          d) Ordene com Collections.sort(lista): isso usa o compareTo do TODO 3.
      *          e) Imprima cada aluno indentado com "   - ".
      */
     private static void exibirRelatorio() {

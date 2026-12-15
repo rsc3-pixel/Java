@@ -37,7 +37,7 @@ Exercícios de **implementação**. Crie seus arquivos em `modulo3/respostas/` c
 21. **Somar Lista de Objetos:** Crie `List<Produto>` e some o preço de todos os produtos.
 22. **Média de Objetos:** Usando `List<Aluno>`, calcule a média geral da turma e liste quem está acima da média.
 23. **removeIf:** Numa lista de nomes, remova todos os que começam com a letra "A" usando `removeIf`.
-24. **ConcurrentModificationException:** Escreva o código errado (removendo dentro de um `for-each`), rode, observe a exceção e depois corrija usando `Iterator`. Comente o motivo no arquivo.
+24. **ConcurrentModificationException:** Escreva o código errado (removendo dentro de um `for-each`), rode, observe a exceção e depois corrija usando `Iterator`. Comente o motivo no arquivo. (Remova o **primeiro** elemento: se for o penúltimo, o laço termina sem erro e esconde o bug. A teoria, Passo 6, explica.)
 
 ---
 

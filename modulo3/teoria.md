@@ -1,123 +1,188 @@
-# Módulo 3: Coleções de Dados e Estruturas
+# Módulo 3: Coleções, um passo de cada vez
 
-No Módulo 2 você criou objetos. Agora o problema é outro: **como guardar muitos deles**. Um sistema real não tem três produtos, tem milhares, e a quantidade muda o tempo todo.
+No Módulo 2 você criou objetos. Agora o problema é outro: **como guardar muitos deles**. Um sistema real não tem três produtos: tem milhares, e a quantidade muda o tempo todo. O vetor do Módulo 1 tem **tamanho fixo**. Este módulo apresenta as **coleções**: listas que crescem, conjuntos sem repetição e mapas de chave e valor.
 
-Este módulo é sobre escolher a estrutura certa para cada situação, e entender o custo de cada escolha.
+O formato é o mesmo: **uma ideia**, **código numerado**, **o dedo**, **a regra** e **sua vez** (tente no papel antes de abrir).
 
----
-
-## 1. Arrays: o básico e seus limites
-
-Um **array** é um bloco contíguo de memória com tamanho fixo, definido no momento da criação.
-
-```java
-// Forma 1: declarar com tamanho e preencher depois
-int[] numeros = new int[5]; // 5 posições, todas com valor 0
-numeros[0] = 10;
-numeros[4] = 50;
-
-// Forma 2: declarar já com os valores
-String[] linguagens = {"Java", "C#", "TypeScript"};
-
-System.out.println(linguagens.length);  // 3 — repare: 'length' é ATRIBUTO, sem parênteses
-System.out.println(linguagens[0]);      // Java — índices começam em 0
-```
-
-> [!WARNING]
-> **`ArrayIndexOutOfBoundsException`:** um array de tamanho 3 tem índices válidos de 0 a 2. Acessar `linguagens[3]` compila normalmente, mas explode em tempo de execução. O compilador não protege você aqui.
-
-### A limitação fatal
-
-```java
-String[] nomes = new String[3];
-// e se aparecer um quarto nome? Não existe nomes.adicionar(...)
-```
-
-O array não cresce. Para "adicionar" um elemento você precisaria criar um array maior e copiar tudo manualmente. É exatamente esse trabalho repetitivo que a API de Coleções automatiza.
-
-### Matrizes (arrays multidimensionais)
-
-Um array cujos elementos são outros arrays. Útil para tabelas, tabuleiros e planilhas.
-
-```java
-// 3 linhas x 4 colunas
-int[][] matriz = new int[3][4];
-
-matriz[0][0] = 1; // linha 0, coluna 0
-matriz[2][3] = 99;
-
-// Ou já preenchida:
-int[][] tabuleiro = {
-    {1, 2, 3},
-    {4, 5, 6},
-    {7, 8, 9}
-};
-
-// Percorrendo com laços aninhados
-for (int i = 0; i < tabuleiro.length; i++) {          // linhas
-    for (int j = 0; j < tabuleiro[i].length; j++) {   // colunas daquela linha
-        System.out.print(tabuleiro[i][j] + " ");
-    }
-    System.out.println(); // quebra a linha ao terminar
-}
-```
+> [!NOTE]
+> Tudo deste módulo, menos o Passo 1, vem do pacote `java.util`. No topo do arquivo: `import java.util.*;` (o `*` traz todas as classes do pacote) ou um `import` para cada classe, como `import java.util.ArrayList;`.
 
 ---
 
-## 2. A hierarquia das Coleções
+## Passo 1: Matriz (um vetor de vetores)
 
-A partir daqui tudo vem do pacote `java.util` e obedece a uma hierarquia de interfaces:
-
-```
-                Iterable
-                    |
-                Collection
-        ____________|____________
-       |            |            |
-     List          Set         Queue
-
-    Map (fora da hierarquia Collection, mas parte da API)
-```
-
-*   **`List`:** admite duplicatas e mantém a **ordem de inserção**. Acesso por índice.
-*   **`Set`:** **não** admite duplicatas. Geralmente sem ordem garantida.
-*   **`Queue`:** fila, otimizada para inserir numa ponta e remover na outra.
-*   **`Map`:** pares chave/valor. Não é uma `Collection`, mas anda junto com elas.
-
-O padrão profissional é **declarar pela interface e instanciar pela implementação**:
+**A ideia:** o vetor (Módulo 1, Passo 14) é uma fileira de caixas. Uma **matriz** é uma **tabela**: linhas e colunas. Em Java, ela é um **vetor em que cada posição é outro vetor** (uma linha). Analogia: um prédio. `m[2][1]` é "andar 2, apartamento 1", e os dois começam em 0.
 
 ```java
-List<String> nomes = new ArrayList<>(); // ✔ flexível
-// ArrayList<String> nomes = new ArrayList<>(); // funciona, mas te prende à implementação
+1   int[][] m = {
+2       {1, 2, 3},
+3       {4, 5, 6},
+4       {7, 8, 9}
+5   };
+6   int soma = 0;
+7   for (int i = 0; i < m.length; i++) {            // i percorre as linhas
+8       for (int j = 0; j < m[i].length; j++) {     // j percorre as colunas da linha i
+9           if (i == j) {
+10              soma += m[i][j];
+11          }
+12      }
+13  }
+14  System.out.println(soma);
 ```
 
-Assim, trocar `ArrayList` por `LinkedList` depois exige mudar uma única linha, porque o resto do código só depende dos métodos de `List`.
+| Pedaço | O que vale |
+| :--- | :--- |
+| `m.length` | número de **linhas**: 3 |
+| `m[0].length` | número de **colunas** da linha 0: 3 |
+| `m[1][2]` | linha 1, coluna 2: `6` |
+
+O dedo só anota quando `i == j` (a **diagonal**):
+
+| `i` | `j` | `i == j`? | `soma` |
+| :--- | :--- | :--- | :--- |
+| 0 | 0 | sim, soma `m[0][0]` = 1 | 1 |
+| 0 | 1, 2 | não | 1 |
+| 1 | 0 | não | 1 |
+| 1 | 1 | sim, soma `m[1][1]` = 5 | 6 |
+| 1 | 2 | não | 6 |
+| 2 | 0, 1 | não | 6 |
+| 2 | 2 | sim, soma `m[2][2]` = 9 | 15 |
+
+Saída: `15`. Para criar vazia: `int[][] t = new int[2][3];` (2 linhas, 3 colunas, tudo 0).
+
+**Regras:** `m[linha][coluna]`, os dois a partir de 0. Percorrer = dois `for`, um dentro do outro: o de fora anda nas linhas, o de dentro nas colunas. E, como todo vetor, a matriz **não cresce**: é por isso que existem as coleções.
+
+### Sua vez
+Com a mesma matriz, quanto vale `tot` depois de `for (int i = 0; i < m.length; i++) tot += m[i][1];`?
+
+> [!TIP]
+> **Resposta: 15.** A coluna fica fixa em 1 e a linha varia: `m[0][1]` + `m[1][1]` + `m[2][1]` = 2 + 5 + 8. É a soma da **coluna do meio**.
 
 ---
 
-## 3. Generics: `<>` e segurança de tipo
+## Passo 2: `ArrayList` (a lista que cresce)
 
-Aquele `<String>` é um **generic**. Ele diz ao compilador que tipo de objeto a coleção guarda.
+**A ideia:** um `ArrayList` é um vetor que **cresce sozinho**: você vai adicionando, e ele arruma espaço. Analogia: um fichário. O vetor é um caderno com páginas fixas; o fichário aceita folhas novas a qualquer hora.
 
 ```java
-List<String> nomes = new ArrayList<>();
-nomes.add("Renato");
-nomes.add(42); // ERRO DE COMPILAÇÃO — e isso é ótimo
-
-String primeiro = nomes.get(0); // sem cast: o compilador já sabe que é String
+1   List<String> tarefas = new ArrayList<>();
+2   tarefas.add("Estudar");
+3   tarefas.add("Treinar");
+4   System.out.println(tarefas.size());
+5   System.out.println(tarefas.get(1));
+6   System.out.println(tarefas);
 ```
 
-Sem generics (código antigo, anterior ao Java 5), tudo virava `Object` e exigia cast manual, com risco de `ClassCastException` em execução. Generics transformam esse erro de execução em erro de compilação.
+Desmontando a linha 1:
 
-O `<>` vazio do lado direito chama-se **diamond operator**: o compilador infere o tipo a partir da declaração da esquerda.
+| Pedaço | O que significa |
+| :--- | :--- |
+| `List` | o **tipo** da caixa: "uma lista" (é uma interface, Módulo 2, Passo 18) |
+| `<String>` | **o que vai dentro**: só textos (Passo 4) |
+| `tarefas` | o nome |
+| `new ArrayList<>()` | cria a lista, **vazia**. O `<>` vazio copia o tipo da esquerda |
+
+| Linha | Lista depois | Saída |
+| :--- | :--- | :--- |
+| 1 | `[]` | |
+| 2 | `[Estudar]` | |
+| 3 | `[Estudar, Treinar]` | |
+| 4 | | `2` |
+| 5 | posições começam em 0: a 1 é a segunda | `Treinar` |
+| 6 | a lista sabe se imprimir | `[Estudar, Treinar]` |
+
+Compare com o vetor:
+
+| | Vetor | `ArrayList` |
+| :--- | :--- | :--- |
+| Tamanho | fixo | cresce |
+| Ler a posição `i` | `v[i]` | `lista.get(i)` |
+| Tamanho atual | `v.length` (sem parênteses) | `lista.size()` (com parênteses: é método) |
+| Acrescentar | não dá | `lista.add(x)` |
+
+**Regra:** `add` põe no fim; `get(i)` lê a posição `i`; `size()` dá o tamanho. Posição inexistente lança `IndexOutOfBoundsException`.
+
+### Sua vez
+Depois das linhas 1 a 3, o que imprime `System.out.println(tarefas.get(2));`?
+
+> [!TIP]
+> **Resposta: erro em execução, `IndexOutOfBoundsException`.** A lista tem 2 elementos, nas posições 0 e 1. A posição 2 não existe.
 
 ---
 
-## 4. Wrappers e Autoboxing
+## Passo 3: Inserir no meio, trocar e remover
 
-Coleções só armazenam **objetos**, nunca primitivos. Para cada primitivo existe uma classe equivalente:
+**A ideia:** a lista se reorganiza sozinha. Inserir no meio **empurra** os de trás para a direita; remover **puxa** os de trás para a esquerda. As posições **mudam** depois de cada operação. Analogia: uma fila de pessoas. Quem fura a fila empurra todo mundo; quem sai abre espaço e todos andam um passo.
 
-| Primitivo | Wrapper |
+```java
+1   List<String> f = new ArrayList<>();
+2   f.add("A");
+3   f.add("B");
+4   f.add(1, "C");
+5   f.remove("A");
+6   f.add("D");
+7   f.set(0, "E");
+```
+
+| Linha | Operação | Lista depois |
+| :--- | :--- | :--- |
+| 2 e 3 | acrescenta no fim | `[A, B]` |
+| 4 | `add(1, "C")`: põe **na posição 1** e empurra o B | `[A, C, B]` |
+| 5 | `remove("A")`: tira o **A**; os outros andam para a esquerda | `[C, B]` |
+| 6 | no fim | `[C, B, D]` |
+| 7 | `set(0, "E")`: **troca** quem está na posição 0 | `[E, B, D]` |
+
+Outros métodos que caem:
+
+| Método | Devolve |
+| :--- | :--- |
+| `contains(x)` | `true` se `x` está na lista |
+| `indexOf(x)` | a posição de `x`, ou **-1** se não estiver |
+| `isEmpty()` | `true` se a lista está vazia |
+| `remove(i)` (com número) | remove **a posição** `i` |
+| `remove(x)` (com objeto) | remove **o elemento** `x` |
+
+**Regra:** `add(i, x)` empurra; `remove` puxa; `set(i, x)` troca sem mudar o tamanho. Depois de cada operação, **refaça a contagem das posições**.
+
+### Sua vez
+Lista `[A, B, C, D]`. Rode `remove(1)`, depois `add(1, "X")`, depois `set(0, "Y")`. Como fica?
+
+> [!TIP]
+> **Resposta: `[Y, X, C, D]`.** `remove(1)` tira o B: `[A, C, D]`. `add(1, "X")` põe X na posição 1: `[A, X, C, D]`. `set(0, "Y")` troca o A: `[Y, X, C, D]`.
+
+---
+
+## Passo 4: O `<Tipo>` (generics)
+
+**A ideia:** o `<String>` em `List<String>` é uma **etiqueta de conteúdo**: "nesta lista só entra texto". O compilador confere **toda** entrada. Isso se chama **generics**. Analogia: o pote de açúcar com etiqueta "AÇÚCAR". Ninguém guarda sal ali por engano, e quem pega do pote já sabe o que é.
+
+```java
+1   List<String> nomes = new ArrayList<>();
+2   nomes.add("Ana");
+3   nomes.add(42);                  // NÃO COMPILA
+4   String primeiro = nomes.get(0); // não precisa de cast
+```
+
+| Linha | Por quê |
+| :--- | :--- |
+| 3 | 42 não é `String`: *incompatible types* |
+| 4 | o compilador sabe que tudo ali é `String`: `get` já devolve `String` |
+
+**Regra:** `Colecao<Tipo>` faz o compilador barrar o tipo errado na hora de compilar, em vez de o programa quebrar depois. Use sempre.
+
+### Sua vez
+`List<Produto> lista = new ArrayList<>();` Compila `lista.add(new Produto(...))`? E `lista.add("Caneta")`?
+
+> [!TIP]
+> **Resposta: o primeiro compila; o segundo não.** A lista só aceita `Produto`. Um texto não é um Produto.
+
+---
+
+## Passo 5: Números na lista (`Integer` e a pegadinha do `remove`)
+
+**A ideia:** coleções só guardam **objetos**, e `int` não é objeto. Por isso `List<int>` **não compila**. Para cada tipo simples existe uma **classe "embrulho"**, e o Java embrulha e desembrulha sozinho:
+
+| Tipo simples | Embrulho |
 | :--- | :--- |
 | `int` | `Integer` |
 | `double` | `Double` |
@@ -126,324 +191,501 @@ Coleções só armazenam **objetos**, nunca primitivos. Para cada primitivo exis
 | `long` | `Long` |
 
 ```java
-List<Integer> idades = new ArrayList<>(); // não existe List<int>
-idades.add(25);           // AUTOBOXING: o int 25 vira Integer automaticamente
-int primeira = idades.get(0); // UNBOXING: o Integer vira int automaticamente
+1   List<Integer> idades = new ArrayList<>();
+2   idades.add(25);                  // o 25 é embrulhado num Integer sozinho
+3   int primeira = idades.get(0);    // e desembrulhado sozinho
 ```
 
-> [!WARNING]
-> **A pegadinha do `==` com wrappers:** o Java mantém um cache de `Integer` de -128 a 127. Dentro dessa faixa, `Integer a = 100; Integer b = 100; a == b` dá `true`. Fora dela, `Integer a = 1000; Integer b = 1000; a == b` dá **`false`**, porque são objetos distintos. Wrapper é objeto: compare sempre com `.equals()`.
+**A pegadinha mais cobrada:** `remove` tem duas versões (sobrecarga, Módulo 1, Passo 19): `remove(int posição)` e `remove(Object elemento)`. Numa lista de `Integer`, um número solto escolhe **a posição**.
 
-> [!WARNING]
-> **`NullPointerException` no unboxing:** `Integer x = null; int y = x;` compila, mas explode em execução, porque `null` não tem valor primitivo correspondente.
+```java
+1   List<Integer> n = new ArrayList<>(List.of(10, 20, 30, 2));
+2   n.remove(2);
+3   System.out.println(n);
+```
+
+| Linha | O que o compilador escolhe | Lista depois |
+| :--- | :--- | :--- |
+| 1 | `List.of(...)` cria a lista já com os valores | `[10, 20, 30, 2]` |
+| 2 | `2` é um `int`: escolhe `remove(int posição)` e tira **a posição 2**, que é o 30 | `[10, 20, 2]` |
+
+Para remover **o número 2**, embrulhe: `n.remove(Integer.valueOf(2));` → `[10, 20, 30]`.
+
+Duas outras armadilhas dos embrulhos:
+* Embrulho é **objeto**: compare com `.equals()`, não com `==`. Com `Integer a = 1000, b = 1000;`, `a == b` dá **`false`**. (Até 127 dá `true`, porque o Java reaproveita os números pequenos, o que torna o bug ainda mais traiçoeiro.)
+* `Integer x = null; int y = x;` compila, mas dá `NullPointerException`: não existe número para desembrulhar.
+
+**Regras:** `List<Integer>`, nunca `List<int>`. `remove(número)` tira a **posição**; `remove(Integer.valueOf(número))` tira o **valor**. Embrulhos se comparam com `equals`.
+
+### Sua vez
+Lista `[5, 0, 7]`. Como fica depois de `remove(0)`? E, partindo de novo de `[5, 0, 7]`, depois de `remove(Integer.valueOf(0))`?
+
+> [!TIP]
+> **Resposta: `[0, 7]` e `[5, 7]`.** `remove(0)` tira a **posição 0**, que é o 5. `remove(Integer.valueOf(0))` tira o **valor 0**.
 
 ---
 
-## 5. `ArrayList`: a lista do dia a dia
+## Passo 6: Remover enquanto percorre (a armadilha)
 
-É a implementação de `List` que você vai usar em 90% dos casos. Por dentro, é um array que se redimensiona sozinho quando enche.
+**A ideia:** remover elementos **durante** um for-each quebra a contagem interna da lista, e o Java dispara `ConcurrentModificationException`. Analogia: contar as pessoas de uma fila enquanto elas saem dela: você se perde.
 
 ```java
-import java.util.ArrayList;
-import java.util.List;
+1   List<String> nomes = new ArrayList<>(List.of("Ana", "Bruno", "Carla"));
+2   for (String n : nomes) {
+3       if (n.startsWith("A")) {
+4           nomes.remove(n);
+5       }
+6   }
+```
 
-List<String> tarefas = new ArrayList<>();
+| Volta | `n` | O que acontece |
+| :--- | :--- | :--- |
+| 1ª | "Ana" | começa com A: remove. A lista vira `[Bruno, Carla]` |
+| 2ª | | o for-each percebe que a lista mudou por fora: **`ConcurrentModificationException`** |
 
-// Inserir
-tarefas.add("Estudar POO");           // adiciona no fim
-tarefas.add("Fazer exercícios");
-tarefas.add(0, "Tomar café");         // insere na posição 0, empurrando o resto
+> [!WARNING]
+> **Não confie em "às vezes funciona".** Se a condição fosse `startsWith("B")` (remover o **penúltimo**), não daria erro: o laço acharia que já chegou ao fim e terminaria antes de olhar a Carla. O código está errado nos dois casos; num deles o erro só fica escondido.
 
-// Ler
-String primeira = tarefas.get(0);     // "Tomar café"
-int quantas = tarefas.size();         // 3 — repare: size() é MÉTODO, com parênteses
+As duas saídas corretas:
 
-// Atualizar
-tarefas.set(1, "Estudar Coleções");   // substitui o elemento do índice 1
+```java
+// Opção 1: o Iterator, que sabe remover com segurança
+Iterator<String> it = nomes.iterator();
+while (it.hasNext()) {             // ainda tem alguém?
+    String n = it.next();          // pega o próximo
+    if (n.startsWith("A")) {
+        it.remove();               // remove pelo iterador, não pela lista
+    }
+}
 
-// Remover
-tarefas.remove(0);                    // remove pelo ÍNDICE
-tarefas.remove("Fazer exercícios");   // remove pelo OBJETO
+// Opção 2: removeIf (a seta -> é uma lambda, explicada no Módulo 5)
+nomes.removeIf(n -> n.startsWith("A"));
+```
 
-// Consultar
-boolean existe = tarefas.contains("Estudar Coleções"); // true
-int posicao = tarefas.indexOf("Estudar Coleções");     // 0 (ou -1 se não existir)
-boolean vazia = tarefas.isEmpty();
+As duas deixam `[Bruno, Carla]`.
 
-// Percorrer
-for (String t : tarefas) {
-    System.out.println("- " + t);
+**Regra:** nunca chame `lista.remove` dentro de um for-each da mesma lista. Use `Iterator` com `it.remove()` ou `removeIf`.
+
+### Sua vez
+E com o `for` de índice? Lista `[2, 4, 5, 6]`:
+```java
+for (int i = 0; i < pares.size(); i++) {
+    if (pares.get(i) % 2 == 0) pares.remove(i);
 }
 ```
+Como fica a lista?
 
-> [!IMPORTANT]
-> **`remove(int)` vs `remove(Object)`:** numa `List<Integer>`, `lista.remove(2)` remove o elemento da **posição 2**, enquanto `lista.remove(Integer.valueOf(2))` remove o **número 2**. É sobrecarga de método, e uma das pegadinhas mais cobradas em prova.
+> [!TIP]
+> **Resposta: `[4, 5]`.** Não dá exceção, mas **pula** elementos. Com `i` = 0, remove o 2 e todos andam para a esquerda: o 4 vai para a posição 0. Aí o `i` vira 1 e olha o **5**: o 4 nunca foi conferido. Com `i` = 2, olha o 6 e remove. Sobra `[4, 5]`. É mais um motivo para usar `removeIf`.
 
 ---
 
-## 6. `LinkedList`: quando a ponta importa
+## Passo 7: A família das coleções (qual escolher)
 
-`LinkedList` é uma lista duplamente encadeada: cada elemento guarda o endereço do anterior e do próximo.
+**A ideia:** `ArrayList` é uma das várias coleções. Elas se dividem em famílias pelo **comportamento**:
 
-```java
-LinkedList<String> fila = new LinkedList<>();
-fila.addFirst("Urgente");   // insere no começo, custo baixo
-fila.addLast("Normal");
-String primeiro = fila.removeFirst();
+```
+                Collection
+         _________|_________
+        |         |         |
+      List       Set      Queue
+   (ordem e    (sem       (fila)
+   repetição)  repetição)
+
+   Map: chave → valor (família à parte)
 ```
 
-### ArrayList ou LinkedList?
+| Família | Repete? | Tem posição? | Analogia |
+| :--- | :--- | :--- | :--- |
+| `List` | sim | sim (`get(i)`) | uma fila numerada |
+| `Set` | **não** | não | um saco de figurinhas sem repetidas |
+| `Queue` | sim | não: entra no fim, sai do começo | a fila do banco |
+| `Map` | chaves não; valores sim | não: busca pela **chave** | uma agenda: nome → telefone |
+
+O costume é **declarar pela família** e **criar pela classe concreta**:
+
+```java
+List<String> nomes = new ArrayList<>();     // a caixa diz "uma lista"; o objeto é um ArrayList
+```
+
+Assim, se um dia trocar `ArrayList` por `LinkedList`, só esta linha muda. É o polimorfismo do Módulo 2 (Passo 13).
+
+**Regra:** `List`, `Set`, `Map` são **interfaces** (não dão `new`); `ArrayList`, `HashSet`, `HashMap` são as classes concretas.
+
+### Sua vez
+`List<String> l = new List<>();` compila?
+
+> [!TIP]
+> **Resposta: não.** `List` é interface, e interface não vira objeto (Módulo 2, Passo 18): *List is abstract; cannot be instantiated*. Use `new ArrayList<>()`.
+
+---
+
+## Passo 8: `LinkedList` (quando as pontas importam)
+
+**A ideia:** `LinkedList` também é uma `List`, mas guardada de outro jeito: cada elemento sabe **quem vem antes e quem vem depois**, como os vagões de um trem engatados. Inserir no começo é só engatar um vagão novo. Já achar o 500º vagão exige andar vagão por vagão.
+
+```java
+1   LinkedList<String> fila = new LinkedList<>();
+2   fila.addLast("Ana");
+3   fila.addLast("Bia");
+4   fila.addFirst("Urgente");
+5   System.out.println(fila.removeFirst() + " " + fila);
+```
+
+| Linha | Fila depois |
+| :--- | :--- |
+| 2 e 3 | `[Ana, Bia]` |
+| 4 | `[Urgente, Ana, Bia]` |
+| 5 | tira o primeiro e imprime `Urgente [Ana, Bia]` |
 
 | Operação | `ArrayList` | `LinkedList` |
 | :--- | :--- | :--- |
-| Acesso por índice `get(i)` | **rápido** (cálculo direto) | lento (percorre nó a nó) |
-| Inserir/remover no **fim** | rápido | rápido |
-| Inserir/remover no **começo ou meio** | lento (desloca elementos) | **rápido** (religa ponteiros) |
-| Consumo de memória | menor | maior (guarda ponteiros) |
+| Ler a posição `i` | **rápido** | lento (anda vagão por vagão) |
+| Inserir ou remover no **começo** | lento (empurra todos) | **rápido** |
+| Inserir ou remover no **fim** | rápido | rápido |
 
-Na prática: **use `ArrayList` por padrão**. Só troque para `LinkedList` quando o gargalo real for inserção e remoção nas pontas, com pouco acesso por índice. Em código de produção, `ArrayList` vence na maioria das medições reais por causa da localidade de memória.
+**Regra:** use `ArrayList` por padrão. `LinkedList` só quando o programa vive inserindo e removendo nas pontas.
 
----
+### Sua vez
+Um sistema lê a posição `i` de uma lista milhares de vezes e quase nunca insere. Qual usar?
 
-## 7. `Set`: garantindo unicidade
-
-Um `Set` recusa duplicatas silenciosamente. O método `add()` devolve `false` quando o elemento já existe.
-
-```java
-Set<String> emails = new HashSet<>();
-emails.add("renato@email.com");        // true
-boolean adicionou = emails.add("renato@email.com"); // false — já existia
-System.out.println(emails.size());     // 1
-```
-
-### As três implementações
-
-```java
-Set<String> hash = new HashSet<>();        // sem ordem garantida, o mais RÁPIDO
-Set<String> linked = new LinkedHashSet<>(); // mantém a ORDEM DE INSERÇÃO
-Set<String> tree = new TreeSet<>();         // mantém ORDENADO alfabeticamente/numericamente
-```
-
-```java
-Set<String> nomes = new HashSet<>();
-nomes.add("Zeca"); nomes.add("Ana"); nomes.add("Bruno");
-System.out.println(nomes); // ordem imprevisível, ex: [Bruno, Ana, Zeca]
-
-Set<String> ordenados = new TreeSet<>();
-ordenados.add("Zeca"); ordenados.add("Ana"); ordenados.add("Bruno");
-System.out.println(ordenados); // [Ana, Bruno, Zeca] — sempre ordenado
-```
-
-### Como o `HashSet` sabe que é duplicata?
-
-Ele usa dois métodos herdados de `Object`: `hashCode()` e `equals()`. Primeiro compara o hash (rápido); só quando os hashes batem é que chama `equals()` para confirmar.
-
-Consequência prática com objetos seus:
-
-```java
-Set<Produto> produtos = new HashSet<>();
-produtos.add(new Produto("Mouse", 150.0));
-produtos.add(new Produto("Mouse", 150.0)); // entra como DUPLICATA
-System.out.println(produtos.size()); // 2, e não 1
-```
-
-Dois objetos diferentes na memória têm hashes diferentes por padrão. Para o `Set` reconhecê-los como iguais, **sobrescreva `equals()` e `hashCode()`**:
-
-```java
-public class Produto {
-    private String nome;
-    private double preco;
-
-    @Override
-    public boolean equals(Object obj) {
-        if (this == obj) return true;                    // mesmo endereço, é igual
-        if (obj == null || getClass() != obj.getClass()) return false;
-        Produto outro = (Produto) obj;
-        return Double.compare(preco, outro.preco) == 0
-                && Objects.equals(nome, outro.nome);
-    }
-
-    @Override
-    public int hashCode() {
-        return Objects.hash(nome, preco); // usa os MESMOS campos do equals
-    }
-}
-```
-
-> [!IMPORTANT]
-> **O contrato:** se `a.equals(b)` é `true`, então `a.hashCode()` **deve** ser igual a `b.hashCode()`. Sobrescrever um sem o outro quebra o funcionamento de `HashSet` e `HashMap` de forma silenciosa: o objeto entra na coleção e some quando você tenta buscá-lo. Sempre sobrescreva os dois, usando os mesmos campos.
+> [!TIP]
+> **Resposta: `ArrayList`.** Ler por posição é o ponto forte dele e o ponto fraco da `LinkedList`.
 
 ---
 
-## 8. `Map`: pares chave e valor
+## Passo 9: `Set` (sem repetidos)
 
-`Map` associa uma **chave única** a um **valor**. Pense numa agenda telefônica: o nome é a chave, o telefone é o valor.
-
-```java
-import java.util.HashMap;
-import java.util.Map;
-
-Map<String, Double> estoque = new HashMap<>();
-
-// Inserir/atualizar
-estoque.put("Mouse", 150.00);
-estoque.put("Teclado", 320.00);
-estoque.put("Mouse", 175.00); // SUBSTITUI o valor: chave duplicada não duplica entrada
-
-// Ler
-Double preco = estoque.get("Mouse");          // 175.0
-Double inexistente = estoque.get("Monitor");  // null
-Double comPadrao = estoque.getOrDefault("Monitor", 0.0); // 0.0 — evita null
-
-// Consultar
-boolean temChave = estoque.containsKey("Teclado");
-boolean temValor = estoque.containsValue(320.00);
-int tamanho = estoque.size();
-
-// Remover
-estoque.remove("Teclado");
-```
-
-### Percorrendo um Map
+**A ideia:** um `Set` **recusa repetidos** sem dar erro: o `add` simplesmente devolve `false`. Analogia: o álbum de figurinhas. A repetida não entra.
 
 ```java
-// Só as chaves
-for (String produto : estoque.keySet()) {
-    System.out.println(produto);
-}
-
-// Só os valores
-for (Double valor : estoque.values()) {
-    System.out.println(valor);
-}
-
-// Chave e valor juntos: a forma preferida
-for (Map.Entry<String, Double> entrada : estoque.entrySet()) {
-    System.out.println(entrada.getKey() + " custa R$ " + entrada.getValue());
-}
+1   Set<String> emails = new HashSet<>();
+2   boolean r1 = emails.add("a@x.com");
+3   boolean r2 = emails.add("a@x.com");
+4   System.out.println(r1 + " " + r2 + " " + emails.size());
 ```
 
-### Implementações de Map
+| Linha | O que acontece | Devolve |
+| :--- | :--- | :--- |
+| 2 | é novo: entra | `true` |
+| 3 | repetido: **não entra**, sem erro | `false` |
+| 4 | | imprime `true false 1` |
 
-| Implementação | Comportamento |
-| :--- | :--- |
-| `HashMap` | sem ordem, o mais rápido, uso geral |
-| `LinkedHashMap` | mantém a ordem de inserção |
-| `TreeMap` | mantém as chaves ordenadas |
+As três versões diferem **na ordem**:
 
-> [!NOTE]
-> A chave de um `HashMap` segue a mesma regra do `HashSet`: se for um objeto seu, sobrescreva `equals()` e `hashCode()`. `String` e os wrappers já vêm com os dois implementados corretamente, por isso funcionam sem esforço.
+| Classe | Ordem ao imprimir | Exemplo com Zeca, Ana, Bruno |
+| :--- | :--- | :--- |
+| `HashSet` | **sem ordem garantida** (a mais rápida) | imprevisível |
+| `LinkedHashSet` | a ordem em que entraram | `[Zeca, Ana, Bruno]` |
+| `TreeSet` | **ordenada** | `[Ana, Bruno, Zeca]` |
+
+Um `Set` **não tem** `get(i)`: não existe "posição". Para ver os elementos, percorra com for-each.
+
+**Regra:** `Set` = sem repetidos. `HashSet` sem ordem, `LinkedHashSet` na ordem de entrada, `TreeSet` ordenado.
+
+### Sua vez
+`Set<Integer> s = new TreeSet<>(List.of(5, 1, 5, 3, 1));` O que imprime `System.out.println(s + " " + s.size());`?
+
+> [!TIP]
+> **Resposta: `[1, 3, 5] 3`.** Os repetidos (5 e 1) entram uma vez só, e o `TreeSet` ordena.
 
 ---
 
-## 9. Ordenação de coleções
+## Passo 10: `Set` com objetos seus (`equals` e `hashCode`)
 
-### Ordenação natural
+**A ideia:** como o `HashSet` sabe que dois elementos são "o mesmo"? Ele pergunta ao `hashCode()` e ao `equals()` de cada objeto. `String` e `Integer` já vêm com os dois prontos. **As suas classes não**: o padrão compara **endereços** (Módulo 2, Passo 2), e dois `new` nunca são iguais.
 
 ```java
-List<String> nomes = new ArrayList<>(List.of("Zeca", "Ana", "Bruno"));
-Collections.sort(nomes);          // [Ana, Bruno, Zeca]
-Collections.reverse(nomes);       // inverte a ordem atual
-Collections.shuffle(nomes);       // embaralha
-
-List<Integer> nums = new ArrayList<>(List.of(5, 1, 9));
-Collections.sort(nums);           // [1, 5, 9]
-System.out.println(Collections.max(nums)); // 9
-System.out.println(Collections.min(nums)); // 1
+1   class Produto {
+2       String nome; double preco;
+3       Produto(String n, double p) { nome = n; preco = p; }
+4   }
+5
+6   Set<Produto> ps = new HashSet<>();
+7   ps.add(new Produto("Mouse", 150));
+8   ps.add(new Produto("Mouse", 150));
+9   System.out.println(ps.size());
 ```
 
-Isso funciona porque `String` e `Integer` implementam a interface `Comparable`.
+| Linha | O que o `HashSet` pergunta | Resultado |
+| :--- | :--- | :--- |
+| 8 | "este objeto é igual a algum que já tenho?" Pelo padrão, compara endereços: são dois `new`, então **não** | entra |
+| 9 | | `2` (o "repetido" entrou) |
 
-### `Comparable`: a ordem natural do seu objeto
-
-Para ordenar objetos seus, implemente `Comparable<T>` e defina o critério padrão:
+A solução é ensinar a classe a se comparar, sobrescrevendo **os dois** métodos com o **mesmo critério** (o molde completo está no Módulo 7, Passo 8):
 
 ```java
-public class Produto implements Comparable<Produto> {
-    private String nome;
-    private double preco;
+@Override
+public boolean equals(Object o) {
+    if (this == o) return true;
+    if (!(o instanceof Produto)) return false;
+    Produto x = (Produto) o;
+    return nome.equals(x.nome) && preco == x.preco;
+}
 
-    @Override
-    public int compareTo(Produto outro) {
-        // Regra do retorno:
-        //   negativo -> este vem ANTES
-        //   zero     -> empate
-        //   positivo -> este vem DEPOIS
-        return Double.compare(this.preco, outro.preco); // ordem natural: por preço
-    }
+@Override
+public int hashCode() {
+    return Objects.hash(nome, preco);      // os mesmos campos do equals
 }
 ```
 
+Com isso, a linha 9 imprime `1`.
+
+**Regra:** para `HashSet` e `HashMap` reconhecerem objetos seus como iguais, sobrescreva `equals` **e** `hashCode`, usando os mesmos atributos. Só um dos dois não funciona.
+
+### Sua vez
+Por que não basta sobrescrever só o `equals`?
+
+> [!TIP]
+> **Resposta:** o `HashSet` usa **primeiro** o `hashCode` para escolher a "gaveta" onde procurar. Sem sobrescrever o `hashCode`, dois produtos iguais caem em gavetas diferentes, e o `equals` nem chega a ser chamado. Os dois continuam entrando.
+
+---
+
+## Passo 11: `Map` (chave → valor)
+
+**A ideia:** um `Map` guarda **pares**: uma **chave** única aponta para um **valor**. Você busca pelo **nome da chave**, não pela posição. Analogia: a agenda do celular. O nome é a chave; o telefone é o valor. Salvar o mesmo nome de novo **troca** o telefone, não cria outro contato.
+
 ```java
-Collections.sort(listaDeProdutos); // agora funciona, ordenando por preço
+1   Map<String, Double> estoque = new HashMap<>();
+2   estoque.put("Mouse", 150.0);
+3   estoque.put("Teclado", 320.0);
+4   estoque.put("Mouse", 175.0);
+5   System.out.println(estoque.get("Mouse"));
+6   System.out.println(estoque.get("Monitor"));
+7   System.out.println(estoque.getOrDefault("Monitor", 0.0));
+8   System.out.println(estoque.size());
+```
+
+Desmontando a linha 1: `Map<String, Double>` = "um mapa cuja **chave** é `String` e cujo **valor** é `Double`".
+
+| Linha | O que acontece | Mapa depois | Saída |
+| :--- | :--- | :--- | :--- |
+| 2 | chave nova | `{Mouse=150.0}` | |
+| 3 | chave nova | `{Mouse=150.0, Teclado=320.0}` | |
+| 4 | chave **já existe**: **troca** o valor | `{Mouse=175.0, Teclado=320.0}` | |
+| 5 | busca pela chave | | `175.0` |
+| 6 | chave que não existe: devolve `null` | | `null` |
+| 7 | não existe: devolve o **padrão** que você deu | | `0.0` |
+| 8 | dois pares | | `2` |
+
+Outros: `containsKey("Mouse")` (a chave existe?), `remove("Teclado")` (tira o par). As versões: `HashMap` (sem ordem), `LinkedHashMap` (ordem de entrada), `TreeMap` (chaves ordenadas).
+
+**Regras:** `put` cria ou **troca**; `get` busca pela chave (ou `null`); `getOrDefault` evita o `null`.
+
+### Sua vez
+```java
+Map<String, Integer> idades = new HashMap<>();
+idades.put("Ana", 20);
+idades.put("Ana", idades.get("Ana") + 1);
+System.out.println(idades.get("Ana"));
 ```
 
 > [!TIP]
-> Para comparar números, use `Double.compare(a, b)` e `Integer.compare(a, b)` em vez de `(int)(a - b)`. A subtração pode estourar o limite do `int` e inverter o resultado silenciosamente.
-
-### `Comparator`: ordens alternativas
-
-`Comparable` define **uma** ordem natural. Quando você precisa de outras, usa `Comparator`:
-
-```java
-// Ordenar por nome, ignorando a ordem natural (preço)
-listaDeProdutos.sort(new Comparator<Produto>() {
-    @Override
-    public int compare(Produto a, Produto b) {
-        return a.getNome().compareTo(b.getNome());
-    }
-});
-```
-
-No Módulo 5 isso vai encolher para uma linha com lambdas:
-
-```java
-listaDeProdutos.sort(Comparator.comparing(Produto::getNome));
-```
+> **Resposta: `21`.** O `get` lê 20, soma 1, e o `put` na mesma chave **troca** o valor.
 
 ---
 
-## 10. `Iterator` e a armadilha da remoção
+## Passo 12: Contar com um `Map` (o uso mais comum)
 
-Este erro pega quase todo mundo uma vez:
-
-```java
-List<String> nomes = new ArrayList<>(List.of("Ana", "Bruno", "Carla"));
-
-for (String n : nomes) {
-    if (n.startsWith("B")) {
-        nomes.remove(n); // ConcurrentModificationException
-    }
-}
-```
-
-Modificar uma coleção enquanto o `for-each` a percorre quebra o iterador interno. As saídas corretas:
+**A ideia:** o `Map` é a ferramenta para **contar** coisas: quantas vezes cada palavra aparece, quantos pedidos cada cliente fez. O truque é a linha `put(chave, getOrDefault(chave, 0) + 1)`: "pegue a contagem atual (ou 0, se for a primeira vez), some 1 e guarde".
 
 ```java
-// Opção 1: Iterator explícito, com o remove() dele
-Iterator<String> it = nomes.iterator();
-while (it.hasNext()) {
-    String n = it.next();
-    if (n.startsWith("B")) {
-        it.remove(); // seguro: o iterador sabe do que aconteceu
-    }
-}
-
-// Opção 2 (Java 8+): removeIf, mais direto
-nomes.removeIf(n -> n.startsWith("B"));
+1   String[] palavras = {"sol", "mar", "sol", "céu", "sol"};
+2   Map<String, Integer> cont = new TreeMap<>();
+3   for (String p : palavras) {
+4       cont.put(p, cont.getOrDefault(p, 0) + 1);
+5   }
+6   for (Map.Entry<String, Integer> e : cont.entrySet()) {
+7       System.out.println(e.getKey() + " = " + e.getValue());
+8   }
 ```
+
+| Volta | `p` | `getOrDefault` devolve | Mapa depois |
+| :--- | :--- | :--- | :--- |
+| 1ª | sol | 0 (primeira vez) | `{sol=1}` |
+| 2ª | mar | 0 | `{mar=1, sol=1}` |
+| 3ª | sol | 1 | `{mar=1, sol=2}` |
+| 4ª | céu | 0 | `{céu=1, mar=1, sol=2}` |
+| 5ª | sol | 2 | `{céu=1, mar=1, sol=3}` |
+
+O `TreeMap` deixa as chaves em ordem alfabética. Saída: `céu = 1`, `mar = 1`, `sol = 3`.
+
+As linhas 6 e 7 são o jeito de **percorrer** um mapa. Desmontando:
+
+| Pedaço | O que significa |
+| :--- | :--- |
+| `cont.entrySet()` | o conjunto de **pares** do mapa |
+| `Map.Entry<String, Integer> e` | cada par, com chave `String` e valor `Integer` |
+| `e.getKey()` e `e.getValue()` | a chave e o valor do par |
+
+Se só precisar das chaves: `for (String k : cont.keySet())`. Só dos valores: `for (Integer v : cont.values())`.
+
+**Regra:** para contar, `put(x, getOrDefault(x, 0) + 1)`. Para percorrer pares, `entrySet()` com `getKey()` e `getValue()`.
+
+### Sua vez
+Com `{"a", "b", "a"}` e um `HashMap`, quanto vale `cont.get("a")` no fim? E `cont.get("c")`?
+
+> [!TIP]
+> **Resposta: `2` e `null`.** "a" aparece duas vezes. "c" nunca foi posto no mapa, e `get` de uma chave inexistente devolve `null`.
 
 ---
 
-## 11. Tabela de decisão rápida
+## Passo 13: Ordenar com `Collections.sort`
+
+**A ideia:** a classe `Collections` traz ferramentas prontas para listas: ordenar, inverter, achar o maior e o menor.
+
+```java
+1   List<String> ns = new ArrayList<>(List.of("Zeca", "Ana", "Bruno"));
+2   Collections.sort(ns);
+3   System.out.println(ns);
+4   Collections.reverse(ns);
+5   System.out.println(ns);
+6   List<Integer> ni = new ArrayList<>(List.of(5, 1, 9));
+7   Collections.sort(ni);
+8   System.out.println(ni + " " + Collections.max(ni) + " " + Collections.min(ni));
+```
+
+| Linha | O que faz | Saída |
+| :--- | :--- | :--- |
+| 2 e 3 | ordena em ordem alfabética | `[Ana, Bruno, Zeca]` |
+| 4 e 5 | **inverte** a ordem atual (não ordena ao contrário do nada) | `[Zeca, Bruno, Ana]` |
+| 7 e 8 | números em ordem crescente | `[1, 5, 9] 9 1` |
+
+**A pegadinha:** na ordem do Java, **maiúsculas vêm antes de minúsculas**. `["banana", "Uva", "abacate"]` ordenada vira `[Uva, abacate, banana]`.
+
+**Regra:** `Collections.sort(lista)` ordena textos e números sozinho. Funciona porque `String` e `Integer` sabem se comparar (Passo 14).
+
+### Sua vez
+Por que `Collections.sort` com uma lista de `Produto` (uma classe sua, sem nada especial) não compila?
+
+> [!TIP]
+> **Resposta:** o Java não sabe **qual produto vem antes**: pelo nome? pelo preço? A classe precisa dizer, implementando `Comparable` (Passo 14), ou você passa um `Comparator` (Passo 15).
+
+---
+
+## Passo 14: `Comparable` (a ordem natural da sua classe)
+
+**A ideia:** para a sua classe poder ser ordenada, ela implementa a interface `Comparable` e escreve o método **`compareTo`**, que compara **este** objeto com **outro** e devolve um número:
+
+| `compareTo` devolve | Significa |
+| :--- | :--- |
+| **negativo** | este vem **antes** |
+| **zero** | empate |
+| **positivo** | este vem **depois** |
+
+Analogia: o juiz de uma fila de alturas. Ele olha dois alunos e diz "este vai antes", "empate" ou "este vai depois". O `sort` chama o juiz quantas vezes precisar.
+
+```java
+1   class Aluno implements Comparable<Aluno> {
+2       String nome; double nota;
+3       Aluno(String n, double t) { nome = n; nota = t; }
+4
+5       @Override
+6       public int compareTo(Aluno outro) {
+7           return Double.compare(this.nota, outro.nota);
+8       }
+9   }
+10
+11  List<Aluno> al = new ArrayList<>(List.of(
+12      new Aluno("Caio", 7.5), new Aluno("Ana", 9.0), new Aluno("Bia", 6.0)));
+13  Collections.sort(al);
+```
+
+A linha 7 usa `Double.compare(a, b)`, que já devolve negativo, zero ou positivo:
+
+| Comparação | `Double.compare` | Quem vem antes |
+| :--- | :--- | :--- |
+| Caio (7.5) com Ana (9.0) | negativo | Caio |
+| Bia (6.0) com Caio (7.5) | negativo | Bia |
+
+Resultado: `[Bia(6.0), Caio(7.5), Ana(9.0)]`, da menor nota para a maior.
+
+**Regras:** `implements Comparable<SuaClasse>` + `public int compareTo(SuaClasse outro)`. Para números, use `Double.compare` ou `Integer.compare`. Para textos, `this.nome.compareTo(outro.nome)`.
+
+### Sua vez
+Como mudar a linha 7 para ordenar da **maior** nota para a menor?
+
+> [!TIP]
+> **Resposta:** inverta a ordem dos argumentos: `return Double.compare(outro.nota, this.nota);`. Agora a nota maior dá "negativo" e vem antes.
+
+---
+
+## Passo 15: `Comparator` (outras ordens, sem mexer na classe)
+
+**A ideia:** o `Comparable` define **uma** ordem, a "natural". Para ordenar de **outro** jeito (por nome, em vez de nota), você entrega à lista um **`Comparator`**: um juiz avulso, escrito fora da classe.
+
+```java
+1   al.sort(new Comparator<Aluno>() {
+2       @Override
+3       public int compare(Aluno p, Aluno q) {
+4           return p.nome.compareTo(q.nome);
+5       }
+6   });
+```
+
+Desmontando a linha 1: `new Comparator<Aluno>() { ... }` cria, ali mesmo, um objeto de uma classe **sem nome** que implementa a interface `Comparator`. É verboso; o Módulo 5 mostra a forma curta:
+
+```java
+al.sort(Comparator.comparing(Aluno::getNome));
+```
+
+Depois da linha 6, a lista fica `[Ana(9.0), Bia(6.0), Caio(7.5)]`.
+
+| | `Comparable` | `Comparator` |
+| :--- | :--- | :--- |
+| Onde fica | **dentro** da classe | **fora**, avulso |
+| Método | `compareTo(outro)` (um parâmetro) | `compare(a, b)` (dois parâmetros) |
+| Quantas ordens | uma (a natural) | quantas quiser |
+| Uso | `Collections.sort(lista)` | `lista.sort(comparador)` |
+
+**Regra:** `Comparable` = a ordem padrão da classe. `Comparator` = qualquer outra ordem, sem mexer na classe.
+
+### Sua vez
+Quanto vale `"b".compareTo("a")`? E `"a".compareTo("b")`?
+
+> [!TIP]
+> **Resposta: positivo (1) e negativo (-1).** "b" vem **depois** de "a", então `"b".compareTo("a")` é positivo. O contrário é negativo.
+
+---
+
+## Passo 16: Qual coleção usar (tabela de decisão)
 
 | Preciso de... | Use |
 | :--- | :--- |
-| Lista com ordem e repetição, acesso por índice | `ArrayList` |
-| Muita inserção/remoção nas pontas | `LinkedList` |
-| Garantir que não há repetidos | `HashSet` |
-| Sem repetidos, mantendo ordem de inserção | `LinkedHashSet` |
-| Sem repetidos e sempre ordenado | `TreeSet` |
-| Buscar valor por uma chave | `HashMap` |
-| Buscar por chave, mantendo chaves ordenadas | `TreeMap` |
-| Tamanho fixo e conhecido, performance máxima | array `[]` |
+| uma lista com ordem, repetição e acesso por posição | `ArrayList` |
+| inserir e remover muito nas pontas | `LinkedList` |
+| garantir que não há repetidos | `HashSet` |
+| sem repetidos, na ordem em que entraram | `LinkedHashSet` |
+| sem repetidos e sempre ordenado | `TreeSet` |
+| buscar um valor por uma chave | `HashMap` |
+| buscar por chave, com as chaves ordenadas | `TreeMap` |
+| tamanho fixo e conhecido | vetor `[]` |
+
+### Sua vez
+Qual usar para: (a) a lista de produtos de um carrinho, que pode ter o mesmo produto duas vezes; (b) o conjunto de CPFs já cadastrados; (c) o saldo de cada conta, buscado pelo número da conta?
+
+> [!TIP]
+> **Resposta:** (a) `ArrayList` (aceita repetidos e mantém a ordem). (b) `HashSet` (sem repetidos, e a busca com `contains` é rápida). (c) `HashMap<Integer, Double>` (número da conta → saldo).
+
+---
+
+## Resumo: as regras do módulo
+
+| # | Regra |
+| :--- | :--- |
+| 1 | Matriz: `m[linha][coluna]`; dois `for`, o de fora nas linhas |
+| 2 | `ArrayList`: `add`, `get(i)`, `size()`; cresce sozinho |
+| 3 | `add(i, x)` empurra, `remove` puxa, `set` troca; recontar as posições |
+| 4 | `<Tipo>` faz o compilador barrar o tipo errado |
+| 5 | `List<Integer>`; `remove(2)` tira a posição, `remove(Integer.valueOf(2))` tira o valor |
+| 6 | Não remova dentro do for-each: use `Iterator` ou `removeIf` |
+| 7 | `List`, `Set`, `Map` são interfaces; crie com `ArrayList`, `HashSet`, `HashMap` |
+| 8 | `ArrayList` por padrão; `LinkedList` para as pontas |
+| 9 | `Set` recusa repetidos (`add` devolve `false`); `TreeSet` ordena |
+| 10 | Objetos seus no `HashSet`: sobrescreva `equals` e `hashCode` juntos |
+| 11 | `Map`: `put` cria ou troca; `get` devolve o valor ou `null` |
+| 12 | Contar: `put(x, getOrDefault(x, 0) + 1)`; percorrer com `entrySet()` |
+| 13 | `Collections.sort`, `reverse`, `max`, `min`; maiúsculas antes de minúsculas |
+| 14 | `Comparable`: `compareTo` devolve negativo (antes), zero ou positivo (depois) |
+| 15 | `Comparator`: outra ordem, de fora da classe |
+| 16 | Escolha pela pergunta: repete? tem posição? busca por chave? precisa de ordem? |

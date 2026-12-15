@@ -13,11 +13,12 @@ Este roteiro de estudos serve para guiar seu aprendizado de Java estruturando o 
 | [5](#-módulo-5-java-moderno-java-8-e-recursos-avançados) | Java Moderno | Módulos 3 e 4 | escrever código declarativo com Streams e lambdas |
 | [6](#-módulo-6-ecossistema-profissional-e-spring-boot) | Spring Boot | todos | construir APIs REST conectadas a banco de dados |
 | [7](#-módulo-7-revisão-para-a-prova-de-poo) | Revisão: Prova de POO | Módulo 2 | resolver as questões da prova de POO da CESAR School |
+| [8](#-módulo-8-revisão-para-a-2ª-prova-de-poo) | Revisão: 2ª Prova de POO | Módulos 2 e 7 | resolver questões de exceções, threads e classes no estilo do professor |
 
-**Estrutura de cada módulo:** teoria completa, dois exemplos comentados, dois desafios guiados para completar, uma lista de 50 exercícios de implementação e um simulado de 50 questões com gabarito comentado.
+**Estrutura de cada módulo:** uma teoria em **passos** (uma ideia por vez, código numerado, a tabela do "dedo" mostrando linha por linha o que acontece, a regra numa frase e um "sua vez" com a resposta escondida), dois exemplos comentados, dois desafios guiados para completar, uma lista de exercícios de implementação e um simulado com gabarito comentado.
 
 > [!TIP]
-> **Como estudar:** leia a teoria, rode os exemplos e leia o código deles, complete os desafios guiados (os `// TODO:`) e só então ataque as listas. Os simulados servem para checar o que ficou de fato, e o gabarito comentado explica o porquê de cada resposta, não apenas qual é a letra certa.
+> **Como estudar:** faça cada "sua vez" da teoria **no papel, antes de abrir a resposta**, rode os exemplos e leia o código deles, complete os desafios guiados (os `// TODO:`) e só então ataque as listas. Os simulados servem para checar o que ficou de fato, e o gabarito comentado explica o porquê de cada resposta, não apenas qual é a letra certa.
 
 **Pré-requisito para rodar tudo:** JDK 17 ou superior. Confira com `java -version` e `javac -version`.
 
@@ -156,3 +157,27 @@ Este roteiro de estudos serve para guiar seu aprendizado de Java estruturando o 
 
 > [!NOTE]
 > Diferente dos outros módulos, as listas deste têm 25 e 40 questões, não 50: o módulo foi feito para caber na véspera da prova.
+
+---
+
+## 🎯 Módulo 8: Revisão para a 2ª Prova de POO
+**Objetivo:** Preparar para a segunda prova de POO da CESAR School (prof. Maurício Braga). Diferente do Módulo 7, este **ensina** a matéria do começo: exceções, threads (que não aparecem em nenhum outro módulo), o Spring do cadastro de clientes e a 4ª lista.
+*   **Tópicos:**
+    *   Os três tipos de erro, a árvore `Throwable` e exceções checadas contra não checadas.
+    *   `try`, `catch` e `finally`: o fluxo, a ordem dos `catch` e quando o `finally` não roda.
+    *   `throw` contra `throws`, sobrescrita com `throws` e exceções próprias.
+    *   Validação no setter com `IllegalArgumentException` (o `Cliente` e o `Produto`).
+    *   Threads: `extends Thread` contra `Runnable`, `start` contra `run`, `sleep`, `join` e `synchronized`.
+    *   Lendo código real: as threads do *Jungle Hunt 4K*.
+    *   As camadas do cadastro de clientes com Spring Boot e JPA, e a EletricShop da 4ª lista.
+    *   A 2ª prova do período passado resolvida, e o que volta da 1ª prova.
+*   **Recursos do Módulo:**
+    *   👣 [**Passo a passo (comece por aqui)**: uma ideia por vez, com o "dedo" andando pelo código](./modulo8/passo_a_passo.md)
+    *   📖 [Teoria do Módulo 8](./modulo8/teoria.md)
+    *   💻 [Exemplo de Código 1 (Exceções: o que será impresso?)](./modulo8/Exemplo1.java) | [Exemplo de Código 2 (Threads rodando de verdade)](./modulo8/Exemplo2.java)
+    *   📝 [Desafio Guiado 1 (Pilha com exceções e Produto)](./modulo8/Exercicio1.java) | [Desafio Guiado 2 (Downloads e Corrida dos Dragões)](./modulo8/Exercicio2.java)
+    *   ✏️ [Os Exercícios do Professor (27 Questões)](./modulo8/lista_exercicios.md)
+    *   ✏️ [Simulado da 2ª Prova (48 Questões)](./modulo8/lista_exercicios_prep.md)
+
+> [!NOTE]
+> Como no Módulo 7, as listas têm 27 e 48 questões, não 50: o módulo foi feito para caber no dia da prova.
