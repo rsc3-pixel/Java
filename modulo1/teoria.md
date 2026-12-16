@@ -6,7 +6,7 @@ Este módulo ensina a base do Java **um pedaço de cada vez**, sempre do mesmo j
 2. **Um código pequeno com as linhas numeradas.**
 3. **O "dedo":** uma tabela que mostra, linha por linha, por onde o Java passa e quanto vale cada variável.
 4. **A regra numa frase**, para levar para a prova.
-5. **Sua vez:** uma variação para resolver **no papel**. A resposta vem logo abaixo, numa caixa verde. **Tente antes de ler.**
+5. **Sua vez:** uma variação para resolver **no papel**. A resposta fica fechada logo abaixo, no botão "Ver resposta". **Tente antes de abrir.**
 
 > [!IMPORTANT]
 > Não pule passos. Cada um usa o anterior. Errou um "sua vez"? Releia o passo antes de seguir.

@@ -44,7 +44,8 @@ public class Produto {
     /**
      * CONSTRUTOR VAZIO OBRIGATÓRIO.
      * O JPA instancia a entidade por reflexão ao ler o banco, e para isso
-     * precisa de um construtor sem argumentos. Sem ele, a aplicação nem sobe.
+     * precisa de um construtor sem argumentos. Sem ele, a aplicação sobe, mas
+     * a primeira leitura do banco falha: "No default constructor for entity".
      */
     public Produto() {
     }

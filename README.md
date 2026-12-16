@@ -65,4 +65,4 @@ cd modulo6/projeto-spring
 
 *   Os arquivos `ExemploN.java` estão **prontos**: rode e leia o código junto com os comentários.
 *   Os arquivos `ExercicioN.java` estão **incompletos de propósito**, marcados com `// TODO:`. É onde você escreve.
-*   As listas `lista_exercicios.md` pedem implementação; as `lista_exercicios_prep.md` são de múltipla escolha, com gabarito comentado no final do arquivo.
+*   As listas `lista_exercicios.md` pedem implementação; as `lista_exercicios_prep.md` são de múltipla escolha, com a resposta comentada fechada logo abaixo de cada questão (no aplicativo, o botão "Ver resposta").

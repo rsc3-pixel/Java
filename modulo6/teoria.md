@@ -331,7 +331,7 @@ Repare que o `id` é `Long` e não `long`: começa como `null` ("ainda não foi 
 Se você escreve um construtor com parâmetros e apaga o `public Produto() { }`, o que acontece com o construtor vazio? (Módulo 2, Passo 4.)
 
 > [!TIP]
-> **Resposta:** ele **deixa de existir**: escrever qualquer construtor faz o vazio invisível sumir. O JPA não conseguiria criar os objetos e o programa daria erro. Por isso o projeto escreve o vazio explicitamente.
+> **Resposta:** ele **deixa de existir**: escrever qualquer construtor faz o vazio invisível sumir. A aplicação ainda sobe, mas na primeira leitura do banco o JPA não consegue criar o objeto: dá *No default constructor for entity* e a requisição devolve 500. Por isso o projeto escreve o vazio explicitamente.
 
 ---
 
