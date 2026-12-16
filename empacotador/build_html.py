@@ -260,6 +260,14 @@ def slug(texto):
     return re.sub(r"[\s]+", "-", t).strip("-")
 
 
+def celulas(linha):
+    """Divide uma linha de tabela nas barras. Uma barra escrita como \\| faz
+    parte do texto da celula (o operador || do Java, por exemplo), entao so
+    as barras sem contrabarra antes separam colunas."""
+    partes = re.split(r"(?<!\\)\|", linha.strip().strip("|"))
+    return [p.strip().replace("\\|", "|") for p in partes]
+
+
 def markdown(md, prefixo_id=""):
     """Converte um documento Markdown inteiro em HTML. Devolve (html, indice)."""
     linhas = md.split("\n")
@@ -315,6 +323,14 @@ def markdown(md, prefixo_id=""):
             # O corpo da citacao e Markdown completo: pode conter blocos de
             # codigo, listas e tabelas. Converte recursivamente.
             corpo, _ = markdown("\n".join(buf), prefixo_id)
+            # Uma dica que comeca com **Resposta** e o gabarito de um "Sua vez"
+            # ou de uma questao: fica fechada, para o aluno tentar antes de ver.
+            if especie == "tip" and buf and buf[0].lstrip().startswith("**Resposta"):
+                out.append(
+                    '<details class="resposta"><summary>Ver resposta</summary>'
+                    f'<div class="alerta tip">{corpo}</div></details>'
+                )
+                continue
             cabecalho = (
                 f'<div class="alerta-tit">{titulos.get(especie, especie.title())}</div>'
                 if m else ""
@@ -325,7 +341,7 @@ def markdown(md, prefixo_id=""):
         # --- tabela ---
         if strip.startswith("|") and i + 1 < len(linhas) and re.match(r"^\s*\|[\s:|-]+\|?\s*$", linhas[i + 1]):
             fechar_listas()
-            cabecalho = [c.strip() for c in strip.strip("|").split("|")]
+            cabecalho = celulas(strip)
             sep = [c.strip() for c in linhas[i + 1].strip().strip("|").split("|")]
             alinhas = []
             for s in sep:
@@ -338,7 +354,7 @@ def markdown(md, prefixo_id=""):
             i += 2
             corpo = []
             while i < len(linhas) and linhas[i].strip().startswith("|"):
-                corpo.append([c.strip() for c in linhas[i].strip().strip("|").split("|")])
+                corpo.append(celulas(linhas[i]))
                 i += 1
             ths = "".join(
                 f"<th{alinhas[j] if j < len(alinhas) else ''}>{inline(c)}</th>"

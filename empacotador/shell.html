@@ -135,6 +135,7 @@ body{
 #doc code{
   background:var(--bg-3);padding:.15em .38em;border-radius:5px;font-size:.875em;
   font-family:"Cascadia Code",Consolas,"SF Mono",Menlo,monospace;
+  font-variant-ligatures:none;font-feature-settings:"calt" 0,"liga" 0;
 }
 #doc del{color:var(--tx-3)}
 
@@ -153,6 +154,7 @@ body{
 .bloco-codigo code{
   background:none;padding:0;font-size:12.9px;line-height:1.55;color:var(--cod-tx);
   font-family:"Cascadia Code",Consolas,"SF Mono",Menlo,monospace;
+  font-variant-ligatures:none;font-feature-settings:"calt" 0,"liga" 0;
 }
 .bloco-codigo .lang{
   position:absolute;top:9px;right:62px;font-size:10px;color:var(--tx-3);
@@ -175,12 +177,24 @@ body{
 .nota-arquivo{
   margin:-2px 0 10px; font-size:12.5px; color:var(--tx-2);
   font-family:ui-monospace,"Cascadia Code",Consolas,monospace;
+  font-variant-ligatures:none;font-feature-settings:"calt" 0,"liga" 0;
 }
 
 .alerta{
   border:1px solid var(--bd);border-left:3px solid var(--tx-3);border-radius:7px;
   padding:11px 15px;margin:0 0 15px;background:var(--bg-2);font-size:14px;
 }
+.resposta{margin:0 0 15px}
+.resposta>summary{
+  display:inline-block;cursor:pointer;list-style:none;user-select:none;
+  padding:6px 13px;border:1px solid var(--bd);border-radius:7px;
+  background:var(--bg-2);font-size:13px;font-weight:600;color:#1a7f37;
+}
+.resposta>summary::-webkit-details-marker{display:none}
+.resposta>summary:hover{border-color:#1a7f37}
+.resposta[open]>summary{margin-bottom:8px}
+html[data-t="escuro"] .resposta>summary{color:#3fb950}
+html[data-t="escuro"] .resposta>summary:hover{border-color:#3fb950}
 .alerta-tit{font-weight:650;margin-bottom:4px;font-size:12.5px;text-transform:uppercase;letter-spacing:.3px}
 .alerta>*:last-child{margin-bottom:0}
 .alerta .bloco-codigo{margin:9px 0 0}
@@ -355,6 +369,7 @@ function abrir(id, ancora){
 
   ligarCopiar();
   document.body.classList.remove("menu");
+  guardarLeitura();
 
   if(ancora){
     const alvo = document.getElementById(ancora);
@@ -414,6 +429,31 @@ function atualizarProgresso(){
   $("#ppct").textContent = p + "%";
 }
 principal.addEventListener("scroll", atualizarProgresso, {passive:true});
+
+/* ---------- onde parei ----------
+   Guarda a secao aberta e a rolagem como fracao (0 = topo, 1 = fim), para a
+   posicao continuar certa mesmo se a janela mudar de tamanho. A escrita espera
+   a rolagem parar, em vez de gravar a cada pixel. */
+const CHAVE_LEITURA = "leitura-java";
+let gravacao = null;
+function guardarLeitura(){
+  clearTimeout(gravacao);
+  gravacao = setTimeout(() => {
+    const h = principal.scrollHeight - principal.clientHeight;
+    const fracao = h > 0 ? principal.scrollTop / h : 0;
+    try{ localStorage.setItem(CHAVE_LEITURA, JSON.stringify({id: atual, fracao})); }catch(e){}
+  }, 400);
+}
+principal.addEventListener("scroll", guardarLeitura, {passive:true});
+
+function retomarLeitura(){
+  let salvo = null;
+  try{ salvo = JSON.parse(localStorage.getItem(CHAVE_LEITURA)); }catch(e){}
+  if(!salvo || !mapa.has(salvo.id)){ abrir("inicio"); return; }
+  abrir(salvo.id);
+  const h = principal.scrollHeight - principal.clientHeight;
+  principal.scrollTo({top: salvo.fracao * h, behavior: "instant"});
+}
 
 /* ---------- busca ---------- */
 const textoPuro = new Map();
@@ -499,7 +539,11 @@ function realcar(q){
     frag.appendChild(document.createTextNode(t.slice(pos)));
     no.parentNode.replaceChild(frag, no);
   });
-  if(primeiro) primeiro.scrollIntoView({block:"center"});
+  if(primeiro){
+    const fechada = primeiro.closest("details");
+    if(fechada) fechada.open = true;
+    primeiro.scrollIntoView({block:"center"});
+  }
 }
 
 /* ---------- tema ---------- */
@@ -531,7 +575,7 @@ try{ temaInicial = localStorage.getItem("tema-java")
   || (matchMedia("(prefers-color-scheme: dark)").matches ? "escuro" : "claro"); }catch(e){}
 aplicarTema(temaInicial);
 montarNav();
-abrir("inicio");
+retomarLeitura();
 </script>
 </body>
 </html>
