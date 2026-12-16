@@ -47,7 +47,7 @@ class SimuladorDownload implements Runnable {
         //          - durma um tempo aleatório entre 100 e 500 ms.
         //            random.nextInt(n) sorteia de 0 a n-1. Que conta dá 100 a 500?
         //          O sleep lança InterruptedException (checada). Aqui dentro do
-        //          run() você NÃO pode usar throws. Por quê? (teoria, seção 12)
+        //          run() você NÃO pode usar throws. Por quê? (Passo a passo, Passo 13)
         //          No catch, imprima nomeArquivo + ": Download interrompido."
         //          e saia do método com return.
 
@@ -102,7 +102,7 @@ public class Exercicio2 {
         */
 
         // TODO: 6. Inicie as três threads. Cuidado: start(), não run()!
-        //          O que aconteceria com run()? (teoria, seção 12)
+        //          O que aconteceria com run()? (Passo a passo, Passo 10)
 
         // TODO: 7. Espere as três terminarem com join(), dentro de try/catch
         //          (join também lança InterruptedException).

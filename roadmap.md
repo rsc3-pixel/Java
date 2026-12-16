@@ -173,7 +173,7 @@ Este roteiro de estudos serve para guiar seu aprendizado de Java estruturando o 
     *   A 2ª prova do período passado resolvida, e o que volta da 1ª prova.
 *   **Recursos do Módulo:**
     *   👣 [**Passo a passo (comece por aqui)**: uma ideia por vez, com o "dedo" andando pelo código](./modulo8/passo_a_passo.md)
-    *   📖 [Teoria do Módulo 8](./modulo8/teoria.md)
+    *   📖 [Teoria do Módulo 8: o que o Passo a passo não cobre](./modulo8/teoria.md)
     *   💻 [Exemplo de Código 1 (Exceções: o que será impresso?)](./modulo8/Exemplo1.java) | [Exemplo de Código 2 (Threads rodando de verdade)](./modulo8/Exemplo2.java)
     *   📝 [Desafio Guiado 1 (Pilha com exceções e Produto)](./modulo8/Exercicio1.java) | [Desafio Guiado 2 (Downloads e Corrida dos Dragões)](./modulo8/Exercicio2.java)
     *   ✏️ [Os Exercícios do Professor (27 Questões)](./modulo8/lista_exercicios.md)

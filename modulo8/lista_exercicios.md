@@ -37,7 +37,7 @@ Responda por escrito, em três ou quatro linhas cada. Pergunta aberta assim pode
 10. ⭐ **Divisão segura** (slides 28 e 29): crie `DivisaoPorZeroException` e um método `static int divisaoInteira(int numerador, int denominador) throws DivisaoPorZeroException`. No `main`, leia dois números com `Scanner` e mostre o resultado ou a mensagem de erro.
     *   *Pense:* o `Scanner.nextInt()` lança `InputMismatchException` se o usuário digitar uma letra. Ela é checada ou não? Trate-a num segundo `catch`. Em que ordem os dois `catch` devem ficar?
 11. **Conta bancária:** classe `Conta` com titular e saldo. O método `depositar(double valor)` lança `IllegalArgumentException` se o valor for `<= 0`. O método `sacar(double valor)` lança uma exceção **checada** criada por você, `SaldoInsuficienteException`, quando o valor passa do saldo.
-    *   *Pense:* por que o depósito negativo é não checada e o saldo insuficiente é checada? (Teoria, seção 8.)
+    *   *Pense:* por que o depósito negativo é não checada e o saldo insuficiente é checada? (Teoria, Passo 5.)
 12. **O que imprime (escreva antes de rodar):** um método `testa(int n)` com `try`, `catch` e `finally`, em que o `try` faz `return 10 / n` e o `finally` imprime "finally". Chame `testa(2)` e `testa(0)` (com o `catch` de `ArithmeticException` devolvendo -1). Escreva a saída esperada no papel, depois rode.
 13. ⭐ **Produto** (4ª lista, questão 6): código, nome e preço, encapsulada, com construtor, lançando `IllegalArgumentException` se os parâmetros forem inválidos **tanto no construtor quanto nos setters**.
 14. **Sobrescrita com throws:** crie `class Leitor { void ler() throws IOException }` e escreva quatro subclasses: uma que declara `IOException`, uma que não declara nada, uma que declara `FileNotFoundException` e uma que declara `Exception`. Compile e explique, em comentário, por que a última não compila.
@@ -70,7 +70,7 @@ Responda por escrito, em três ou quatro linhas cada. Pergunta aberta assim pode
 
 ## Grupo E: Discursivas no molde da prova passada (25 a 27)
 
-A questão 01 da prova do período passado (a classe `Livro`, resolvida na [teoria, seção 17](../modulo8/teoria.md)) valia 2,2 pontos, a maior da prova. Estas três seguem **o mesmo molde**. Faça **à mão**, sem olhar a solução do `Livro`, e só depois digite para conferir.
+A questão 01 da prova do período passado (a classe `Livro`, resolvida no [Passo a passo, Passo 12](../modulo8/passo_a_passo.md)) valia 2,2 pontos, a maior da prova. Estas três seguem **o mesmo molde**. Faça **à mão**, sem olhar a solução do `Livro`, e só depois digite para conferir.
 
 O molde: pacote pela regra da URL, `extends` da classe base, atributos `private`, dois construtores (o menor chama o maior com `this(...)`), setters que validam com `IllegalArgumentException`, getters e `@Override toString`.
 

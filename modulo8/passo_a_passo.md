@@ -1,12 +1,12 @@
 # Módulo 8: Passo a Passo (comece por aqui)
 
-Se a teoria ficou confusa, comece por este arquivo. Ele ensina a mesma matéria **um pedaço de cada vez**, sempre do mesmo jeito:
+Comece por este arquivo. Ele ensina o núcleo da matéria **um pedaço de cada vez**, sempre do mesmo jeito (a [teoria](../modulo8/teoria.md) completa com o que fica de fora daqui):
 
 1. **Uma ideia só**, explicada em poucas linhas.
 2. **Um código pequeno com as linhas numeradas.**
 3. **O "dedo":** uma tabela que mostra, linha por linha, por onde o Java passa e quanto vale cada variável.
 4. **A regra numa frase**, para você levar para a prova.
-5. **Sua vez:** uma variação para você resolver **no papel**. A resposta vem logo abaixo, numa caixa verde. **Tente antes de ler.**
+5. **Sua vez:** uma variação para você resolver **no papel**. A resposta fica fechada logo abaixo, no botão "Ver resposta". **Tente antes de abrir.**
 
 > [!IMPORTANT]
 > Não pule passos. Cada um usa o anterior. Se errar um "sua vez", releia o passo antes de seguir. Errar aqui é barato.
@@ -695,4 +695,4 @@ Se acertou a maioria dos "sua vez", você já sabe o necessário para as questõ
 
 *   [Simulado](../modulo8/lista_exercicios_prep.md), **grupo E** (questões 41 a 48), no formato exato da prova passada.
 *   [Exercícios](../modulo8/lista_exercicios.md), **grupo E**: `Aluno` e `Filme`, mais duas discursivas no mesmo molde.
-*   A [teoria](../modulo8/teoria.md) explica cada passo com mais detalhe, se quiser aprofundar algum.
+*   A [teoria](../modulo8/teoria.md), no mesmo formato, cobre o que ficou de fora daqui: os tipos de erro, `Error`, exceção própria, qual exceção lançar, o `Cliente`, os métodos de `Thread`, o *Jungle Hunt*, o Spring e a prova passada.

@@ -1,836 +1,667 @@
-# Módulo 8: Revisão para a 2ª Prova de POO (Exceções e Threads)
+# Módulo 8: Teoria (o que o Passo a passo não cobre)
 
-Este módulo existe para a **segunda prova** de POO do prof. Maurício Braga. Ele cobre o material que o professor passou depois da primeira prova: os slides de **Exceções**, os **Exercícios de exceções** (Cliente e Pilha), os slides de **Threads**, o exemplo **cadastro de clientes com Spring Boot e JPA** e a **4ª Lista** (EletricShop). O código do jogo *Jungle Hunt 4K* que ele mostrou também está aqui, porque é um bom exemplo de thread em código real.
+Este módulo prepara para a **2ª prova** de POO do prof. Maurício Braga: os slides de **Exceções** e de **Threads**, os **Exercícios de exceções** (Cliente e Pilha), o **cadastro de clientes com Spring Boot e JPA**, a **4ª Lista** (EletricShop) e o jogo *Jungle Hunt 4K*.
 
-Diferente do Módulo 7, este aqui **ensina** a matéria do começo, sem pressupor que você leu outro módulo. Threads não aparecem em nenhum outro lugar do curso.
+O [Passo a passo](../modulo8/passo_a_passo.md) ensina o núcleo da matéria em 15 passos. Esta teoria **completa** o Passo a passo com o que ficou de fora, no mesmo formato, e **não repete** o que ele já ensina:
+
+1. **Uma ideia só**, com uma analogia.
+2. **Um código pequeno com as linhas numeradas.**
+3. **O "dedo":** a tabela que mostra, linha por linha, por onde o Java passa.
+4. **A regra numa frase.**
+5. **Sua vez:** uma variação para resolver **no papel**. A resposta fica fechada logo abaixo. **Tente antes de abrir.**
 
 > [!IMPORTANT]
-> **Se esta teoria parecer densa demais, comece pelo [Passo a passo](../modulo8/passo_a_passo.md).** Ele ensina a mesma matéria uma ideia por vez, acompanhando o código linha por linha, com um exercício curto e a resposta em cada passo.
-
-> [!TIP]
-> **Ordem sugerida para o dia da prova:**
-> 1. Seções 1 a 9 (exceções), que são o grosso da prova.
-> 2. Rode o [Exemplo 1](../modulo8/Exemplo1.java) **tentando prever a saída antes**.
-> 3. Faça o [Desafio 1](../modulo8/Exercicio1.java) (a Pilha) sem olhar a solução do professor.
-> 4. Seções 10 a 14 (threads), depois o [Exemplo 2](../modulo8/Exemplo2.java) e o [Desafio 2](../modulo8/Exercicio2.java).
-> 5. **Seções 17 e 18: a prova do período passado resolvida e o que volta da 1ª prova.** Se o tempo estiver curto, comece por elas.
-> 6. Seções 15 e 16 (Spring e 4ª lista), mais leves.
-> 7. Termine com o [Simulado](../modulo8/lista_exercicios_prep.md), no papel, principalmente o grupo E.
+> **Faça o Passo a passo primeiro.** Esta teoria supõe que você já passou pelos 15 passos dele. Quando um assunto já foi ensinado lá, aqui aparece só a referência, por exemplo "(Passo a passo, Passo 6)".
 
 ---
 
-## 1. O que é uma exceção
+## Passo 0: O mapa (onde está cada assunto)
 
-Uma exceção é um **objeto** que representa um problema que aconteceu durante a execução. Quando algo dá errado, o Java (ou você) **cria** esse objeto e o **lança**. A partir daí, o fluxo normal do programa para, e o Java sai procurando alguém que saiba lidar com aquele problema.
+| Assunto | Onde estudar |
+| :--- | :--- |
+| `try` e `catch`; `finally`; o erro que sobe | Passo a passo, Passos 1, 2 e 3 |
+| Vários `catch`; a família das exceções | Passo a passo, Passos 4 e 5 |
+| Checadas e não checadas; `throw` e `throws` | Passo a passo, Passos 6 e 7 |
+| Sobrescrita com `throws`; `private` fora do polimorfismo | Passo a passo, Passos 8 e 9 |
+| `start()` e `run()`; `join()` e `sleep()` | Passo a passo, Passos 10 e 11 |
+| O molde da classe `Livro` (a discursiva) | Passo a passo, Passo 12 |
+| `extends Thread` e `Runnable`; `synchronized` | Passo a passo, Passos 13 e 14 |
+| A 4ª lista (EletricShop) | Passo a passo, Passo 15 |
+| Os três tipos de erro e a mensagem vermelha | **Esta teoria, Passo 1** |
+| O topo da árvore: `Throwable` e `Error` | **Passo 2** |
+| As regras finas do `try`, `catch` e `finally` | **Passo 3** |
+| Criar a sua própria exceção | **Passo 4** |
+| Checada ou não checada: qual lançar | **Passo 5** |
+| Validação no setter (o `Cliente` dos slides) | **Passo 6** |
+| O tipo da variável decide o que o `catch` pode pegar | **Passo 7** |
+| A caixa de ferramentas da `Thread` | **Passo 8** |
+| Lendo código real: o *Jungle Hunt 4K* | **Passo 9** |
+| Spring Boot com JPA: o cadastro de clientes | **Passo 10** |
+| A prova do período passado | **Passo 11** |
+| O que volta da 1ª prova | **Passo 12** |
 
-**Analogia:** pense num alarme de incêndio num prédio. Quando o alarme dispara num andar (o `throw`), o trabalho daquele andar para na hora. O alarme sobe pelo prédio procurando um brigadista (um `catch`). Se algum andar tem brigadista, ele resolve, e o prédio segue funcionando. Se ninguém resolve até o térreo (o `main`), o prédio é evacuado: o programa morre e imprime aquela mensagem vermelha, o **stack trace**.
+> [!TIP]
+> **Ordem de estudo até a prova:**
+> 1. Passo a passo, Passos 1 a 15.
+> 2. Esta teoria, Passos 1 a 12.
+> 3. [Exemplo 1](../modulo8/Exemplo1.java) **prevendo a saída antes de rodar**, depois o [Desafio 1](../modulo8/Exercicio1.java) (a Pilha) sem olhar a solução do professor.
+> 4. [Exemplo 2](../modulo8/Exemplo2.java) e [Desafio 2](../modulo8/Exercicio2.java) (threads).
+> 5. [Simulado](../modulo8/lista_exercicios_prep.md) no papel, cronometrado, começando pelo grupo E (o formato da prova passada).
+
+---
+
+## Passo 1: Os três tipos de erro e a mensagem vermelha
+
+**A ideia:** uma exceção é um **objeto** que representa um problema durante a execução. Quando algo dá errado, o Java cria esse objeto e o **lança**. Analogia: um alarme de incêndio. Ele dispara num andar, o trabalho daquele andar para, e o alarme sobe procurando um brigadista (um `catch`). Se ninguém resolve até o térreo (o `main`), o prédio é evacuado: o programa morre e imprime a mensagem vermelha, o **stack trace**.
+
+Este é o exemplo do slide 9:
+
+```java
+1   public class Teste {
+2       public static void main(String[] args) {
+3           String[] nomes = {"James Kirk", "Spock", "Leonard McCoy"};
+4           int i = 0;
+5           while (i < 4) {
+6               System.out.println(nomes[i]);
+7               i++;
+8           }
+9       }
+10  }
+```
+
+| Volta | `i` | Linha 6 | Imprime |
+| :--- | :--- | :--- | :--- |
+| 1ª | 0 | `nomes[0]` | `James Kirk` |
+| 2ª | 1 | `nomes[1]` | `Spock` |
+| 3ª | 2 | `nomes[2]` | `Leonard McCoy` |
+| 4ª | 3 | `nomes[3]`: **não existe** (os índices vão de 0 a 2) | o programa morre |
+
+A saída real, rodada no JDK:
 
 ```
+James Kirk
+Spock
+Leonard McCoy
 Exception in thread "main" java.lang.ArrayIndexOutOfBoundsException: Index 3 out of bounds for length 3
-    at Teste.main(Teste.java:14)
+	at Teste.main(Teste.java:6)
 ```
 
-Leia o stack trace de cima para baixo: **qual exceção**, **qual mensagem**, e **em que linha** ela nasceu.
+Leia a mensagem vermelha em três pedaços: **qual exceção** (`ArrayIndexOutOfBoundsException`), **qual mensagem** (pediu o índice 3 num vetor de tamanho 3) e **em que linha** (`Teste.java:6`).
 
-### Os três tipos de erro (slides 3 a 6)
+Os slides 3 a 6 dividem os erros em três tipos:
 
 | Tipo | Quem causa | O que fazer | Exemplo |
 | :--- | :--- | :--- | :--- |
-| **Programação** | O programador | **Corrigir o código.** Tratar com exceção é "falha de projeto" | Acessar índice fora do array |
-| **Execução ou ambiente** | O usuário ou o ambiente | **Antecipar e tratar** com código | Abrir arquivo que não existe, queda da rede |
-| **Sistema** | Hardware ou JVM | Nada; não dá para prevenir | Falta de memória, bug da JVM |
+| **Programação** | O programador | **Corrigir o código** | O `while (i < 4)` acima |
+| **Execução ou ambiente** | O usuário ou o ambiente | **Antecipar e tratar** com `try/catch` | Usuário digita letra onde se pede número; arquivo sumiu; rede caiu |
+| **Sistema** | Hardware ou JVM | Nada: não dá para prevenir | Falta de memória |
 
-> [!IMPORTANT]
-> O ponto que mais cai: **erro de programação se corrige, não se trata.** Se o seu `for` estoura o array, o certo é consertar a condição do `for`, e não envolver tudo num `try/catch`. O slide 32 repete: "exceções não devem ser usadas para controle de fluxo (quebra de laço) nem para corrigir bugs".
+**Regra:** erro de programação se **corrige**, não se trata. No exemplo, o certo é trocar o `4` por `nomes.length`, e não envolver o laço num `try/catch`. O slide 32 repete: exceção não serve para corrigir bug.
+
+### Sua vez
+Classifique cada erro: (a) o usuário digita `abc` quando o programa pede a idade; (b) um `for (int i = 0; i <= v.length; i++)` estoura o vetor; (c) o programa fica sem memória.
+
+> [!TIP]
+> **Resposta: (a) execução, (b) programação, (c) sistema.** O (a) não depende do seu código estar certo: o usuário sempre pode digitar errado, então você **trata** (`try/catch` em volta do `parseInt`). O (b) é bug: troque `<=` por `<`. O (c) não tem o que fazer no código.
 
 ---
 
-## 2. A árvore de exceções (slide 8)
+## Passo 2: O topo da árvore (`Throwable`, `Error` e `Exception`)
 
-Toda exceção é uma classe, e todas descendem de `Throwable` ("coisa que pode ser lançada"):
+**A ideia:** o Passo a passo (Passo 5) mostrou a família a partir de `Exception`. Acima dela existe a avó de todas, **`Throwable`** ("o que pode ser lançado"), que tem **duas** filhas: `Exception` e **`Error`**. Analogia: `Exception` é um problema num andar do prédio, que um brigadista resolve. `Error` é o prédio inteiro desabando: não é trabalho de brigadista.
 
 ```
 Throwable
 ├── Error                         erro de SISTEMA: não se trata
-│   └── VirtualMachineError
-│       ├── StackOverflowError    recursão infinita
-│       └── OutOfMemoryError      acabou a memória
-└── Exception                     erros de programação e de ambiente
-    ├── RuntimeException          NÃO CHECADAS
-    │   ├── ArithmeticException            divisão inteira por zero
-    │   ├── NullPointerException           chamar método em null
-    │   ├── IndexOutOfBoundsException
-    │   │   └── ArrayIndexOutOfBoundsException
-    │   ├── IllegalArgumentException       parâmetro inválido
-    │   └── ClassCastException             cast impossível
-    └── IOException               CHECADAS (tudo que não é Runtime)
-        ├── EOFException
-        └── FileNotFoundException
+│   ├── StackOverflowError        recursão infinita
+│   └── OutOfMemoryError          acabou a memória
+└── Exception
+    ├── RuntimeException          NÃO CHECADAS (Passo a passo, Passo 6)
+    └── IOException ...           CHECADAS
 ```
 
-Como é herança, vale tudo o que você já sabe de polimorfismo: uma `FileNotFoundException` **é uma** `IOException`, que **é uma** `Exception`. Isso importa no `catch`, como vamos ver na seção 4.
+```java
+1   static void infinito(int n) {
+2       infinito(n + 1);               // chama a si mesmo e nunca para
+3   }
+4
+5   public static void main(String[] args) {
+6       try {
+7           infinito(0);
+8       } catch (Exception e) {
+9           System.out.println("peguei");
+10      }
+11      System.out.println("fim");
+12  }
+```
+
+| Linha | O que acontece |
+| :--- | :--- |
+| 7 | `infinito` chama a si mesmo milhares de vezes, até a pilha de chamadas encher |
+| 2 | estoura um `StackOverflowError` |
+| 8 | o `catch (Exception e)` **não serve**: `Error` não é filha de `Exception`, é **irmã** |
+| 11 | **nunca roda**: o erro sobe e o programa morre com `Exception in thread "main" java.lang.StackOverflowError` |
+
+**Regra:** `catch (Exception e)` pega quase tudo, mas **não** pega os `Error`. Só `Throwable` pega os dois, e tratar `Error` é má prática: o certo é corrigir a recursão.
+
+### Sua vez
+Se a linha 8 fosse `catch (Throwable t)`, o que imprimiria?
+
+> [!TIP]
+> **Resposta: `peguei` e depois `fim`.** `Throwable` é a avó de todos, então pega o `StackOverflowError`. Funciona, mas é esconder o defeito: a correção de verdade é dar um caso de parada para a recursão.
 
 ---
 
-## 3. Checadas contra não checadas (slide 21)
+## Passo 3: As regras finas do `try`, `catch` e `finally`
 
-Esta é a divisão que mais cai na prova.
+**A ideia:** o Passo a passo ensinou o fluxo. Aqui ficam quatro regras de "compila ou não" e "roda ou não" que o professor gosta de cobrar.
 
-| | **Checadas** | **Não checadas** |
-| :--- | :--- | :--- |
-| Quem são | `Exception` e filhas, **menos** `RuntimeException` | `RuntimeException` e filhas (e os `Error`) |
-| O compilador cobra? | **Sim.** Você é obrigado a tratar (`try/catch`) **ou** declarar (`throws`) | **Não.** Trate se quiser |
-| Se ignorar | **Não compila** | Compila; se acontecer, o programa morre |
-| Exemplos | `IOException`, `InterruptedException`, `FileNotFoundException` | `NullPointerException`, `ArithmeticException`, `IllegalArgumentException` |
-
-**Analogia:** a exceção checada é o remédio de receita controlada: a farmácia (o compilador) não deixa sair sem a receita assinada (o `try/catch` ou o `throws`). A não checada é o remédio de balcão: ninguém confere na hora, mas se você tomar errado, o problema aparece depois.
+**Regra A: o `try` precisa de companhia.** Um `try` sozinho não compila; precisa de pelo menos um `catch` **ou** um `finally`.
 
 ```java
-void ler() {
-    throw new IOException("falhou");          // NÃO COMPILA: checada sem tratar nem declarar
-}
-
-void ler() throws IOException {
-    throw new IOException("falhou");          // compila: declarou
-}
-
-void validar() {
-    throw new IllegalArgumentException("x");  // compila: não checada, ninguém cobra
-}
+1   try {
+2       System.out.println("x");
+3   }                                  // NÃO COMPILA: 'try' without 'catch', 'finally' ...
 ```
 
-> [!NOTE]
-> Por que existe essa divisão? Porque as checadas são problemas que **podem acontecer mesmo com o código certo** (o arquivo sumiu, a rede caiu), então o Java obriga você a pensar neles. As não checadas costumam ser **bug** (passar null, dividir por zero), e a solução é corrigir o código, não encher tudo de `try/catch`.
+**Regra B: não se pode pegar uma checada que nunca é lançada.**
+
+```java
+1   try {
+2       System.out.println("oi");      // println não lança IOException
+3   } catch (IOException e) {          // NÃO COMPILA
+4   }
+```
+
+O compilador acusa: *exception IOException is never thrown in body of corresponding try statement*. Ele sabe que nenhuma linha do `try` lança essa checada, então o `catch` nunca rodaria. Com uma **não checada** (por exemplo `catch (IllegalStateException e)`) ou com `catch (Exception e)`, compila: essas sempre podem aparecer.
+
+**Regra C: o `finally` só não roda em quatro casos** (slide 15): `System.exit()`, morte da thread, exceção dentro do próprio `finally` e o computador desligar.
+
+```java
+1   try {
+2       System.out.println("A");
+3       System.exit(0);                // desliga o programa AQUI
+4   } finally {
+5       System.out.println("B");       // nunca roda
+6   }
+```
+
+Imprime só `A`. O `System.exit` encerra a JVM antes de o `finally` ter a vez.
+
+**Regra D: com `return` no `try`, o `finally` roda antes de o valor sair.** O valor do `return` fica guardado, o `finally` roda, e só então o método devolve.
+
+**Regra:** `try` sozinho não compila; `catch` de checada impossível não compila; o `finally` roda até com `return`, e só não roda com `System.exit()` (e nos outros três casos raros).
+
+### Sua vez
+O que imprime?
+```java
+1   static int f() {
+2       try {
+3           return 1;
+4       } finally {
+5           System.out.print("F ");
+6       }
+7   }
+8   // no main:
+9   System.out.println(f());
+```
+
+> [!TIP]
+> **Resposta: `F 1`.** Para imprimir, a linha 9 precisa primeiro do valor de `f()`. A linha 3 prepara o `1`, mas o `finally` roda **antes** de o método devolver e imprime `F `. Só depois o `1` chega ao `println`. Quem responde `1 F` imaginou que o `return` sai na hora.
 
 ---
 
-## 4. `try`, `catch` e `finally` (slides 12 a 17)
+## Passo 4: Criando a sua própria exceção (slides 26 a 29)
 
-```java
-try {
-    // código que pode lançar exceção
-} catch (TipoDaExcecao1 e) {
-    // roda se TipoDaExcecao1 (ou uma filha dela) for lançada
-} catch (TipoDaExcecao2 e) {
-    // roda se TipoDaExcecao2 for lançada
-} finally {
-    // roda (quase) sempre, com erro ou sem erro
-}
-// continuação do código
-```
+**A ideia:** quando nenhuma exceção pronta descreve o problema, você cria uma classe. Analogia: um formulário de ocorrência próprio da sua empresa, com um título que todo mundo entende na hora. A receita do professor tem três partes:
 
-### O fluxo, passo a passo
-
-1. O `try` executa linha por linha.
-2. **Se nenhuma exceção acontecer:** todos os `catch` são pulados, o `finally` roda e o código segue depois do bloco.
-3. **Se uma exceção acontecer numa linha:** o **resto do `try` é abandonado** (as linhas depois dela não rodam). O Java testa os `catch` **de cima para baixo** e executa o **primeiro** cujo tipo combine. Depois roda o `finally` e segue depois do bloco.
-4. **Se nenhum `catch` combinar:** o `finally` roda **mesmo assim**, e a exceção continua subindo para quem chamou o método.
-
-**Analogia:** os `catch` são uma fila de seguranças, cada um treinado para um tipo de problema. O problema passa pela fila e é resolvido pelo **primeiro** que souber lidar com ele. Os seguintes nem ficam sabendo.
-
-### Regras que caem
-
-*   **Só um `catch` executa**, mesmo que vários sirvam (slide 16).
-*   **O mais específico vem primeiro** (slide 16). Se o genérico vier antes, o específico fica inalcançável, e isso é **erro de compilação**:
-
-    ```java
-    try { ... }
-    catch (Exception e) { ... }
-    catch (ArithmeticException e) { ... }   // NÃO COMPILA: "has already been caught"
-    ```
-
-    Na ordem certa (`ArithmeticException` primeiro, `Exception` depois), compila.
-*   Um `catch` de **exceção checada que o `try` nunca lança** também não compila. Por exemplo, um `catch (IOException e)` em volta de um `System.out.println`. (`catch (Exception e)` é a exceção à regra: sempre compila, porque `Exception` inclui as `RuntimeException`.)
-*   O `try` precisa de pelo menos um `catch` **ou** um `finally`. `try` sozinho não compila. `try` + `finally` sem `catch` compila.
-
-### O `finally` (slide 15)
-
-É o bloco da "limpeza garantida": fechar arquivo, fechar conexão, liberar recurso. Ele roda:
-
-*   quando o `try` termina normalmente;
-*   quando um `catch` tratou a exceção;
-*   quando **nenhum** `catch` tratou (roda, e depois a exceção continua subindo);
-*   **até quando o `try` ou o `catch` tem `return`**: o `finally` roda antes de o método realmente devolver o valor.
-
-Ele **não** roda só em quatro casos (slide 15):
-1. Uma exceção não tratada **dentro do próprio `finally`** (ele para no meio);
-2. Morte da thread;
-3. `System.exit()`;
-4. O computador desligar.
-
-> [!WARNING]
-> **Pegadinha clássica:** "o `finally` não roda se o `try` tem `return`". **Falso.** Ele roda sim. O [Exemplo 1](../modulo8/Exemplo1.java), bloco 3, mostra isso rodando.
-
-### Os dois exemplos dos slides, explicados
-
-**Slide 9:** o `while (i < 4)` percorre um array de **3** nomes. Imprime `James Kirk`, `Spock`, `Leonard McCoy` e, quando `i` vale 3, estoura com `ArrayIndexOutOfBoundsException: 3`. Os índices válidos vão de **0 a 2**. Esse é um **erro de programação**: o certo é trocar o 4 por `nomes.length`, e não pôr `try/catch`.
-
-**Slide 14:** `x` vale de 0 a 4 e `y` de 0 a 9 (sorteados), e `z` tem 5 posições.
-*   Se `x == 0`: a linha `y/x` lança `ArithmeticException`. A **segunda linha do `try` nem roda**. Imprime "Problema Aritmético ...".
-*   Se `x != 0` e `y >= 5`: a primeira linha imprime, e `z[y]` lança `ArrayIndexOutOfBoundsException`. Imprime "Problema no Índice ...".
-*   Se `x != 0` e `y < 5`: as duas linhas imprimem, nenhum `catch` roda.
-*   **Em todos os casos**, "prosseguindo normalmente" é impresso, porque a exceção foi tratada e o programa seguiu.
-
----
-
-## 5. `throw` contra `throws` (slides 18 a 20)
-
-Os dois nomes são parecidos, mas fazem coisas opostas:
-
-| | `throw` | `throws` |
-| :--- | :--- | :--- |
-| O que faz | **Lança** uma exceção **agora** | **Avisa** que o método **pode** lançar |
-| Onde fica | **Dentro** do corpo do método | Na **assinatura**, depois dos parâmetros |
-| Vem acompanhado de | **Um objeto**: `throw new X("msg");` | **Tipos**, separados por vírgula: `throws X, Y` |
-
-```java
-public void metodoTeste() throws MalformedURLException, EOFException {  // throws: AVISA
-    URL url = new URL(enderecoURL);                // este construtor pode lançar MalformedURLException
-    if (!terminado) {
-        throw new EOFException("Conteúdo de arquivo inválido");   // throw: LANÇA
-    }
-}
-```
-
-**Analogia:** o `throws` é a placa na porta da fábrica dizendo "aqui dentro pode haver risco químico". O `throw` é o vazamento acontecendo de fato. A placa avisa quem entra (quem **chama** o método) para vir preparado.
-
-### Passar a exceção adiante (slide 11)
-
-Quando um código pode lançar uma exceção checada, você tem **duas opções**:
-1. **Capturar e tratar** ali mesmo com `try/catch`;
-2. **Passar adiante** com `throws`, e então quem chamou o seu método passa a ter as mesmas duas opções.
-
-Se ninguém tratar até o `main`, e o `main` também declarar `throws`, o programa morre com o stack trace.
-
----
-
-## 6. Sobrescrita e `throws` (slides 22 a 25)
-
-Quando uma subclasse sobrescreve um método, ela **não pode prometer problemas maiores** que o método original. Se a classe pai tem:
-
-```java
-public class BaseClass {
-    public void metodo() throws IOException { }
-}
-```
-
-| Sobrescrita na subclasse | Compila? | Por quê |
-| :--- | :--- | :--- |
-| `void metodo() throws IOException` | ✅ | a mesma exceção |
-| `void metodo()` | ✅ | promete **menos** (nenhuma) |
-| `void metodo() throws EOFException, MalformedURLException` | ✅ | as duas são **filhas** de `IOException` |
-| `void metodo() throws IOException, IllegalAccessException` | ❌ | `IllegalAccessException` é checada e **não é** filha de `IOException` |
-| `void metodo() throws Exception` | ❌ | `Exception` é **mais genérica** que `IOException` |
-
-**Por que essa regra existe?** Por causa do polimorfismo. Imagine:
-
-```java
-BaseClass b = new NaoCompilaDois();   // a variável é do tipo pai
-try {
-    b.metodo();
-} catch (IOException e) { ... }       // quem chamou só se preparou para IOException
-```
-
-Quem escreveu esse `try` olhou para `BaseClass` e se preparou para `IOException`. Se o objeto real pudesse lançar uma `Exception` genérica, ela escaparia do `catch` sem ninguém esperar. A regra garante que **o filho nunca surpreende quem confiou no contrato do pai**.
-
-**Analogia:** o pai assinou um contrato dizendo "posso atrasar a entrega". O filho que assume o contrato pode dizer "posso atrasar" ou "nunca atraso", mas não pode dizer "posso atrasar e também posso sumir com a carga".
-
-> [!NOTE]
-> A regra vale para exceções **checadas**. Uma `RuntimeException` (como `IllegalArgumentException`) pode aparecer no `throws` do filho à vontade, porque ninguém é obrigado a tratá-la mesmo. O slide não menciona isso; use só se a questão perguntar especificamente sobre não checadas.
-
----
-
-## 7. Criando a sua própria exceção (slides 26 a 29)
-
-Quando nenhuma exceção pronta descreve bem o problema, você cria uma. A receita do professor tem três partes:
-
-1. **Herdar** de `Exception` (vira **checada**) ou de `RuntimeException` (vira **não checada**). O professor sempre usa `Exception`.
+1. **Herdar** de `Exception` (vira **checada**) ou de `RuntimeException` (vira **não checada**). O professor usa `Exception`.
 2. Um construtor **sem argumentos**, com uma mensagem padrão.
-3. Um construtor que **recebe a mensagem**, para quem quiser detalhar.
+3. Um construtor que **recebe a mensagem**.
 
 ```java
-class DivisaoPorZeroException extends Exception {     // extends Exception → checada
-
-    public DivisaoPorZeroException() {
-        super("Tentativa de divisão por zero.");       // mensagem padrão vai para Exception
-    }
-
-    public DivisaoPorZeroException(String mensagem) {
-        super(mensagem);                               // mensagem de quem lançou
-    }
-}
+1   class DivisaoPorZeroException extends Exception {        // checada
+2       public DivisaoPorZeroException() {
+3           super("Tentativa de divisão por zero.");          // mensagem padrão
+4       }
+5       public DivisaoPorZeroException(String mensagem) {
+6           super(mensagem);                                  // mensagem de quem lançou
+7       }
+8   }
+9
+10  static int divisaoInteira(int numerador, int denominador)
+11          throws DivisaoPorZeroException {                  // checada: precisa avisar
+12      if (denominador == 0)
+13          throw new DivisaoPorZeroException("Divisão por zero!");
+14      return numerador / denominador;
+15  }
+16
+17  // no main:
+18  try {
+19      System.out.println(divisaoInteira(10, 2));
+20      System.out.println(divisaoInteira(10, 0));
+21      System.out.println("nao chega");
+22  } catch (DivisaoPorZeroException e) {
+23      System.out.println("Erro: " + e.getMessage());
+24  }
 ```
 
-O `super(mensagem)` entrega a mensagem para a classe `Exception`, que a guarda. Depois, quem capturar pega de volta com `e.getMessage()`.
+| Linha | O que acontece | Imprime |
+| :--- | :--- | :--- |
+| 19 | `10 / 2`, sem problema | `5` |
+| 20 | `denominador` é 0: a linha 13 cria a exceção com a mensagem e a lança | |
+| 6 | o construtor entrega a mensagem para `Exception` com `super(mensagem)`, que a guarda | |
+| 21 | **pulada**: o erro aconteceu na linha 20 | |
+| 23 | `getMessage()` devolve a mensagem guardada | `Erro: Divisão por zero!` |
 
-Usando:
+O que dá para tirar do objeto `e`:
 
-```java
-public static int divisaoInteira(int numerador, int denominador)
-        throws DivisaoPorZeroException {               // é checada: precisa declarar
-    if (denominador == 0)
-        throw new DivisaoPorZeroException("Divisão por zero!");
-    return numerador / denominador;
-}
-```
-
-E quem chama **é obrigado** a tratar:
-
-```java
-try {
-    System.out.println(divisaoInteira(10, 0));
-} catch (DivisaoPorZeroException e) {
-    System.out.println("Erro: " + e.getMessage());     // Erro: Divisão por zero!
-}
-```
-
-### O que você consegue tirar do objeto da exceção
-
-| Método | Devolve |
+| Método | Devolve (saída real) |
 | :--- | :--- |
 | `e.getMessage()` | só a mensagem: `Divisão por zero!` |
-| `e.toString()` (ou `"..." + e`) | o nome completo da classe (com o pacote) + a mensagem: `modulo8.DivisaoPorZeroException: Divisão por zero!` |
-| `e.printStackTrace()` | imprime o caminho completo (classe, mensagem e as linhas) |
+| `e.toString()`, ou `"texto" + e` | o nome da classe e a mensagem: `DivisaoPorZeroException: Divisão por zero!` (com o pacote na frente, se a classe estiver num pacote) |
+| `e.printStackTrace()` | imprime a mensagem vermelha completa, com as linhas |
 
-No slide 14, `"Problema Aritmético " + e` usa o `toString()`, então imprime `Problema Aritmético java.lang.ArithmeticException: / by zero`.
+No slide 14, `"Problema Aritmético " + e` usa o `toString()`, e imprime `Problema Aritmético java.lang.ArithmeticException: / by zero`.
+
+**Regra:** exceção própria = `extends Exception` + dois construtores, cada um com `super(...)`. O `super(mensagem)` é o que faz o `getMessage()` funcionar.
+
+### Sua vez
+(a) Se a linha 13 fosse `throw new DivisaoPorZeroException();` (sem argumento), o que a linha 23 imprimiria? (b) E se o construtor das linhas 2 a 4 tivesse o corpo vazio, sem o `super(...)`?
+
+> [!TIP]
+> **Resposta: (a) `Erro: Tentativa de divisão por zero.` (b) `Erro: null`.** Em (a), o construtor sem argumento passa a mensagem padrão para o `super`. Em (b), ninguém entrega mensagem nenhuma para `Exception`, então o `getMessage()` devolve `null`.
 
 ---
 
-## 8. Quando usar cada tipo (slides 30 a 32)
+## Passo 5: Checada ou não checada: qual lançar? (slides 30 a 32)
 
-O slide 30 pergunta: **"que exceções devem ser lançadas por um método, checadas ou não checadas?"** A resposta do slide 31:
+**A ideia:** ao escrever um método, você escolhe que tipo de exceção ele lança. A pergunta que decide é: **quem chamou consegue fazer algo útil com esse problema?** Analogia: um parâmetro errado é como entregar um formulário em branco no balcão: a culpa é de quem entregou, e o atendente só devolve (não checada). Já "não tem saldo" é uma situação normal do negócio, que quem chamou **precisa** prever (checada).
 
 | Situação | Tipo | Exemplo |
 | :--- | :--- | :--- |
-| **Validar parâmetro** (uso correto do método) | **Não checada** | `IllegalArgumentException` no setter |
-| **Regra de negócio** | **Checada** | `PilhaCheiaException`, `SaldoInsuficienteException` |
-| **Problema de ambiente** (banco, rede) | **Checada** | `IOException`, `SQLException` |
+| **Parâmetro inválido** (uso errado do método) | **Não checada** | `IllegalArgumentException` no setter |
+| **Regra de negócio** | **Checada** | `SaldoInsuficienteException`, `PilhaCheiaException` |
+| **Problema de ambiente** (arquivo, rede, banco) | **Checada** | `IOException`, `SQLException` |
+
+```java
+1   class SaldoInsuficienteException extends Exception { ... }   // checada
+2
+3   class Conta {
+4       private double saldo;
+5       void depositar(double valor) {                             // sem throws
+6           if (valor <= 0)
+7               throw new IllegalArgumentException("Valor inválido: " + valor);
+8           saldo += valor;
+9       }
+10      void sacar(double valor) throws SaldoInsuficienteException {
+11          if (valor > saldo)
+12              throw new SaldoInsuficienteException("Saldo insuficiente");
+13          saldo -= valor;
+14      }
+15  }
+16
+17  // no main, sem try:
+18  conta.depositar(100);       // compila: IllegalArgumentException não é checada
+19  conta.sacar(1000);          // NÃO COMPILA: unreported exception SaldoInsuficienteException
+```
+
+| Linha | Compila? | Por quê |
+| :--- | :--- | :--- |
+| 18 | ✅ | `depositar` só pode lançar uma não checada: ninguém é obrigado a tratar |
+| 19 | ❌ | `sacar` avisa uma **checada**: o `main` precisa de `try/catch` ou `throws` (Passo a passo, Passo 6) |
 
 E as duas regras do "Lembre-se" (slide 32):
-1. **Não use exceção para controle de fluxo.** Nada de `try/catch` para sair de um `for` ou para esconder bug.
-2. **Não crie exceção nova se já existe uma pronta** que diz a mesma coisa. Para parâmetro errado, já existem `NullPointerException`, `IllegalArgumentException` e `UnsupportedOperationException`.
+1. **Não use exceção para controle de fluxo**, como sair de um `for` com `try/catch`, nem para esconder bug.
+2. **Não crie exceção nova se já existe uma pronta** que diz o mesmo: para parâmetro errado já existem `IllegalArgumentException`, `NullPointerException` e `UnsupportedOperationException`.
 
----
+**Regra:** parâmetro inválido → `IllegalArgumentException` (não checada). Regra de negócio ou problema de ambiente → checada.
 
-## 9. Validação no setter: o molde do `Cliente` e do `Produto`
-
-Este é o exercício que o professor repetiu nos slides, na lista de exercícios **e** na 4ª lista (questão 6, `Produto`). A chance de cair alguma versão dele é alta.
-
-```java
-class Cliente {
-    private int codigo;           // encapsulamento: tudo private
-    private String nome;
-    private String cpf;
-
-    public Cliente(int codigo, String nome, String cpf) {
-        setCodigo(codigo);        // o construtor CHAMA os setters...
-        setNome(nome);            // ...e assim a validação fica escrita num lugar só
-        setCpf(cpf);
-    }
-
-    public void setCodigo(int codigo) {
-        if (codigo <= 0)
-            throw new IllegalArgumentException("Código inválido: " + codigo);
-        this.codigo = codigo;     // só chega aqui se passou na validação
-    }
-
-    public void setNome(String nome) {
-        if (nome == null || nome.equals(""))     // null PRIMEIRO! (ver abaixo)
-            throw new IllegalArgumentException("Nome inválido: " + nome);
-        this.nome = nome;
-    }
-    // setCpf igual ao setNome; getters normais
-}
-```
-
-**Por que o construtor chama os setters?** Se o construtor fizesse `this.codigo = codigo` direto, daria para criar um `Cliente` com código -5, e a validação do setter nunca rodaria. Chamando o setter, **nenhum caminho** cria um objeto inválido.
-
-**Por que `nome == null` vem antes de `nome.equals("")`?** Por causa do curto-circuito do `||`. Se `nome` for `null`, a primeira parte já é verdadeira e o Java **nem avalia** a segunda. Na ordem invertida, `null.equals("")` lançaria `NullPointerException` antes de chegar à sua validação.
-
-**Por que `IllegalArgumentException` e não uma exceção própria checada?** Seção 8: validação de parâmetro é caso de **não checada**, e a exceção pronta já diz exatamente o que aconteceu.
+### Sua vez
+Que tipo de exceção cada método deve lançar? (a) `setIdade` recebe `-3`; (b) `vender` pede mais unidades do que há em estoque; (c) `carregarConfiguracao` não acha o arquivo.
 
 > [!TIP]
-> Para o `Produto` da 4ª lista, o raciocínio é o mesmo. A única decisão sua é o que conta como inválido: código `<= 0`, nome `null` ou vazio, preço `< 0` (preço zero pode ser aceitável, um brinde; justifique a escolha se a prova pedir).
+> **Resposta: (a) não checada, (b) checada, (c) checada.** (a) é parâmetro inválido: `IllegalArgumentException`, que já existe pronta. (b) é regra de negócio: uma exceção própria `extends Exception`, como `EstoqueInsuficienteException`. (c) é ambiente: `IOException` (ou a filha `FileNotFoundException`).
 
 ---
 
-## 10. O que é uma thread (slides 2 e 3)
+## Passo 6: Validação no setter (o molde do `Cliente`)
 
-Até agora, todo programa que você escreveu tinha **uma linha de execução**: o `main` começa, roda uma instrução depois da outra, e termina. Uma **thread** é uma linha de execução a mais, rodando **ao mesmo tempo** dentro do mesmo programa.
+**A ideia:** este exercício aparece nos slides, na lista de exercícios **e** na 4ª lista (questão 6, `Produto`). O setter confere o valor antes de guardar, e o **construtor chama os setters**. Analogia: o porteiro (o setter) confere o documento de todo mundo, e a única porta do prédio (o construtor) passa pelo porteiro. Ninguém entra sem ser conferido.
 
-**Analogia:** um restaurante com um cozinheiro só (uma thread) faz um prato de cada vez. Com três cozinheiros (três threads), três pratos ficam prontos em paralelo. Eles dividem a mesma cozinha (a mesma memória do programa), e é daí que vêm tanto a vantagem quanto o perigo, como a seção 13 mostra.
+```java
+1   class Cliente {
+2       private int codigo;
+3       private String nome;
+4
+5       public Cliente(int codigo, String nome) {
+6           setCodigo(codigo);                 // o construtor passa pelo porteiro
+7           setNome(nome);
+8       }
+9
+10      public void setCodigo(int codigo) {
+11          if (codigo <= 0)
+12              throw new IllegalArgumentException("Código inválido: " + codigo);
+13          this.codigo = codigo;              // só chega aqui quem passou
+14      }
+15
+16      public void setNome(String nome) {
+17          if (nome == null || nome.equals(""))     // null PRIMEIRO
+18              throw new IllegalArgumentException("Nome inválido: " + nome);
+19          this.nome = nome;
+20      }
+21  }
+```
 
-Exemplos do dia a dia: o navegador baixando um arquivo enquanto você continua rolando a página; um jogo que desenha a tela numa thread enquanto outra lê o teclado.
+O dedo em `new Cliente(-5, "Ana")`:
 
-O próprio `main` já é uma thread, chamada `"main"`. É por isso que o stack trace diz `Exception in thread "main"`.
+| Linha | O que acontece |
+| :--- | :--- |
+| 6 | o construtor chama `setCodigo(-5)` |
+| 11 | `-5 <= 0` é verdade |
+| 12 | lança `IllegalArgumentException` com `Código inválido: -5` |
+| 7 e 13 | **nunca rodam**: o objeto **não é criado** |
+
+E em `new Cliente(1, null)`: a linha 17 testa `nome == null`, que é verdade. Pelo curto-circuito do `||` (Módulo 1), o Java nem avalia o `nome.equals("")`, e a linha 18 lança `Nome inválido: null`.
+
+**Regra:** setter valida e lança `IllegalArgumentException`; o construtor chama os setters; `null` é testado **antes** de chamar qualquer método no objeto.
+
+### Sua vez
+Se a linha 17 fosse `if (nome.equals("") || nome == null)`, que exceção `new Cliente(1, null)` lançaria?
+
+> [!TIP]
+> **Resposta: `NullPointerException`, e não a sua `IllegalArgumentException`.** A primeira coisa avaliada passa a ser `nome.equals("")`, e chamar um método em `null` estoura antes de o `nome == null` ter a chance de rodar. É por isso que o `null` vem primeiro.
+>
+> Para o `Produto` da 4ª lista, o raciocínio é o mesmo. A decisão sua é o que conta como inválido: código `<= 0`, nome `null` ou vazio, preço `< 0` (preço zero pode ser um brinde; justifique se a prova pedir).
 
 ---
 
-## 11. Os dois jeitos de criar uma thread (slides 4, 5 e 7)
+## Passo 7: O tipo da variável decide o que o `catch` pode pegar
 
-Em ambos, o trabalho da thread fica no método **`run()`**.
+**A ideia:** na 1ª prova, você viu que o **tipo da variável** decide quais métodos **compilam**, e o **objeto real** decide qual versão **roda** (Módulo 2, Passo 13). Com exceções, vale o mesmo: o compilador olha o **tipo da variável** para saber que exceções uma chamada pode lançar, e junta isso com a Regra B do Passo 3. Analogia: o segurança da porta só deixa entrar quem está na lista de convidados (o tipo da variável), mesmo que a pessoa de verdade (o objeto real) seja outra.
 
-### Jeito 1: herdar de `Thread`
-
-```java
-class MinhaThread extends Thread {
-    private String nome;
-
-    public MinhaThread(String nome) { this.nome = nome; }
-
-    @Override
-    public void run() {                       // o trabalho da thread
-        for (int i = 0; i < 10; i++)
-            System.out.println("Thread " + nome + ": " + i);
-        System.out.println("Thread " + nome + " concluída!");
-    }
-}
-
-// no main:
-new MinhaThread("1").start();
-new MinhaThread("2").start();
-```
-
-### Jeito 2: implementar `Runnable` e entregar para uma `Thread`
+É uma variação da Questão 02 da prova passada:
 
 ```java
-class MinhaThreadRunnable implements Runnable {
-    private String nome;
-
-    public MinhaThreadRunnable(String nome) { this.nome = nome; }
-
-    @Override
-    public void run() { /* mesmo corpo */ }
-}
-
-// no main:
-Runnable tarefa = new MinhaThreadRunnable("1");
-Thread t1 = new Thread(tarefa);               // a Thread recebe a tarefa no construtor
-t1.start();
+1   class TransporteException extends Exception { }
+2   class OnibusException extends TransporteException { }
+3
+4   abstract class Veiculo {
+5       abstract void iniciar() throws OnibusException;
+6   }
+7
+8   public class Carro extends Veiculo {
+9       void iniciar() { }                      // promete MENOS que o pai: pode (Passo a passo, Passo 8)
+10
+11      public static void main(String[] args) {
+12          int x = 0, y = 0, z = 0;
+13          Carro c = new Carro();
+14          try {
+15              c.iniciar();
+16              x++;
+17          } catch (TransporteException e) {
+18              y++;
+19          } finally {
+20              z++;
+21          }
+22      }
+23  }
 ```
 
-**Analogia:** no jeito 1, a classe **é** o trabalhador. No jeito 2, a classe é só a **ordem de serviço** (o `Runnable`), e você contrata um trabalhador genérico (`new Thread(...)`) para executá-la.
+**Não compila, linha 17.** A variável `c` é do tipo `Carro`, e o `iniciar()` de `Carro` (linha 9) não lança nada. O `catch` de uma **checada** que nunca pode acontecer é proibido (Passo 3, Regra B): *exception TransporteException is never thrown in body of corresponding try statement*.
 
-### Qual escolher?
+Agora troque só a linha 13 por `Veiculo c = new Carro();`:
 
-| | `extends Thread` | `implements Runnable` |
-| :--- | :--- | :--- |
-| Código | Um pouco mais curto | Uma linha a mais (`new Thread(r)`) |
-| Herança | **Gasta a única herança** da classe | A classe continua livre para herdar de outra |
-| Uso | Exemplos simples | **O preferido** na prática |
+| Linha | O que acontece | `x` | `y` | `z` |
+| :--- | :--- | :--- | :--- | :--- |
+| 13 | a variável é `Veiculo`, que **declara** `OnibusException` (filha de `TransporteException`): o `catch` passa a ser permitido, e **compila** | 0 | 0 | 0 |
+| 15 | roda o `iniciar()` do **objeto real** (`Carro`, linha 9), que não lança nada | 0 | 0 | 0 |
+| 16 | soma 1 | **1** | 0 | 0 |
+| 17 | sem erro, o `catch` é pulado | 1 | **0** | 0 |
+| 20 | o `finally` roda sempre | 1 | 0 | **1** |
 
-O ponto decisivo é a herança: **Java só permite herdar de uma classe.** Se a sua classe já herda de algo, `extends Thread` fica impossível, e `Runnable` é a única saída. O *Jungle Hunt* (seção 14) é exatamente esse caso.
+Resultado (rodado no JDK): **X = 1, Y = 0, Z = 1**.
+
+**Regra:** o **tipo da variável** decide o que **compila** (inclusive quais `catch` são permitidos); o **objeto real** decide o que **roda**.
+
+### Sua vez
+Volte a linha 13 para `Carro c = new Carro();` e troque a linha 9 por `void iniciar() throws OnibusException { throw new OnibusException(); }`. Compila? Se sim, quanto valem X, Y e Z?
+
+> [!TIP]
+> **Resposta: compila, com X = 0, Y = 1, Z = 1.** Agora o `iniciar()` de `Carro` declara `OnibusException`, então o `catch` é possível. Na execução, a linha 15 lança: o `x++` da linha 16 é **pulado**, o `catch (TransporteException e)` pega a filha (`y` = 1) e o `finally` roda (`z` = 1).
 
 ---
 
-## 12. `start()` contra `run()`, e os métodos úteis (slides 6 e 8)
+## Passo 8: A caixa de ferramentas da `Thread` (slide 8)
 
-### A pegadinha número 1 de threads
-
-```java
-MinhaThread t = new MinhaThread("1");
-t.start();   // CERTO: cria uma thread NOVA, e é ELA que chama o run()
-t.run();     // ERRADO: chama o run() como um método comum, NA THREAD ATUAL
-```
-
-Chamar `run()` direto **não cria thread nenhuma**. O código roda em sequência, na thread do `main`, e o programa perde todo o paralelismo. Ele compila e funciona, só que sem paralelismo. Por isso é uma pegadinha tão boa: o erro não aparece.
-
-E `start()` só pode ser chamado **uma vez** por objeto. A segunda chamada lança `IllegalThreadStateException`. Uma thread que terminou não renasce; para rodar de novo, crie outro objeto.
-
-### Quem decide a ordem: o sistema operacional
-
-Com duas threads imprimindo de 0 a 9, a saída pode vir intercalada de um jeito diferente a cada execução. O sistema operacional distribui as "fatias de tempo" do processador como quer. **Não existe ordem garantida entre threads**, a não ser que você a force (com `join`, por exemplo).
-
-`setPriority(n)` (de 1 a 10) é só uma **sugestão** para o sistema operacional. Não garante nada.
-
-### Os métodos do slide 8
+**A ideia:** o Passo a passo ensinou `start()`, `run()`, `join()` e `sleep()`. Aqui está a caixa completa do slide 8, com o detalhe que cada ferramenta tem.
 
 | Método | O que faz | Detalhe que cai |
 | :--- | :--- | :--- |
-| `start()` | Inicia a thread (que chama o `run()`) | Uma vez só |
-| `sleep(ms)` | Pausa a thread **atual** por `ms` milissegundos | `static`; **lança `InterruptedException` (checada)** |
-| `join()` | A thread atual **espera** a outra terminar | **lança `InterruptedException` (checada)** |
-| `yield()` | A thread atual cede a vez para outra | É só uma dica ao escalonador |
-| `wait()` | Suspende a thread até alguém chamar `notifyAll()` | São métodos de `Object`, usados dentro de `synchronized` |
+| `start()` | Cria a thread nova, que chama o `run()` | **Uma vez só** por objeto |
+| `sleep(ms)` | Pausa a thread **atual** por **pelo menos** `ms` milissegundos | É `static`; lança `InterruptedException` (checada) |
+| `join()` | A thread atual espera a outra terminar | Lança `InterruptedException` (checada) |
+| `yield()` | A thread atual oferece a vez a outra | Só uma dica ao sistema operacional |
+| `setPriority(n)` | Prioridade de 1 a 10 | Só uma **sugestão**: não garante ordem |
+| `wait()` e `notifyAll()` | Uma thread espera até outra avisar | São de `Object` e só funcionam dentro de `synchronized` |
 
-### Onde as duas matérias se encontram
-
-`Thread.sleep` e `join` lançam **`InterruptedException`, que é checada**. Então isto **não compila**:
-
-```java
-public static void main(String[] args) {
-    Thread.sleep(500);        // NÃO COMPILA: InterruptedException não tratada
-}
-```
-
-Você precisa de uma das duas saídas da seção 5:
+Analogia para o "uma vez só": uma corrida que terminou não recomeça com o mesmo corredor. Para correr de novo, entra um corredor novo (um objeto novo).
 
 ```java
-try {
-    Thread.sleep(500);
-} catch (InterruptedException e) {
-    System.out.println("Fui interrompida.");
-}
+1   Thread t = new Thread(() -> System.out.println("rodei"));
+2   t.start();
+3   t.join();
+4   t.start();
 ```
 
-ou `public static void main(String[] args) throws InterruptedException`. É uma questão que junta as duas matérias numa linha só, e por isso é forte candidata a cair.
+| Linha | O que acontece | Imprime |
+| :--- | :--- | :--- |
+| 2 | a thread nasce e roda o `run()` | `rodei` |
+| 3 | o `main` espera ela terminar | |
+| 4 | **segundo `start()` no mesmo objeto** | lança `IllegalThreadStateException` |
+
+**Regra:** `start()` uma vez por objeto; `sleep` e `join` exigem `try/catch` ou `throws`; prioridade e `yield` são sugestões, e a ordem entre threads só é garantida com `join()`.
+
+### Sua vez
+`Thread outra = new Thread(...);` e, no `main`, a linha `outra.sleep(300);`. Quem dorme: a `outra` ou o `main`?
+
+> [!TIP]
+> **Resposta: o `main`.** `sleep` é `static`: ele sempre pausa **a thread que está executando aquela linha**, não importa o objeto escrito antes do ponto. Rodando de verdade, o `main` ficou parado cerca de 300 ms. Por isso o certo é escrever `Thread.sleep(300)`: deixa claro que é a thread atual.
+
+---
+
+## Passo 9: Lendo código real: o *Jungle Hunt 4K*
+
+**A ideia:** o professor mostrou um jogo inteiro num arquivo só (o "4K" é porque cabia em 4 kilobytes). Quase tudo é desenho e física, que **não é matéria**. O que interessa é como ele usa thread. Analogia: um parque de diversões funcionando. Um funcionário fica só no portão anotando quem chega (os eventos de teclado), e outro roda o brinquedo sem parar (o *game loop*).
+
+```java
+1   public class a extends Applet implements Runnable {
+2
+3       private boolean[] a = new boolean[32768];            // teclas apertadas
+4
+5       @Override
+6       public void start() {
+7           enableEvents(8);
+8           new Thread(this).start();
+9       }
+10
+11      public void run() {
+12          while (true) {
+13              // ... atualiza a física e desenha a tela ...
+14              while (nextFrameStartTime - System.nanoTime() > 0) {
+15                  Thread.yield();
+16              }
+17          }
+18      }
+19
+20      public static void main(String[] args) throws Throwable {
+21          // ...
+22          Thread.sleep(250);
+23          applet.start();
+24      }
+25  }
+```
+
+| Linha | O que mostra | Ligação com a matéria |
+| :--- | :--- | :--- |
+| 1 | a classe **já herda** de `Applet`, então implementa `Runnable` | Java só tem um `extends` (Passo a passo, Passo 13) |
+| 3 | quem **escreve** nas teclas é a thread de eventos da janela; quem **lê** é o `run()` | duas threads compartilhando um dado (Passo a passo, Passo 14) |
+| 8 | a classe entrega **a si mesma** (`this`) como `Runnable` a uma `Thread` nova | o jeito 2 de criar thread |
+| 12 | `while (true)`: o *game loop*, uns 60 quadros por segundo, numa thread própria | sem ela, a janela travaria |
+| 15 | enquanto não é hora do próximo quadro, cede a vez | `yield()` (Passo 8) |
+| 20 e 22 | o `sleep` lança `InterruptedException` (checada), e o autor escolheu **passar adiante** com `throws` | Passo a passo, Passo 6 |
 
 > [!NOTE]
-> Dentro do `run()`, a saída do `throws` **não existe**: o `run()` sobrescreve o de `Runnable`, que não declara nenhuma exceção checada (seção 6!). Por isso, nas soluções do professor, o `sleep` dentro do `run()` sempre está num `try/catch`.
+> Para ir além (não deve cair): o vetor da linha 3 é lido e escrito por threads diferentes **sem** `synchronized`. Funciona na prática, mas o Java não garante que a thread do jogo veja na hora a tecla que a outra gravou. Num programa sério, isso seria um defeito.
 
-### O `join()` na prática: o juiz na linha de chegada
+**Regra:** classe que já herda de outra → `implements Runnable` + `new Thread(this).start()`.
 
-```java
-t1.start(); t2.start(); t3.start();     // as três correm ao mesmo tempo
-try {
-    t1.join();                           // o main espera t1 terminar
-    t2.join();                           // depois t2 (se já terminou, passa direto)
-    t3.join();
-} catch (InterruptedException e) { ... }
-System.out.println("Todos os downloads foram concluídos!");
-```
+### Sua vez
+O `main` da linha 20 declara `throws Throwable`. Qual seria o `throws` mais correto, e por quê?
 
-Sem os `join()`, essa última mensagem provavelmente apareceria **logo no começo**, antes de qualquer download terminar: o `main` dispara as threads e segue em frente sem esperar ninguém.
+> [!TIP]
+> **Resposta: `throws InterruptedException`.** É a única checada que o `main` lança (pelo `Thread.sleep` da linha 22). `Throwable` funciona porque cobre tudo, mas esconde de quem lê **qual** problema pode acontecer. Avisar a exceção exata é o que o `throws` existe para fazer.
 
 ---
 
-## 13. Dados compartilhados e `synchronized`
+## Passo 10: Spring Boot com JPA: o cadastro de clientes
 
-As threads de um programa dividem a mesma memória. Se duas mexem na **mesma** variável ao mesmo tempo, o resultado pode sair errado.
-
-**Exemplo clássico:** `contador++` parece uma operação só, mas são três passos: **ler** o valor, **somar 1**, **gravar**. Se duas threads leem o valor 10 ao mesmo tempo, as duas gravam 11, e um incremento se perde. Isso se chama **condição de corrida** (*race condition*). O [Exemplo 2](../modulo8/Exemplo2.java), bloco 4, mostra isso acontecendo de verdade.
-
-**Analogia:** duas pessoas editando a mesma planilha sem sincronizar. As duas abrem a versão com "10", cada uma soma 1 e salva "11". Deveria dar 12.
-
-A solução é o **`synchronized`**: só uma thread por vez entra no bloco protegido. As outras esperam na porta.
-
-```java
-synchronized (Dragao.class) {   // a "chave" do bloco: um objeto que todas as threads compartilham
-    podio.add(nome);            // só uma thread por vez executa isto
-}
-```
-
-Na Corrida dos Dragões (slide 15), o `podio` é **`static`**: existe **uma lista só** para todos os dragões. Por isso o `add` precisa estar protegido. Se fosse um atributo comum (sem `static`), cada dragão teria a sua própria lista e não haveria disputa nenhuma.
-
-Também dá para marcar o **método inteiro**: `public synchronized void depositar(double v) { ... }`.
-
----
-
-## 14. Lendo código real: o *Jungle Hunt 4K*
-
-O professor mostrou o código de um jogo inteiro escrito em um arquivo só (o "4K" é porque ele cabia em 4 kilobytes). A maior parte é desenho de sprite e física, que **não é matéria**. O que interessa para a prova são estas partes:
-
-```java
-public class a extends Applet implements Runnable {   // (1)
-
-    private boolean[] a = new boolean[32768];          // (2) teclas pressionadas
-
-    @Override
-    public void start() {
-        enableEvents(8);
-        new Thread(this).start();                      // (3)
-    }
-
-    public void run() {                                // (4) o "game loop"
-        ...
-        while (true) {
-            ... atualiza a física, desenha a tela ...
-            while (nextFrameStartTime - System.nanoTime() > 0) {
-                Thread.yield();                        // (5)
-            }
-        }
-    }
-
-    public static void main(String[] args) throws Throwable {   // (6)
-        ...
-        Thread.sleep(250);
-        applet.start();
-    }
-}
-```
-
-1.  **`extends Applet implements Runnable`:** a classe **já herda** de `Applet` (a classe dos programas que rodavam dentro do navegador). Como Java só tem herança simples, `extends Thread` seria impossível. Por isso ela implementa `Runnable`. É o argumento da seção 11 num código de verdade.
-2.  **`boolean[] a`:** guarda quais teclas estão apertadas. Quem **escreve** nesse array é o `processKeyEvent`, que roda na thread de eventos da interface gráfica (outra thread, criada pelo Java). Quem **lê** é o `run()`, na thread do jogo. São **duas threads compartilhando um dado**, como na seção 13.
-3.  **`new Thread(this).start()`:** a classe passa **a si mesma** como `Runnable` para uma `Thread` nova, e a inicia. Fica igual ao jeito 2 da seção 11, só que o Runnable é o próprio objeto (`this`).
-4.  **O `run()` é um laço infinito (`while (true)`):** a cada volta, ele atualiza o jogo e redesenha a tela, uns 60 quadros por segundo. Isso é um *game loop*, e ele precisa de uma thread própria; se rodasse na thread da interface, a janela travaria.
-5.  **`Thread.yield()`:** enquanto ainda não é hora do próximo quadro, a thread cede o processador para outras, em vez de travar a CPU calculando à toa.
-6.  **`main(...) throws Throwable`:** o `main` chama `Thread.sleep(250)`, que lança `InterruptedException` (checada). Em vez de `try/catch`, o autor escolheu **passar adiante** com `throws`, e usou o tipo mais genérico possível, `Throwable`, para cobrir qualquer coisa. Num exercício, o mais correto seria `throws InterruptedException`.
-
-> [!NOTE]
-> Para ir além (não deve cair): o array `a` é lido e escrito por threads diferentes **sem** `synchronized` nem `volatile`. Funciona na prática, mas o Java não garante que a thread do jogo veja na hora a tecla que a outra thread gravou. Num programa sério, isso seria um defeito.
-
----
-
-## 15. Spring Boot com JPA: o cadastro de clientes
-
-O exemplo 3 do professor monta uma aplicação web com banco de dados em quatro camadas. Para a prova, o importante é **reconhecer cada peça e o papel dela**. Escrever um projeto Spring do zero no papel é pouco provável.
-
-### O caminho de uma requisição
+**A ideia:** o exemplo 3 do professor monta uma aplicação web com banco de dados em quatro camadas. Para a prova, o importante é **reconhecer cada peça e o papel dela**: escrever um projeto Spring do zero no papel é pouco provável. Analogia: um restaurante. O atendente do balcão (Controller) recebe o pedido, o gerente (Service) aplica as regras da casa, o estoquista (Repository) busca e guarda no depósito (o banco), e a ficha de cada cliente (a `@Entity`) é o formato do que fica guardado.
 
 ```
 Navegador ──► ClienteController ──► ClienteService ──► ClienteRepository ──► Banco H2
  (URL)         (recebe a URL)       (regra de negócio)   (fala com o banco)    (arquivo)
                     │
-                    └──► devolve o nome da página Thymeleaf ("clientes" → templates/clientes.html)
+                    └──► devolve o NOME da página ("clientes" → templates/clientes.html)
 ```
 
-| Camada | Anotação | Papel | Analogia |
-| :--- | :--- | :--- | :--- |
-| `model/Cliente` | `@Entity`, `@Id`, `@GeneratedValue` | Vira uma **tabela**; cada objeto é uma linha | A ficha do cliente |
-| `repository/ClienteRepository` | `@Repository`, `extends JpaRepository<Cliente, Long>` | Salva, busca e apaga no banco | O arquivista |
-| `service/ClienteService` | `@Service` | Regra de negócio; chama o repository | O gerente |
-| `controller/ClienteController` | `@Controller`, `@GetMapping`, `@PostMapping` | Recebe a URL e escolhe a página | O atendente do balcão |
+| Camada | Anotação | Papel |
+| :--- | :--- | :--- |
+| `model/Cliente` | `@Entity`, `@Id`, `@GeneratedValue` | Vira uma **tabela**; cada objeto é uma linha |
+| `repository/ClienteRepository` | `@Repository`, `extends JpaRepository<Cliente, Long>` | Salva, busca e apaga no banco |
+| `service/ClienteService` | `@Service` | Regra de negócio; chama o repository |
+| `controller/ClienteController` | `@Controller`, `@GetMapping`, `@PostMapping` | Recebe a URL e escolhe a página |
 
-### Detalhes que costumam cair
+Os detalhes que costumam cair:
 
-*   **`JpaRepository<Cliente, Long>`:** o primeiro tipo é a **entidade**; o segundo é o **tipo do `@Id`**. A interface já vem com `save`, `findById`, `findAll` e `deleteById`, e você **não implementa nada**: o Spring gera a classe sozinho.
-*   **`@GeneratedValue(strategy = GenerationType.IDENTITY)`:** o **banco** gera o id (1, 2, 3...). Por isso o id começa `null` num cliente novo.
-*   **`save()` insere ou atualiza:** sem id, faz `INSERT`; com id, faz `UPDATE`. É por isso que o formulário de edição tem `<input type="hidden" name="id">`: o mesmo `/salvar` serve para cadastrar e para alterar.
-*   **`findById` devolve um `Optional<Cliente>`**, uma "caixa que pode estar vazia". O `.orElse(null)` do service abre a caixa e devolve `null` se não achou.
-*   **Injeção de dependência pelo construtor:** o controller não faz `new ClienteService()`. Ele **pede** um no construtor, e o Spring entrega pronto.
-*   **`@Controller` contra `@RestController`:** o `@Controller` devolve o **nome de uma página** HTML; o `@RestController` devolve **dados** (JSON). O exemplo do professor usa `@Controller` + Thymeleaf.
-*   **`return "redirect:/"`:** em vez de montar uma página, manda o navegador abrir a URL `/` (a listagem).
-*   **`@PathVariable Long id`:** pega o `{id}` de `/editar/{id}` ou `/remover/{id}`.
-*   **`@Valid` + `BindingResult`:** o `@Valid` aplica as regras da entidade (`@NotBlank`, `@Email`, `@Size`, `@Min`, `@Max`). O `BindingResult` guarda os erros: se `result.hasErrors()`, volta para o formulário.
-*   **`spring.jpa.hibernate.ddl-auto=update`:** o Hibernate cria ou altera a tabela sozinho, a partir da classe `@Entity`.
-*   **`spring.datasource.url=jdbc:h2:file:./data/clientes-db`:** H2 **em arquivo**, então os dados sobrevivem quando a aplicação reinicia. (Com `jdbc:h2:mem:...`, sumiriam.)
+| Detalhe | O que significa |
+| :--- | :--- |
+| `JpaRepository<Cliente, Long>` | O primeiro tipo é a **entidade**; o segundo é o **tipo do `@Id`**. `save`, `findById`, `findAll` e `deleteById` vêm prontos |
+| `@GeneratedValue(strategy = GenerationType.IDENTITY)` | O **banco** gera o id (1, 2, 3...). Num cliente novo, o id começa `null` |
+| `save()` | Sem id, faz `INSERT`; com id, faz `UPDATE`. Por isso o formulário de edição tem um `<input type="hidden" name="id">` |
+| `findById(id)` | Devolve um `Optional<Cliente>`; o `.orElse(null)` devolve `null` se não achou |
+| Injeção pelo construtor | O controller não faz `new ClienteService()`: ele **pede** um no construtor e o Spring entrega |
+| `@Controller` contra `@RestController` | `@Controller` devolve o **nome de uma página** (Thymeleaf); `@RestController` devolve **dados** (JSON) |
+| `return "redirect:/"` | Manda o navegador abrir a URL `/` em vez de montar uma página |
+| `@PathVariable Long id` | Pega o `{id}` de `/editar/{id}` |
+| `@Valid` + `BindingResult` | O `@Valid` aplica `@NotBlank`, `@Email`, `@Size`...; se `result.hasErrors()`, volta para o formulário |
+| `jdbc:h2:file:./data/clientes-db` | H2 em **arquivo**: os dados sobrevivem ao reiniciar. Com `jdbc:h2:mem:...`, sumiriam |
 
 > [!WARNING]
-> **Olho clínico:** no `Cliente` do professor, o campo `idade` é `int` (primitivo) com `@NotNull`. Um `int` **nunca** é `null` (o valor padrão é 0), então esse `@NotNull` não faz nada. Para funcionar, o campo teria que ser `Integer`. É o tipo de detalhe que pode virar questão de V ou F.
+> **Olho clínico:** no `Cliente` do professor, o campo `idade` é `int` (primitivo) com `@NotNull`. Um `int` **nunca** é `null` (o padrão é 0), então esse `@NotNull` não tem efeito. Para funcionar, o campo teria que ser `Integer`. É o tipo de detalhe que vira V ou F.
 
-Para ir mais fundo, o [Módulo 6](../modulo6/teoria.md) tem os Passos 6 a 14 sobre cada camada e um projeto Spring que roda de verdade.
+Para ver cada camada rodando de verdade, o [Módulo 6](../modulo6/teoria.md) tem os Passos 6 a 14 e um projeto Spring completo.
 
----
+**Regra:** Controller recebe, Service decide, Repository guarda; `JpaRepository<Entidade, TipoDoId>`; `save` insere ou atualiza conforme o id.
 
-## 16. A 4ª lista: EletricShop (classe abstrata, herança e `ArrayList`)
-
-A lista revisa a matéria da primeira prova. O desenho das classes:
-
-```
-          Mercadoria  (abstract)
-          - codigo, nome, preco, desconto
-          + precoAVista()  (abstract)
-              ▲                   ▲
-              │                   │
-          Celular            Computador
-     preço - preço*desc/100   + configuracao
-                              desconto fixo de 10%
-
-Carrinho
-- codigoCliente, nome
-- ArrayList<Mercadoria> mercadorias
-+ procurar(int), cadastrar(Mercadoria), remover(Mercadoria), conteudo()
-```
-
-### Os pontos que importam
-
-*   **Classe abstrata não pode ser instanciada:** `new Mercadoria(...)` não compila. Ela existe para ser **herdada**.
-*   **Método abstrato não tem corpo** (termina em `;`), e a primeira subclasse concreta é **obrigada** a implementá-lo. Se `Celular` esquecer o `precoAVista()`, não compila.
-*   **Atributos `private` do pai não são acessíveis no filho.** Por isso a fórmula da questão 2 usa os **getters**: `getPreco() - getPreco() * getDesconto() / 100`.
-*   **Desconto fixo do `Computador`:** o construtor dele **não recebe** o desconto; ele passa o 10 direto para o pai: `super(codigo, nome, preco, 10);`.
-*   **Nome do método:** o enunciado escreve `preço_a_vista()`, mas acento não é boa prática em identificador e a convenção Java é camelCase: `precoAVista()`.
-*   **Polimorfismo no `Carrinho`:** a lista é de `Mercadoria`, mas cada item é um `Celular` ou `Computador`. No `conteudo()`, `m.precoAVista()` chama **a versão do objeto real**. O carrinho não precisa saber de que tipo cada item é.
-*   **`procurar` devolve `null` se não achar.** Quem chama precisa testar antes de usar o resultado, senão vem um `NullPointerException`.
-*   **O enunciado fala em "vetor cheio", mas a lista pede um `ArrayList`,** que cresce sozinho e nunca enche. Se for implementar, a mensagem de erro do `cadastrar` fica só para a mercadoria nula. Se a prova cobrar isso, aponte a contradição.
-
----
-
-## 17. A prova do período passado: o que ela ensina
-
-A 2ª prova do período passado foi repassada por outros alunos. Ela **não prevê** as questões de hoje, mas mostra o **estilo** do professor. E o estilo traz um recado importante: **a prova é cumulativa**. Quase toda questão junta um assunto novo com um da primeira prova.
-
-| Questão | Formato | Assunto novo | Assunto da 1ª prova junto |
-| :--- | :--- | :--- | :--- |
-| 01 (2,2 pts) | Discursiva: escrever a classe `Livro` | `IllegalArgumentException` | Herança, encapsulamento, sobrecarga de construtores, pacote pela URL, `@Override`, `toString` |
-| 02 (1,0) | Tem erro? Em qual linha? Senão, valores de X, Y e Z | Exceção própria, `try/catch/finally` | Classe abstrata, sobrescrita com `throws` |
-| 03 (0,8) | O que imprime? (7 alternativas) | `extends Thread`, `start`, `join` | `private` fora do polimorfismo |
-| 04 (1,0) | Marque **todas** as corretas | `catch`, `run`/`start`, `sleep`, `RuntimeException` | `@Override` |
-
-As questões dela estão resolvidas a seguir, e as variações estão no [Simulado](../modulo8/lista_exercicios_prep.md), grupo E.
-
-### Questão 04 (marque as corretas): **A e E**
-
-*   **A) Vários `catch` num único `try`.** ✅ Verdadeira. É a fila de seguranças da seção 4.
-*   **B) Iniciar uma thread chamando `run()` direto.** ❌ Falsa. `run()` direto é um método comum, executado na thread atual (seção 12).
-*   **C) O `sleep` volta "precisamente" no tempo passado.** ❌ Falsa. O `sleep(500)` garante **pelo menos** 500 ms parada. Quando acorda, a thread ainda espera o sistema operacional lhe dar a vez. Analogia: o despertador toca às 7h, mas você levanta quando consegue.
-*   **D) `@Override` é obrigatória para a sobrescrita funcionar.** ❌ Falsa. Sem ela, a sobrescrita funciona igual. A anotação só pede ao compilador que **confira** se você está mesmo sobrescrevendo; se errar o nome do método, ele avisa. É recomendada, não obrigatória.
-*   **E) `RuntimeException` é não checada.** ✅ Verdadeira (seção 3).
+### Sua vez
+O formulário de edição esquece o `<input type="hidden" name="id">`. O que acontece quando o usuário edita um cliente e clica em salvar?
 
 > [!TIP]
-> Em V ou F, desconfie de palavras absolutas como **"precisamente"**, **"obrigatória"**, **"sempre"** e **"nunca"**. Elas costumam marcar a afirmação falsa.
-
-### Questão 03 (o que imprime): **C) Processo original iniciando**
-
-```java
-class Processo extends Thread {
-    private void inicio()     { System.out.print("Processo original "); }
-    protected void executar() { System.out.print("execução "); }
-    public void run() { inicio(); executar(); }
-}
-
-public class ProcessoFilho extends Processo {
-    private void inicio()     { System.out.print("Processo novo "); }
-    protected void executar() { System.out.print("iniciando "); }
-
-    public static void main(String[] args) throws Exception {
-        Processo p = new ProcessoFilho();
-        p.start();
-        p.join();
-    }
-}
-```
-
-**A thread é distração.** O `start()` só faz o `run()` rodar numa thread nova, e o `join()` só espera ela acabar. A pergunta de verdade é de **polimorfismo**:
-
-*   **`inicio()` é `private`:** método privado **não é herdado**, então **não pode ser sobrescrito**. O `inicio()` do filho é um método **novo**, que só tem o mesmo nome. Dentro do `run()` (escrito em `Processo`), a chamada fica amarrada à versão de `Processo`: **"Processo original"**.
-*   **`executar()` é `protected`:** é sobrescrito de verdade. Vale a versão do **objeto real** (`ProcessoFilho`): **"iniciando"**.
-
-Analogia: um método `private` é como uma anotação no diário pessoal do pai. O filho pode ter um diário com o mesmo nome, mas quando o pai lê, lê o dele.
-
-**Variações conferidas no JDK:**
-*   Com os dois `inicio()` `protected`: **"Processo novo iniciando"** (agora o `inicio` também é sobrescrito).
-*   Com `p.run()` no lugar de `p.start()`: a saída é **a mesma**, mas tudo roda na thread `main`. O `run()` direto continua imprimindo; ele só não cria thread nova.
-
-### Questão 02 (tem erro?): **sim, na linha 9**
-
-```java
- 1  class TransporteException extends Exception { }
- 2  class OnibusException extends TransporteException { }
- 3
- 4  abstract class Veiculo {
- 5      abstract void iniciar() throws OnibusException;
- 6  }
- 7
- 8  public class Carro extends Veiculo {
- 9      void iniciar() throws TransporteException {
-10          throw new TransporteException();
-11      }
-12      public static void main(String[] args) {
-13          int x = 0, y = 0, z = 0;
-14          Carro c = new Carro();
-15          try {
-16              c.iniciar();
-17              x++;
-18          }
-19          catch (TransporteException e) {
-20              y++;
-21          }
-22          finally {
-23              z++;
-24          }
-25      }
-26  }
-```
-
-As linhas 1 e 2 montam uma família: `TransporteException` é a **mãe**, `OnibusException` é a **filha**. O pai (linha 5) promete "posso lançar `OnibusException`". O filho (linha 9) declara `TransporteException`, que é **mais genérica**: está prometendo um problema **maior** que o pai prometeu. Pela regra da seção 6, não compila: *iniciar() in Carro cannot override iniciar() in Veiculo*.
-
-**Como achar a linha certa:** o erro aparece na **declaração do método do filho** (linha 9), não no `throw` (linha 10) nem na chamada (linha 16).
-
-**Variações conferidas no JDK:**
-
-| Se a linha 9 (e a 10) fossem... | Resultado |
-| :--- | :--- |
-| `void iniciar() throws OnibusException { throw new OnibusException(); }` | Compila. **X = 0, Y = 1, Z = 1**. O `x++` é pulado porque a linha 16 lança; o `catch` pega (a filha **é uma** `TransporteException`); o `finally` roda sempre. |
-| `void iniciar() { }` (sem `throws`, sem `throw`) | **Não compila, linha 19!** A variável `c` é do tipo `Carro`, e o `iniciar()` de `Carro` não lança nada. O `catch` de uma exceção **checada** que nunca pode acontecer é proibido (seção 4). |
-| `void iniciar() { }` e a linha 14 como `Veiculo c = new Carro();` | Compila. **X = 1, Y = 0, Z = 1**. Agora o compilador olha o tipo `Veiculo`, que **declara** `OnibusException`, então o `catch` é permitido. Na execução nada é lançado: `x++` roda, o `catch` não roda, o `finally` roda. |
-
-> [!IMPORTANT]
-> A segunda variação mostra um detalhe fino: **o compilador decide o que é permitido olhando o TIPO DA VARIÁVEL**, não o objeto real. O objeto real só decide o que **roda** na execução. É a mesma ideia do polimorfismo da 1ª prova, agora aplicada às exceções.
-
-### Questão 01 (discursiva): o molde da classe `Livro`
-
-O enunciado pede uma classe `Livro` (título e número de páginas) para o sistema SmartBook do site `www.bookcenter.com`, herdando de `class Publicacao { }`, com encapsulamento, dois construtores (um só com o título, com **ZERO** páginas), anotação sempre que sobrescrever, pacote pela regra da URL, `IllegalArgumentException` para valores inválidos e um `toString`. Este código foi compilado e testado:
-
-```java
-package com.bookcenter.smartbook;                    // (1) URL ao contrário + projeto
-
-public class Livro extends Publicacao {              // (2) herança
-
-    private String titulo;                           // (3) encapsulamento
-    private int numeroPaginas;
-
-    public Livro(String titulo) {                    // (4) sobrecarga: só o título
-        this(titulo, 0);                             //     this(...) na PRIMEIRA linha
-    }
-
-    public Livro(String titulo, int numeroPaginas) { // (5) construtor completo
-        setTitulo(titulo);                           //     chama os setters
-        setNumeroPaginas(numeroPaginas);
-    }
-
-    public String getTitulo() { return titulo; }
-
-    public void setTitulo(String titulo) {
-        if (titulo == null || titulo.trim().isEmpty())     // (6) null primeiro
-            throw new IllegalArgumentException("Título inválido: " + titulo);
-        this.titulo = titulo;
-    }
-
-    public int getNumeroPaginas() { return numeroPaginas; }
-
-    public void setNumeroPaginas(int numeroPaginas) {
-        if (numeroPaginas < 0)                       // (7) < 0, e NÃO <= 0
-            throw new IllegalArgumentException("Número de páginas inválido: " + numeroPaginas);
-        this.numeroPaginas = numeroPaginas;
-    }
-
-    @Override                                        // (8) anotação ao sobrescrever
-    public String toString() {
-        return "Livro [titulo=" + titulo + ", numeroPaginas=" + numeroPaginas + "]";
-    }
-}
-```
-
-1.  **Pacote:** `www.bookcenter.com` + SmartBook vira `com.bookcenter.smartbook`. O `www` sai, a ordem inverte, tudo em minúsculas, e o pacote é a **primeira linha** do arquivo.
-2.  **`extends Publicacao`:** a herança pedida.
-3.  **Atributos `private`**, com getters e setters.
-4.  **`this(titulo, 0)`:** um construtor chama o outro. Tem que ser a **primeira linha**, senão não compila (*call to this must be first statement in constructor*).
-5.  **O construtor chama os setters**, o mesmo molde do `Cliente` (seção 9). Assim, nenhum caminho cria um livro inválido.
-6.  **`null` primeiro**, por causa do curto-circuito do `||`. O `trim()` faz um título só com espaços também contar como vazio.
-7.  **A pegadinha escondida:** se validar `numeroPaginas <= 0`, o construtor que passa **ZERO** lançaria exceção sempre. O próprio enunciado diz que zero é válido.
-8.  **`@Override` no `toString`:** `toString` vem de `Object`, a mãe de todas as classes, então escrevê-lo é sobrescrever.
-
-> [!TIP]
-> Quase toda discursiva do professor é **este molde**: pacote, `extends`, `private`, dois construtores com `this(...)`, setters com `IllegalArgumentException`, `@Override toString`. Treine escrevê-lo de memória no papel. É a questão que vale mais pontos.
+> **Resposta: o Spring cria um cliente novo, duplicado, em vez de alterar o antigo.** Sem o campo escondido, o objeto chega ao `save()` com o id `null`, e `save` com id `null` faz `INSERT`. O cliente antigo continua lá, sem a alteração.
 
 ---
 
-## 18. Revisão relâmpago da 1ª prova (o que volta na 2ª)
+## Passo 11: A prova do período passado
 
-Como a prova é cumulativa, estes pontos da primeira prova podem voltar misturados com exceções e threads. Detalhes no [Módulo 7](../modulo7/teoria.md).
+**A ideia:** a 2ª prova do período passado mostra o **estilo** do professor, e o recado principal é que **a prova é cumulativa**: quase toda questão junta um assunto novo com um da 1ª prova. Analogia: uma receita nova que usa os temperos de sempre.
+
+| Questão | Formato | Assunto novo | Da 1ª prova | Onde está resolvida |
+| :--- | :--- | :--- | :--- | :--- |
+| 01 (2,2 pts) | Discursiva: a classe `Livro` | `IllegalArgumentException` | Herança, encapsulamento, sobrecarga de construtores, pacote, `@Override`, `toString` | Passo a passo, Passo 12 |
+| 02 (1,0) | Tem erro? Em qual linha? Senão, X, Y e Z | Exceção própria, `try/catch/finally` | Classe abstrata, sobrescrita | Passo a passo, Passo 8; e o Passo 7 daqui |
+| 03 (0,8) | O que imprime? | `extends Thread`, `start`, `join` | `private` fora do polimorfismo | Passo a passo, Passo 9 |
+| 04 (1,0) | Marque **todas** as corretas | `catch`, `run`, `sleep`, `RuntimeException` | `@Override` | abaixo |
+
+A Questão 04, alternativa por alternativa (gabarito: **A e E**):
+
+| Alternativa | V ou F | Por quê |
+| :--- | :--- | :--- |
+| A) Vários `catch` num único `try` | **V** | Passo a passo, Passo 4 |
+| B) Iniciar uma thread chamando `run()` direto | F | `run()` direto roda na thread atual (Passo a passo, Passo 10) |
+| C) O `sleep` volta "precisamente" no tempo passado | F | Garante **pelo menos** aquele tempo (Passo a passo, Passo 11) |
+| D) `@Override` é obrigatória para sobrescrever | F | É opcional: só pede ao compilador que confira |
+| E) `RuntimeException` é não checada | **V** | Passo a passo, Passo 6 |
+
+**Regra:** em V ou F, desconfie de palavras absolutas como **"precisamente"**, **"obrigatória"**, **"sempre"** e **"nunca"**: elas costumam marcar a afirmação falsa.
+
+### Sua vez
+V ou F: (a) "O bloco `finally` sempre é executado." (b) "Uma exceção checada pode ser ignorada pelo programador." (c) "`join()` faz a thread que o chama esperar a outra terminar."
+
+> [!TIP]
+> **Resposta: (a) F, (b) F, (c) V.** (a) tem o "sempre": o `finally` não roda com `System.exit()` (Passo 3). (b) a checada **não pode** ser ignorada: sem `try/catch` ou `throws`, não compila. (c) é a definição do `join()`.
+
+---
+
+## Passo 12: O que volta da 1ª prova
+
+**A ideia:** como a prova é cumulativa, estes pontos da 1ª prova podem voltar misturados com exceções e threads. Analogia: a revisão das fundações antes de subir o andar novo.
 
 | Assunto | A regra | Onde aprofundar |
 | :--- | :--- | :--- |
-| **Pacote** | Domínio ao contrário + projeto, minúsculas, sem `www`: `www.soundwave.com` + MusicBox vira `com.soundwave.musicbox`. Um `.br` no fim vira o começo: `www.loja.com.br` + Vendas vira `br.com.loja.vendas` | Módulo 7, Passo 1 |
-| **`this(...)` e `super(...)`** | Chamam outro construtor (da própria classe ou do pai). Só podem ser a **primeira linha**, e por isso nunca aparecem juntos no mesmo construtor | Módulo 7, Passo 2 |
-| **Sobrecarga** | Mesmo nome, **parâmetros diferentes**. Mudar só o tipo de retorno não compila | Módulo 7, Passo 3 |
-| **Sobrescrita** | Mesmo nome e mesmos parâmetros, no filho. Vale o **objeto real** | Módulo 2, Passos 12 e 13 |
-| **Fora do polimorfismo** | `private` (não é herdado), `static` (pertence à classe) e `final` (não pode ser sobrescrito) | Módulo 7, Passo 4 |
-| **`@Override`** | Opcional, mas recomendada: o compilador confere se a sobrescrita existe de fato | Módulo 2, Passo 12 |
-| **Tipo da variável e tipo do objeto** | O **tipo da variável** decide o que **compila** (quais métodos, quais exceções). O **objeto real** decide o que **roda** | Módulo 2, Passo 13 |
-| **Classe abstrata** | Não instancia; método abstrato obriga a subclasse concreta a implementar | Seção 16 deste módulo |
+| **Pacote** | Domínio ao contrário + projeto, minúsculas, sem `www`: `www.soundwave.com` + MusicBox vira `com.soundwave.musicbox` | Módulo 7, Passo 1 |
+| **`this(...)` e `super(...)`** | Chamam outro construtor (da própria classe ou do pai); só podem ser a **primeira linha** | Módulo 7, Passo 2 |
+| **Sobrecarga** | Mesmo nome, **parâmetros diferentes**; mudar só o retorno não compila | Módulo 7, Passo 3 |
+| **Sobrescrita** | Mesmo nome e mesmos parâmetros, no filho; vale o **objeto real** | Módulo 2, Passos 12 e 13 |
+| **Fora do polimorfismo** | `private`, `static` e `final` não são sobrescritos | Módulo 7, Passo 4 |
+| **`@Override`** | Opcional, mas recomendada | Módulo 2, Passo 12 |
+| **Tipo da variável e objeto real** | A variável decide o que **compila**; o objeto decide o que **roda** | Módulo 2, Passo 13; e o Passo 7 daqui |
+| **Classe abstrata** | Não instancia; o método abstrato obriga a filha concreta a implementar | Passo a passo, Passo 15 |
+
+**Regra:** toda questão nova pode esconder uma regra velha. Ao ler uma questão de exceção ou thread, procure também o `private`, o `this(...)`, o tipo da variável e a classe abstrata.
+
+### Sua vez
+O sistema `Vendas` do site `www.lojaonline.com.br` fica em que pacote?
+
+> [!TIP]
+> **Resposta: `br.com.lojaonline.vendas`.** O `www` sai e a ordem inverte inteira, então o `.br`, que estava no fim, vem primeiro. Depois o nome do sistema, tudo em minúsculas.
 
 ---
 
-## 19. Checklist final (leia antes de entrar na sala)
+## Resumo
+
+| Passo | A regra |
+| :--- | :--- |
+| 1 | Leia a mensagem vermelha: exceção, mensagem, linha. Erro de programação se **corrige**, não se trata |
+| 2 | `Throwable` tem duas filhas: `Exception` e `Error`. `catch (Exception e)` não pega `Error` |
+| 3 | `try` sozinho não compila; `catch` de checada impossível não compila; `finally` roda até com `return` e só não roda com `System.exit()` |
+| 4 | Exceção própria: `extends Exception` + dois construtores com `super(...)`; `getMessage()` devolve a mensagem |
+| 5 | Parâmetro inválido → `IllegalArgumentException`; regra de negócio ou ambiente → checada |
+| 6 | Setter valida; construtor chama os setters; `null` testado primeiro |
+| 7 | O tipo da variável decide quais `catch` compilam; o objeto real decide o que roda |
+| 8 | `start()` uma vez; `sleep` é `static` e pausa a thread atual; prioridade e `yield` são sugestões |
+| 9 | Classe que já herda → `implements Runnable` + `new Thread(this).start()` |
+| 10 | Controller → Service → Repository; `JpaRepository<Entidade, TipoDoId>`; `save` insere ou atualiza |
+| 11 | A prova é cumulativa; palavras absolutas costumam ser falsas |
+| 12 | Toda questão nova pode esconder uma regra da 1ª prova |
+
+## Checklist final (leia antes de entrar na sala)
 
 - [ ] Sei desenhar a árvore `Throwable` → `Error` / `Exception` → `RuntimeException`.
 - [ ] Sei dizer se uma exceção é checada ou não checada, e o que o compilador exige de cada uma.
 - [ ] `catch` específico **antes** do genérico; só **um** `catch` roda; o resto do `try` é abandonado.
 - [ ] `finally` roda até com `return`; não roda com `System.exit()`.
 - [ ] `throw new X()` lança (no corpo); `throws X` avisa (na assinatura).
-- [ ] Sobrescrita: o filho pode lançar a mesma, uma filha ou nenhuma; nunca uma mais genérica nem uma checada nova.
+- [ ] Sobrescrita: o filho pode avisar a mesma, uma filha ou nenhuma; nunca uma mais genérica.
 - [ ] Exceção própria: `extends Exception` + dois construtores com `super(...)`.
-- [ ] Validação de parâmetro → `IllegalArgumentException` (não checada); regra de negócio → checada.
-- [ ] Construtor chama os setters; `null` testado antes de `.equals`.
+- [ ] Validação de parâmetro → `IllegalArgumentException`; regra de negócio → checada.
+- [ ] Construtor chama os setters; `null` testado antes do `.equals`.
 - [ ] `start()` cria a thread; `run()` direto **não** cria. `start()` só uma vez.
-- [ ] `sleep` e `join` lançam `InterruptedException` (checada) → `try/catch`. Dentro do `run()`, não dá para usar `throws`.
-- [ ] `join()` faz a thread atual esperar a outra terminar.
+- [ ] `sleep` e `join` lançam `InterruptedException` (checada). Dentro do `run()`, não dá para usar `throws`.
 - [ ] `Runnable` quando a classe já herda de outra (o *Jungle Hunt*).
 - [ ] Dado compartilhado entre threads → `synchronized`.
-- [ ] Spring: Entity / Repository / Service / Controller, `JpaRepository<Entidade, TipoDoId>`, `save` insere ou atualiza.
-- [ ] Classe abstrata não instancia; método abstrato obriga o filho a implementar.
+- [ ] Spring: Entity, Repository, Service, Controller; `save` insere ou atualiza.
 - [ ] `private` fica fora do polimorfismo: dentro do pai, vale a versão do pai.
 - [ ] O tipo da variável decide o que compila; o objeto real decide o que roda.
-- [ ] Sei escrever de memória o molde da classe `Livro` (pacote, `extends`, `this(...)`, validação, `@Override toString`).
+- [ ] Sei escrever de memória o molde da classe `Livro`.
 - [ ] `@Override` é opcional; `sleep` garante "pelo menos", não "precisamente".

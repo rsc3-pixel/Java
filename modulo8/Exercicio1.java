@@ -63,7 +63,7 @@ class Pilha {
         // TODO: 3. Se tamanho <= 0, lance IllegalArgumentException com a mensagem
         //          "Tamanho da pilha inválido: " + tamanho
         //          Pense: por que aqui é IllegalArgumentException (não checada)
-        //          e não uma exceção própria checada? (teoria, seção 8)
+        //          e não uma exceção própria checada? (teoria, Passo 5)
 
         conteudo = new Object[tamanho];
         indice = 0;
@@ -115,7 +115,7 @@ class Produto {
 
     public Produto(int codigo, String nome, double preco) {
         // TODO: 8. Chame os três setters aqui, em vez de atribuir direto.
-        //          Por quê? (teoria, seção 9)
+        //          Por quê? (teoria, Passo 6)
     }
 
     /*

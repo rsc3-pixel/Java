@@ -6,7 +6,7 @@ package modulo8;
  * Com threads, parte da saída MUDA a cada execução (quem decide a ordem é o
  * sistema operacional). Por isso cada bloco diz o que é GARANTIDO e o que
  * pode variar. Rode duas ou três vezes e compare.
- * Teoria correspondente: seções 10 a 13.
+ * Passo a passo, Passos 10, 11, 13 e 14; teoria, Passo 8.
  *
  * Como rodar (a partir da raiz do repositório):
  * 1. Para compilar: javac -encoding UTF-8 modulo8/Exemplo2.java
@@ -48,7 +48,7 @@ class Dorminhoca implements Runnable {
         try {
             // sleep lança InterruptedException (CHECADA). Dentro do run()
             // não dá para pôr "throws": o run() de Runnable não declara nada,
-            // e a sobrescrita não pode prometer mais (teoria, seção 6).
+            // e a sobrescrita não pode prometer mais (Passo a passo, Passo 8).
             Thread.sleep(ms);
         } catch (InterruptedException e) {
             System.out.println("  " + nome + " foi interrompida");

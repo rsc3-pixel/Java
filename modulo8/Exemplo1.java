@@ -9,7 +9,7 @@ import java.io.IOException;
  *
  * Cada bloco é uma questão de prever a saída. Antes de executar, PEGUE UM
  * PAPEL e escreva o que você acha que cada bloco imprime. Depois rode e
- * compare. As explicações estão nos comentários e na teoria (seções 3 a 9).
+ * compare. As explicações estão nos comentários e no Passo a passo (Passos 1 a 9) e na teoria (Passos 1 a 7).
  *
  * Como rodar (a partir da raiz do repositório):
  * 1. Para compilar: javac -encoding UTF-8 modulo8/Exemplo1.java
@@ -17,7 +17,7 @@ import java.io.IOException;
  */
 
 // ============================================================
-// Uma exceção própria, no molde do professor (teoria, seção 7)
+// Uma exceção própria, no molde do professor (teoria, Passo 4)
 // ============================================================
 class DivisaoPorZeroException extends Exception {     // extends Exception → CHECADA
 
@@ -31,7 +31,7 @@ class DivisaoPorZeroException extends Exception {     // extends Exception → C
 }
 
 // ============================================================
-// O Cliente dos slides: validação no setter (teoria, seção 9)
+// O Cliente dos slides: validação no setter (teoria, Passo 6)
 // ============================================================
 class Cliente {
     private int codigo;
@@ -60,7 +60,7 @@ class Cliente {
 }
 
 // ============================================================
-// Sobrescrita e throws (teoria, seção 6)
+// Sobrescrita e throws (Passo a passo, Passo 8)
 // ============================================================
 class BaseClass {
     public void metodo() throws IOException {
