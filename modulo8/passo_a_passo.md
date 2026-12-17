@@ -693,6 +693,6 @@ E o carrinho, com um `ArrayList` **da mãe**:
 
 Se acertou a maioria dos "sua vez", você já sabe o necessário para as questões da prova passada. Para treinar mais:
 
-*   [Simulado](../modulo8/lista_exercicios_prep.md), **grupo E** (questões 41 a 48), no formato exato da prova passada.
+*   [Simulado](../modulo8/lista_exercicios_prep.md), **grupo F** (questões 49 a 52), no formato da AV2, que é o modelo da prova final; depois o **grupo E** (41 a 48).
 *   [Exercícios](../modulo8/lista_exercicios.md), **grupo E**: `Aluno` e `Filme`, mais duas discursivas no mesmo molde.
 *   A [teoria](../modulo8/teoria.md), no mesmo formato, cobre o que ficou de fora daqui: os tipos de erro, `Error`, exceção própria, qual exceção lançar, o `Cliente`, os métodos de `Thread`, o *Jungle Hunt*, o Spring e a prova passada.

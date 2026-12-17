@@ -171,13 +171,14 @@ Este roteiro de estudos serve para guiar seu aprendizado de Java estruturando o 
     *   Lendo código real: as threads do *Jungle Hunt 4K*.
     *   As camadas do cadastro de clientes com Spring Boot e JPA, e a EletricShop da 4ª lista.
     *   A 2ª prova do período passado resolvida, e o que volta da 1ª prova.
+    *   A AV2 deste período resolvida (o modelo da prova final) e o molde da entidade JPA.
 *   **Recursos do Módulo:**
     *   👣 [**Passo a passo (comece por aqui)**: uma ideia por vez, com o "dedo" andando pelo código](./modulo8/passo_a_passo.md)
     *   📖 [Teoria do Módulo 8: o que o Passo a passo não cobre](./modulo8/teoria.md)
     *   💻 [Exemplo de Código 1 (Exceções: o que será impresso?)](./modulo8/Exemplo1.java) | [Exemplo de Código 2 (Threads rodando de verdade)](./modulo8/Exemplo2.java)
     *   📝 [Desafio Guiado 1 (Pilha com exceções e Produto)](./modulo8/Exercicio1.java) | [Desafio Guiado 2 (Downloads e Corrida dos Dragões)](./modulo8/Exercicio2.java)
     *   ✏️ [Os Exercícios do Professor (27 Questões)](./modulo8/lista_exercicios.md)
-    *   ✏️ [Simulado da 2ª Prova (48 Questões)](./modulo8/lista_exercicios_prep.md)
+    *   ✏️ [Simulado da 2ª Prova (52 Questões)](./modulo8/lista_exercicios_prep.md)
 
 > [!NOTE]
-> Como no Módulo 7, as listas têm 27 e 48 questões, não 50: o módulo foi feito para caber no dia da prova.
+> Como no Módulo 7, as listas têm 27 e 52 questões, não 50: o módulo foi feito para caber no dia da prova.

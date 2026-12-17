@@ -39,14 +39,16 @@ O [Passo a passo](../modulo8/passo_a_passo.md) ensina o núcleo da matéria em 1
 | Spring Boot com JPA: o cadastro de clientes | **Passo 10** |
 | A prova do período passado | **Passo 11** |
 | O que volta da 1ª prova | **Passo 12** |
+| **A AV2 resolvida e o molde da entidade JPA (o modelo da prova final)** | **Passo 13** |
 
 > [!TIP]
 > **Ordem de estudo até a prova:**
-> 1. Passo a passo, Passos 1 a 15.
-> 2. Esta teoria, Passos 1 a 12.
-> 3. [Exemplo 1](../modulo8/Exemplo1.java) **prevendo a saída antes de rodar**, depois o [Desafio 1](../modulo8/Exercicio1.java) (a Pilha) sem olhar a solução do professor.
-> 4. [Exemplo 2](../modulo8/Exemplo2.java) e [Desafio 2](../modulo8/Exercicio2.java) (threads).
-> 5. [Simulado](../modulo8/lista_exercicios_prep.md) no papel, cronometrado, começando pelo grupo E (o formato da prova passada).
+> 1. **Passo 13 desta teoria (a AV2)**: o professor disse que a final segue o mesmo estilo. Comece por ele e volte a ele no fim.
+> 2. Passo a passo, Passos 1 a 15.
+> 3. Esta teoria, Passos 1 a 12.
+> 4. [Exemplo 1](../modulo8/Exemplo1.java) **prevendo a saída antes de rodar**, depois o [Desafio 1](../modulo8/Exercicio1.java) (a Pilha) sem olhar a solução do professor.
+> 5. [Exemplo 2](../modulo8/Exemplo2.java) e [Desafio 2](../modulo8/Exercicio2.java) (threads).
+> 6. [Simulado](../modulo8/lista_exercicios_prep.md) no papel, cronometrado, começando pelo grupo F (o formato da AV2).
 
 ---
 
@@ -574,7 +576,7 @@ O formulário de edição esquece o `<input type="hidden" name="id">`. O que aco
 
 ## Passo 11: A prova do período passado
 
-**A ideia:** a 2ª prova do período passado mostra o **estilo** do professor, e o recado principal é que **a prova é cumulativa**: quase toda questão junta um assunto novo com um da 1ª prova. Analogia: uma receita nova que usa os temperos de sempre.
+**A ideia:** esta é a 2ª prova do **período passado**. A AV2 **deste** período, que é o modelo da prova final, está no Passo 13. A do período passado mostra o **estilo** do professor, e o recado principal é que **a prova é cumulativa**: quase toda questão junta um assunto novo com um da 1ª prova. Analogia: uma receita nova que usa os temperos de sempre.
 
 | Questão | Formato | Assunto novo | Da 1ª prova | Onde está resolvida |
 | :--- | :--- | :--- | :--- | :--- |
@@ -628,6 +630,176 @@ O sistema `Vendas` do site `www.lojaonline.com.br` fica em que pacote?
 
 ---
 
+## Passo 13: A AV2 resolvida (o modelo da prova final)
+
+**A ideia:** o professor avisou que a **prova final segue o estilo da AV2**: criar uma classe, analisar um código e conteúdo aplicado. Então a AV2 é o melhor treino que existe. Analogia: o jogo de volta do campeonato, contra o mesmo time; vale estudar o jogo de ida lance por lance.
+
+| Questão | Formato | Vale | Assunto |
+| :--- | :--- | :--- | :--- |
+| 01 | Escrever a classe `Curso` como **entidade JPA** | 3,0 | Encapsulamento, sobrecarga de construtores, `@Entity`, `@Id`, pacote, `@Override toString` |
+| 02 | "O que acontece ao compilar e executar?" | 1,0 | Exceção checada sem `throws` |
+| 03 | V ou F, escolher a sequência | 0,8 | Threads |
+| 04 | Marque **todas** as corretas | 1,2 | Spring Boot e JPA |
+
+### Questão 02: compila? (resposta: **F, erro de compilação**)
+
+```java
+1   class SaldoInsuficienteException extends Exception {
+2       public SaldoInsuficienteException(String msg) { super(msg); }
+3   }
+4
+5   public class Conta {
+6       public static void sacar(double saldo, double valor) {
+7           if (valor > saldo) {
+8               throw new SaldoInsuficienteException("Saldo insuficiente");
+9           }
+10          System.out.print("Saque realizado ");
+11      }
+12
+13      public static void main(String[] args) {
+14          try {
+15              sacar(100, 200);
+16          } catch (SaldoInsuficienteException e) {
+17              System.out.print(e.getMessage());
+18          }
+19      }
+20  }
+```
+
+O dedo, só que fazendo as perguntas do **compilador** antes de executar qualquer coisa:
+
+| Pergunta | Onde olhar | Resposta |
+| :--- | :--- | :--- |
+| A exceção é checada? | Linha 1: `extends Exception`, e não `RuntimeException` | **Sim** |
+| Quem lança, trata ou avisa? | Linha 8 lança; a linha 6 **não tem `throws`** e não há `try` em volta | **Não**: erro na linha 8 |
+| O `catch` da linha 16 é possível? | `sacar` não declara essa checada | **Não**: segundo erro, na linha 16 |
+
+O `javac` acusou exatamente os dois: *unreported exception SaldoInsuficienteException; must be caught or declared to be thrown* (linha 8) e *exception SaldoInsuficienteException is never thrown in body of corresponding try statement* (linha 16).
+
+**A pegadinha:** a alternativa A ("Imprime Saldo insuficiente") é o que o código imprimiria **se compilasse**. Com `throws SaldoInsuficienteException` na linha 6, ele compila e imprime exatamente isso (conferido). O professor montou a questão para quem pula a pergunta "compila?".
+
+**Regra:** antes de responder "o que imprime", pergunte "compila?". Exceção que herda de `Exception` exige `throws` em quem lança (Passo a passo, Passos 6 e 7).
+
+### Questão 03: V ou F sobre threads (resposta: **F, que é F, V, F**)
+
+| Afirmação | V ou F | Por quê |
+| :--- | :--- | :--- |
+| Depois de terminar, uma thread pode ser reiniciada com `start()` | **F** | O segundo `start()` lança `IllegalThreadStateException` (Passo 8) |
+| `join()` faz a thread que o chama esperar a outra terminar | **V** | É a definição do `join()` (Passo a passo, Passo 11) |
+| A JVM **sempre** garante a ordem de threads de mesma prioridade | **F** | Ninguém garante ordem entre threads, nem com prioridade; e tem o "sempre" (Passo 11) |
+
+### Questão 04: marque as corretas (resposta: **C e D**)
+
+| Afirmação | V ou F | Conferido |
+| :--- | :--- | :--- |
+| A) O tipo do ID em `JpaRepository<T, ID>` pode ser primitivo, como `long` ou `int` | F | `JpaRepository<Produto, long>` **não compila**: *unexpected type, required: reference*. Generics só aceitam classes: use `Long` |
+| B) O Spring Boot exige um Tomcat externo instalado | F | O Tomcat vem **embutido**: o projeto do Módulo 6 sobe sozinho e o log mostra *Tomcat initialized with port 8092* |
+| C) Uma interface que estende `JpaRepository` não precisa ser implementada à mão | **V** | O Spring cria a implementação em tempo de execução (Módulo 6, Passo 8) |
+| D) `@Controller` é uma especialização de `@Component` | **V** | A própria anotação `@Controller` é marcada com `@Component` (conferido por reflexão: `true`). O mesmo vale para `@Service` e `@Repository` |
+| E) `@Table` é obrigatória; sem ela, o projeto não compila | F | Sem `@Table` compila e sobe; a tabela só ganha o nome da classe (`create table produto`) |
+| F) `@Entity` pode ser omitida se a classe tiver `@Id` | F | Sem `@Entity`, a aplicação **não sobe**: *Not a managed type: class ...Produto* |
+
+### Questão 01: a classe `Curso` (o molde da entidade JPA)
+
+O enunciado: plataforma **eduplataforma**, site **www.edusystems.com.br**; classe que guarda **id, título e valor**; encapsulamento; **dois construtores** (um sem parâmetros e um com **todas** as variáveis de instância); anotações para **entidade JPA**, **id com incremento automático** e ao **sobrescrever**; pacote pela regra "URL + projeto + pacote das classes salvas no banco"; e um `toString`. Sem Lombok, sem imports.
+
+Este código foi compilado dentro de um projeto Spring Boot:
+
+```java
+1   package br.com.edusystems.eduplataforma.model;
+2
+3   @Entity
+4   public class Curso {
+5
+6       @Id
+7       @GeneratedValue(strategy = GenerationType.IDENTITY)
+8       private Long id;
+9       private String titulo;
+10      private double valor;
+11
+12      public Curso() {
+13      }
+14
+15      public Curso(Long id, String titulo, double valor) {
+16          this.id = id;
+17          this.titulo = titulo;
+18          this.valor = valor;
+19      }
+20
+21      public Long getId() { return id; }
+22      public void setId(Long id) { this.id = id; }
+23
+24      public String getTitulo() { return titulo; }
+25      public void setTitulo(String titulo) { this.titulo = titulo; }
+26
+27      public double getValor() { return valor; }
+28      public void setValor(double valor) { this.valor = valor; }
+29
+30      @Override
+31      public String toString() {
+32          return "Curso [id=" + id + ", titulo=" + titulo + ", valor=" + valor + "]";
+33      }
+34  }
+```
+
+| Requisito do enunciado | Linha | O detalhe |
+| :--- | :--- | :--- |
+| Pacote: URL + projeto + pacote das entidades | 1 | `www.edusystems.com.br` sem o `www` e invertido dá `br.com.edusystems`; mais o projeto, `eduplataforma`; mais o pacote das classes salvas no banco, `model` (o nome do exemplo de cadastro de clientes do professor) |
+| Entidade JPA | 3 | `@Entity`: sem ela, a aplicação nem sobe (Questão 04, F) |
+| Id com incremento automático | 6 e 7 | `@Id` marca a chave; `@GeneratedValue(strategy = GenerationType.IDENTITY)` deixa o **banco** gerar 1, 2, 3... |
+| Tipo do id | 8 | `Long`, e não `long`: o `JpaRepository<Curso, Long>` só aceita classe (Questão 04, A), e um curso novo começa com id `null` |
+| Encapsulamento | 8 a 10, 21 a 28 | Atributos `private`, com getter e setter |
+| Construtor sem parâmetros | 12 | Pedido pelo enunciado **e** exigido pelo JPA para ler do banco (Módulo 6, Passo 7) |
+| Construtor com todas as variáveis | 15 | "Todas as variáveis de instância" inclui o `id` |
+| Anotação ao sobrescrever | 30 | `toString` vem de `Object`: escrevê-lo é sobrescrever, então leva `@Override` |
+
+**Regra:** o molde da entidade é **pacote (URL invertida + projeto + `model`) → `@Entity` → `@Id` + `@GeneratedValue(IDENTITY)` num `Long id` → atributos `private` → construtor vazio → construtor completo → getters e setters → `@Override toString`**.
+
+### Sua vez
+Escreva **no papel**, sem olhar, a entidade `Aluno` (id, nome e mensalidade) do sistema **matriculaweb** da empresa **www.escolaonline.com.br**, com os mesmos requisitos da Questão 01.
+
+> [!TIP]
+> **Resposta (compilada num projeto Spring Boot):**
+> ```java
+> package br.com.escolaonline.matriculaweb.model;
+>
+> @Entity
+> public class Aluno {
+>
+>     @Id
+>     @GeneratedValue(strategy = GenerationType.IDENTITY)
+>     private Long id;
+>     private String nome;
+>     private double mensalidade;
+>
+>     public Aluno() {
+>     }
+>
+>     public Aluno(Long id, String nome, double mensalidade) {
+>         this.id = id;
+>         this.nome = nome;
+>         this.mensalidade = mensalidade;
+>     }
+>
+>     public Long getId() { return id; }
+>     public void setId(Long id) { this.id = id; }
+>
+>     public String getNome() { return nome; }
+>     public void setNome(String nome) { this.nome = nome; }
+>
+>     public double getMensalidade() { return mensalidade; }
+>     public void setMensalidade(double mensalidade) { this.mensalidade = mensalidade; }
+>
+>     @Override
+>     public String toString() {
+>         return "Aluno [id=" + id + ", nome=" + nome + ", mensalidade=" + mensalidade + "]";
+>     }
+> }
+> ```
+> Confira três pontos fáceis de errar: o pacote começa por `br` (o `.br` do fim vem para a frente); o id é `Long` e tem as **duas** anotações; e existem os **dois** construtores, o vazio inclusive.
+
+---
+
 ## Resumo
 
 | Passo | A regra |
@@ -644,6 +816,7 @@ O sistema `Vendas` do site `www.lojaonline.com.br` fica em que pacote?
 | 10 | Controller → Service → Repository; `JpaRepository<Entidade, TipoDoId>`; `save` insere ou atualiza |
 | 11 | A prova é cumulativa; palavras absolutas costumam ser falsas |
 | 12 | Toda questão nova pode esconder uma regra da 1ª prova |
+| 13 | Antes de "o que imprime", pergunte "compila?"; entidade JPA = pacote + `@Entity` + `@Id` `@GeneratedValue` num `Long` + dois construtores + `@Override toString` |
 
 ## Checklist final (leia antes de entrar na sala)
 
@@ -665,3 +838,6 @@ O sistema `Vendas` do site `www.lojaonline.com.br` fica em que pacote?
 - [ ] O tipo da variável decide o que compila; o objeto real decide o que roda.
 - [ ] Sei escrever de memória o molde da classe `Livro`.
 - [ ] `@Override` é opcional; `sleep` garante "pelo menos", não "precisamente".
+- [ ] Antes de "o que imprime", pergunto "compila?": checada sem `throws` não compila.
+- [ ] Sei escrever de memória a entidade `Curso`: pacote `br.com.empresa.projeto.model`, `@Entity`, `@Id` + `@GeneratedValue(strategy = GenerationType.IDENTITY)` num `Long id`, construtor vazio e completo, getters e setters, `@Override toString`.
+- [ ] `@Controller`, `@Service` e `@Repository` são especializações de `@Component`; `@Table` é opcional; sem `@Entity` ou sem `@Id`, a aplicação não sobe; o Tomcat vem embutido; o ID do `JpaRepository` é `Long`, nunca `long`.

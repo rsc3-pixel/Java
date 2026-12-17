@@ -1,6 +1,6 @@
-# Lista de Exercícios Prep: Módulo 8 - Simulado da 2ª Prova de POO (48 Questões)
+# Lista de Exercícios Prep: Módulo 8 - Simulado da 2ª Prova de POO (52 Questões)
 
-Simulado no **estilo** do prof. Maurício: verdadeiro ou falso, "o que será impresso", "compila ou não" e conceitos. Cobre exceções, threads, o Spring do cadastro de clientes, a 4ª lista e, no grupo E, variações da prova do período passado. São 48 questões para caber numa sessão de estudo no dia da prova; se o tempo estiver curto, comece pelo grupo E. **Todas as saídas e todos os "compila ou não" foram conferidos rodando no JDK 21.**
+Simulado no **estilo** do prof. Maurício: verdadeiro ou falso, "o que será impresso", "compila ou não" e conceitos. Cobre exceções, threads, o Spring do cadastro de clientes, a 4ª lista, no grupo E variações da prova do período passado e, no grupo F, o formato da AV2 deste período, que é o modelo da prova final. São 52 questões; se o tempo estiver curto, comece pelo grupo F e depois o E. **Todas as saídas e todos os "compila ou não" foram conferidos rodando no JDK 21.**
 
 **Como usar:** responda tudo no papel, **sem rodar nada**, e só depois abra o "Ver resposta" de cada questão. Anote as que errou e releia o passo correspondente do [Passo a passo](../modulo8/passo_a_passo.md) ou da [teoria](../modulo8/teoria.md).
 
@@ -563,3 +563,93 @@ public Livro(String titulo) {
 
 > [!TIP]
 > **Resposta: Não compila.** `this(...)` (e também `super(...)`) só pode ser a **primeira linha** do construtor. Erro: *call to this must be first statement in constructor*. O certo é ter só o `this(titulo, 0);`; quem atribui o título é o outro construtor.
+
+---
+
+## Grupo F: No formato da AV2, o modelo da prova final (49 a 52)
+
+O professor avisou que a prova final segue o estilo da AV2 deste período (resolvida na [teoria, Passo 13](../modulo8/teoria.md)): criar uma classe, analisar um código e conteúdo aplicado. Estas quatro questões repetem os quatro formatos dela. Use esta classe de base nas questões 49 e 50:
+
+```java
+1   class SaldoInsuficienteException extends Exception {
+2       public SaldoInsuficienteException(String msg) { super(msg); }
+3   }
+4
+5   public class Conta {
+6       public static void sacar(double saldo, double valor) throws SaldoInsuficienteException {
+7           if (valor > saldo) {
+8               throw new SaldoInsuficienteException("Saldo insuficiente");
+9           }
+10          System.out.print("Saque realizado ");
+11      }
+12
+13      public static void main(String[] args) {
+14          try {
+15              sacar(100, 200);
+16          } catch (SaldoInsuficienteException e) {
+17              System.out.print(e.getMessage());
+18          }
+19      }
+20  }
+```
+
+### 49. Mudando **só** a linha 1 para `class SaldoInsuficienteException extends RuntimeException {`, o que acontece ao compilar e executar?
+*   A) Imprime na tela: Saldo insuficiente
+*   B) Imprime na tela: Saque realizado
+*   C) Imprime na tela: Saque realizado Saldo insuficiente
+*   D) O código compila, mas lança uma exceção não tratada em tempo de execução
+*   E) Nada será impresso
+*   F) O código dará erro de compilação
+
+> [!TIP]
+> **Resposta: A.** Agora a exceção é **não checada**. O `throws` da linha 6 continua permitido (é só um aviso opcional), e o `catch` da linha 16 também: não checadas sempre podem aparecer, então o compilador não reclama. Na execução, 200 > 100, a linha 8 lança, a linha 10 é pulada e o `catch` imprime `Saldo insuficiente` (conferido no JDK).
+
+### 50. Voltando à classe original (com `extends Exception` e o `throws` da linha 6), troque a linha 15 por `sacar(300, 200);`. O que acontece?
+*   A) Imprime na tela: Saldo insuficiente
+*   B) Imprime na tela: Saque realizado
+*   C) Imprime na tela: Saque realizado Saldo insuficiente
+*   D) O código compila, mas lança uma exceção não tratada em tempo de execução
+*   E) Nada será impresso
+*   F) O código dará erro de compilação
+
+> [!TIP]
+> **Resposta: B.** Compila: a linha 6 avisa a checada e o `main` a trata. Na execução, 200 **não** é maior que 300, então o `if` é pulado, nada é lançado, a linha 10 imprime `Saque realizado ` e o `catch` não roda (conferido no JDK). Compare com a AV2: lá a linha 6 não tinha o `throws`, e o código nem compilava.
+
+### 51. Analise as afirmativas e marque a opção correta:
+( ) `Thread.sleep(500)` pausa a thread que está executando aquela linha, mesmo que seja escrito como `outra.sleep(500)`.
+
+( ) Chamar `setPriority(10)` numa thread garante que ela termine antes das outras.
+
+( ) Chamar `start()` duas vezes no mesmo objeto lança `IllegalThreadStateException`.
+
+*   A) V, V, V
+*   B) V, V, F
+*   C) V, F, V
+*   D) V, F, F
+*   E) F, V, V
+*   F) F, V, F
+*   G) F, F, V
+*   H) F, F, F
+
+> [!TIP]
+> **Resposta: C (V, F, V).** O `sleep` é `static`: o objeto antes do ponto não importa, e quem dorme é a thread atual (conferido: o `main` ficou parado). A prioridade é só uma **sugestão** ao sistema operacional, e "garante" é palavra absoluta. E uma thread terminada não recomeça: o segundo `start()` lança `IllegalThreadStateException` (conferido).
+
+### 52. Marque **apenas** as alternativas corretas:
+*   A) A anotação `@Service` é uma especialização da anotação `@Component`.
+*   B) Toda classe com `@Entity` precisa de um atributo com `@Id`; sem ele, a aplicação não sobe.
+*   C) Em `JpaRepository<Curso, Long>`, o `Long` é o tipo da chave primária da entidade.
+*   D) Sem a anotação `@Table`, o projeto não compila.
+*   E) Para rodar uma aplicação web, o Spring Boot exige um servidor Tomcat instalado à parte.
+
+> [!TIP]
+> **Resposta: A, B e C.**
+>
+> A) V: `@Service` é marcada com `@Component`, como `@Controller` e `@Repository` (conferido por reflexão).
+>
+> B) V: sem `@Id`, o Hibernate recusa a entidade na subida: *Entity ... has no identifier (every '@Entity' class must declare or inherit at least one '@Id' ...)* (conferido).
+>
+> C) V: o primeiro tipo é a entidade, o segundo é o tipo do `@Id`, e precisa ser classe (`Long`, nunca `long`).
+>
+> D) F: `@Table` é opcional; sem ela, a tabela leva o nome da classe (conferido: `create table produto`).
+>
+> E) F: o Tomcat vem **embutido** no Spring Boot.
