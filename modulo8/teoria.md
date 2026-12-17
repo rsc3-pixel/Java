@@ -40,15 +40,17 @@ O [Passo a passo](../modulo8/passo_a_passo.md) ensina o núcleo da matéria em 1
 | A prova do período passado | **Passo 11** |
 | O que volta da 1ª prova | **Passo 12** |
 | **A AV2 resolvida e o molde da entidade JPA (o modelo da prova final)** | **Passo 13** |
+| **Os pilares da POO: a teoria e as construções que o professor indicou** | **Passo 14** |
 
 > [!TIP]
 > **Ordem de estudo até a prova:**
 > 1. **Passo 13 desta teoria (a AV2)**: o professor disse que a final segue o mesmo estilo. Comece por ele e volte a ele no fim.
-> 2. Passo a passo, Passos 1 a 15.
-> 3. Esta teoria, Passos 1 a 12.
-> 4. [Exemplo 1](../modulo8/Exemplo1.java) **prevendo a saída antes de rodar**, depois o [Desafio 1](../modulo8/Exercicio1.java) (a Pilha) sem olhar a solução do professor.
-> 5. [Exemplo 2](../modulo8/Exemplo2.java) e [Desafio 2](../modulo8/Exercicio2.java) (threads).
-> 6. [Simulado](../modulo8/lista_exercicios_prep.md) no papel, cronometrado, começando pelo grupo F (o formato da AV2).
+> 2. **Passo 14 desta teoria (os pilares)**: o professor indicou estudar essa teoria e treinar as construções no papel.
+> 3. Passo a passo, Passos 1 a 15.
+> 4. Esta teoria, Passos 1 a 12.
+> 5. [Exemplo 1](../modulo8/Exemplo1.java) **prevendo a saída antes de rodar**, depois o [Desafio 1](../modulo8/Exercicio1.java) (a Pilha) sem olhar a solução do professor.
+> 6. [Exemplo 2](../modulo8/Exemplo2.java) e [Desafio 2](../modulo8/Exercicio2.java) (threads).
+> 7. [Simulado](../modulo8/lista_exercicios_prep.md) no papel, cronometrado, começando pelo grupo F (o formato da AV2).
 
 ---
 
@@ -800,6 +802,187 @@ Escreva **no papel**, sem olhar, a entidade `Aluno` (id, nome e mensalidade) do 
 
 ---
 
+## Passo 14: Os pilares da POO (a teoria que o professor indicou)
+
+**A ideia:** depois da AV2, o professor indicou estudar a **teoria** destes tópicos e **praticar escrevendo as construções no papel**: classe e objeto, construtor, get e set, encapsulamento, abstração e polimorfismo. Eles aparecem de dois jeitos na prova: como **definição** (V ou F, "marque as corretas") e como **código que você escreve** (a discursiva). Este passo junta os dois num lugar só. Analogia: a planta de uma casa. Cada pilar é uma parte da planta, e a prova pede tanto o nome da parte quanto o desenho dela.
+
+### Cada pilar numa frase
+
+| Conceito | Numa frase (para a teoria) | Analogia | No código | Onde estudar |
+| :--- | :--- | :--- | :--- | :--- |
+| **Classe e objeto** | A classe é o **molde**; o objeto é uma **instância** criada a partir dele com `new`, com os seus próprios valores | A forma e o bolo: uma forma, vários bolos | `class Animal` é a classe; `new Cachorro("Rex")` cria um objeto | Módulo 2, Passos 1 e 2 |
+| **Abstração** | Representar só o que **importa para o sistema** e esconder o resto; em Java, aparece como **classe abstrata** e **interface** | O mapa do metrô: mostra as estações e ignora as ruas | `abstract class Animal` com `public abstract String som();` | Módulo 2, Passos 17 e 18; Módulo 7, Passo 11 |
+| **Encapsulamento** | Os dados ficam **escondidos** (`private`) e o acesso passa por métodos (**get** e **set**), que podem conferir o valor | O caixa eletrônico: você não mexe no cofre, só pelos botões | `private String nome;` + `getNome()` e `setNome(...)` | Módulo 2, Passo 7; Módulo 8 teoria, Passo 6 |
+| **Herança** | Uma classe **filha** reaproveita o que a **mãe** tem, numa relação "**é um**" | O Cachorro **é um** Animal | `class Cachorro extends Animal` + `super(nome)` | Módulo 2, Passos 10 e 11 |
+| **Polimorfismo** | A **mesma chamada** faz coisas diferentes, conforme o **objeto real**; vem da **sobrescrita** | O botão "tocar" do controle: cada aparelho toca do seu jeito | `Animal a = new Gato(...)` e `a.som()` roda a versão do Gato | Módulo 2, Passos 13 a 15; Módulo 7, Passo 4 |
+
+**Abstração tem dois sentidos, e a prova pode cobrar os dois.** O sentido amplo é o da modelagem: num sistema de matrícula, o `Aluno` tem nome e matrícula, mas não a cor do cabelo, porque isso não importa para o sistema. O sentido do Java é a palavra `abstract`: uma classe que **não vira objeto** e serve de molde para as filhas.
+
+### Os cinco num código só
+
+```java
+1   abstract class Animal {
+2       private String nome;
+3
+4       public Animal(String nome) {
+5           this.nome = nome;
+6       }
+7
+8       public String getNome() { return nome; }
+9       public void setNome(String nome) { this.nome = nome; }
+10
+11      public abstract String som();
+12  }
+13
+14  class Cachorro extends Animal {
+15      public Cachorro(String nome) {
+16          super(nome);
+17      }
+18
+19      @Override
+20      public String som() { return "Au au"; }
+21  }
+22
+23  class Gato extends Animal {
+24      public Gato(String nome) {
+25          super(nome);
+26      }
+27
+28      @Override
+29      public String som() { return "Miau"; }
+30  }
+31
+32  public class Zoologico {
+33      public static void main(String[] args) {
+34          Animal[] bichos = { new Cachorro("Rex"), new Gato("Mimi") };
+35          for (Animal a : bichos) {
+36              System.out.println(a.getNome() + ": " + a.som());
+37          }
+38      }
+39  }
+```
+
+| Linha | Pilar | O que mostra |
+| :--- | :--- | :--- |
+| 1 e 11 | Abstração | `abstract class`: ninguém cria um "Animal genérico". O método `som()` não tem corpo: cada filha é **obrigada** a escrever o seu |
+| 2 | Encapsulamento | `private`: fora da classe, ninguém mexe no `nome` direto |
+| 4 a 6 | Construtor | Mesmo nome da classe, **sem tipo de retorno**; roda no `new` |
+| 8 e 9 | Encapsulamento | O get devolve; o set recebe e guarda com `this.nome = nome` |
+| 14 e 16 | Herança | `extends Animal`; o `super(nome)` chama o construtor da mãe, que guarda o nome |
+| 19 e 20 | Polimorfismo | `@Override`: a filha troca o `som()` da mãe |
+| 34 | Classe e objeto | Dois objetos (`new`) de classes diferentes, guardados em caixas do tipo da **mãe** |
+| 36 | Polimorfismo | A **mesma linha** imprime `Au au` e depois `Miau`: quem decide é o objeto real |
+
+Saída (conferida no JDK):
+
+```
+Rex: Au au
+Mimi: Miau
+```
+
+**Regra:** o tipo da variável decide o que compila; o objeto real decide o que roda (Módulo 2, Passo 13).
+
+### Construtor, get e set: as regras de escrita
+
+| Peça | Como se escreve | Exemplo |
+| :--- | :--- | :--- |
+| Construtor | `public` + **nome da classe** + parâmetros. **Sem** tipo de retorno, nem `void` | `public Animal(String nome) { this.nome = nome; }` |
+| Getter | Devolve o atributo, **sem** parâmetro. Nome: `get` + atributo com a 1ª letra maiúscula (`is` para `boolean`) | `public String getNome() { return nome; }` |
+| Setter | `void`, **recebe** um parâmetro do tipo do atributo e guarda com `this` | `public void setNome(String nome) { this.nome = nome; }` |
+
+### Método `public` e método `private`
+
+O `private` do atributo também vale para o método. O método `public` é o "cardápio": o que **outras classes** podem chamar. O método `private` é um **ajudante interno**, que só a própria classe chama. Analogia: no restaurante, o cliente pede pelo cardápio; cortar e temperar acontece na cozinha, onde ele não entra.
+
+```java
+1   class Conta {
+2       private double saldo;
+3
+4       public void depositar(double valor) {
+5           if (valorValido(valor)) {
+6               saldo = saldo + valor;
+7           }
+8       }
+9
+10      public double getSaldo() { return saldo; }
+11
+12      private boolean valorValido(double valor) {
+13          return valor > 0;
+14      }
+15  }
+```
+
+| Chamada | De onde | Compila? |
+| :--- | :--- | :--- |
+| `valorValido(valor)` (linha 5) | De dentro da `Conta` | **Sim**: o `public` usa o ajudante `private` da mesma classe |
+| `c.depositar(100)` | De outra classe, como o `main` | **Sim**: é `public` |
+| `c.valorValido(10)` | De outra classe | **Não**: *valorValido(double) has private access in Conta* (conferido) |
+
+Com `depositar(100)` e depois `depositar(-50)`, o saldo fica em `100.0`: o ajudante barra o valor negativo.
+
+**Regra:** `private` quer dizer "só dentro desta classe", em atributo **ou** método. O que o mundo de fora usa fica `public`; o detalhe interno fica `private`. E método `private` não é herdado, por isso **não** é sobrescrito (Passo a passo, Passo 9).
+
+### As pegadinhas de V ou F (todas conferidas no JDK)
+
+| Afirmação | V ou F | Por quê |
+| :--- | :--- | :--- |
+| Classe abstrata pode ser instanciada com `new` | F | *Animal is abstract; cannot be instantiated* |
+| Classe abstrata pode ter construtor | **V** | O `Animal` acima tem; a filha o chama com `super(nome)` |
+| Todo método de uma classe abstrata é abstrato | F | `getNome()` e `setNome()` têm corpo |
+| Um "construtor" com `void` continua sendo construtor | F | Com `void`, vira um **método** com o nome da classe; o `new P("Ana")` deixa de compilar |
+| Se escrevo um construtor com parâmetros, o construtor vazio continua existindo | F | O Java só cria o vazio quando você **não escreve nenhum**: `new Q()` deixa de compilar. Por isso a entidade JPA tem os dois |
+| Encapsular é deixar os atributos `public` para facilitar o acesso | F | É o contrário: `private` + get e set |
+| Um objeto é uma instância de uma classe | **V** | É a definição |
+| Polimorfismo depende de sobrescrita | **V** | Sem a filha trocar o método, todas fariam a mesma coisa |
+| Um método `private` pode ser chamado por outra classe | F | Não compila: *has private access* |
+| Um método `public` pode chamar um método `private` da mesma classe | **V** | É para isso que o ajudante `private` existe |
+
+### Treino no papel (o que o professor pediu)
+
+Escreva cada construção **à mão**, sem olhar, e só depois confira com o código acima ou digite e rode:
+
+1. Uma classe com três atributos `private`, construtor vazio, construtor completo, get e set de todos e `@Override toString`.
+2. Uma classe com um método `public` que usa um método ajudante `private`, como a `Conta` acima.
+3. Uma classe `abstract` com um método `abstract` e duas filhas que o sobrescrevem, cada uma com `super(...)` no construtor.
+4. Um `main` com um vetor do tipo da mãe, objetos das filhas e um laço que chama o método sobrescrito.
+5. A entidade `Curso` da AV2 (Passo 13).
+
+### Sua vez
+Escreva no papel a classe abstrata `Forma`, com o atributo `private String nome`, um construtor que recebe o nome, o get do nome e o método abstrato `double area()`. Depois, a filha `Quadrado`, com o atributo `private double lado`, um construtor que recebe nome e lado, e a `area()` sobrescrita. Por fim, diga qual pilar aparece em cada parte.
+
+> [!TIP]
+> **Resposta:**
+>
+> ```java
+> abstract class Forma {
+>     private String nome;
+>
+>     public Forma(String nome) {
+>         this.nome = nome;
+>     }
+>
+>     public String getNome() { return nome; }
+>
+>     public abstract double area();
+> }
+>
+> class Quadrado extends Forma {
+>     private double lado;
+>
+>     public Quadrado(String nome, double lado) {
+>         super(nome);
+>         this.lado = lado;
+>     }
+>
+>     @Override
+>     public double area() { return lado * lado; }
+> }
+> ```
+>
+> Abstração: `abstract class Forma` e `abstract double area()`. Encapsulamento: os `private` e o `getNome()`. Herança: `extends Forma` e `super(nome)`, que vem **antes** do `this.lado = lado`. Polimorfismo: o `@Override` da `area()`, que faz `Forma f = new Quadrado("q", 3); f.area()` devolver `9.0`.
+
+---
+
 ## Resumo
 
 | Passo | A regra |
@@ -817,6 +1000,7 @@ Escreva **no papel**, sem olhar, a entidade `Aluno` (id, nome e mensalidade) do 
 | 11 | A prova é cumulativa; palavras absolutas costumam ser falsas |
 | 12 | Toda questão nova pode esconder uma regra da 1ª prova |
 | 13 | Antes de "o que imprime", pergunte "compila?"; entidade JPA = pacote + `@Entity` + `@Id` `@GeneratedValue` num `Long` + dois construtores + `@Override toString` |
+| 14 | Classe é o molde, objeto é a instância; abstração = só o essencial (`abstract`); encapsulamento = `private` + get e set (método `private` é ajudante interno); polimorfismo = sobrescrita + objeto real; construtor não tem tipo de retorno |
 
 ## Checklist final (leia antes de entrar na sala)
 
@@ -841,3 +1025,5 @@ Escreva **no papel**, sem olhar, a entidade `Aluno` (id, nome e mensalidade) do 
 - [ ] Antes de "o que imprime", pergunto "compila?": checada sem `throws` não compila.
 - [ ] Sei escrever de memória a entidade `Curso`: pacote `br.com.empresa.projeto.model`, `@Entity`, `@Id` + `@GeneratedValue(strategy = GenerationType.IDENTITY)` num `Long id`, construtor vazio e completo, getters e setters, `@Override toString`.
 - [ ] `@Controller`, `@Service` e `@Repository` são especializações de `@Component`; `@Table` é opcional; sem `@Entity` ou sem `@Id`, a aplicação não sobe; o Tomcat vem embutido; o ID do `JpaRepository` é `Long`, nunca `long`.
+- [ ] Sei definir numa frase classe e objeto, abstração, encapsulamento, herança e polimorfismo, e apontar cada um num código.
+- [ ] Construtor: nome da classe, sem tipo de retorno (com `void` vira método); escrevendo um com parâmetros, o vazio some. Classe abstrata não faz `new`, mas pode ter construtor.

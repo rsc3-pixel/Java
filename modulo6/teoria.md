@@ -672,6 +672,23 @@ Num `@Controller`, o método termina com `return "clientes";`. O que o navegador
 | `@RestControllerAdvice` + `@ExceptionHandler` | classe e métodos | exceção → resposta de erro |
 | `@Transactional` | método | tudo ou nada: se der erro no meio, desfaz o que já foi gravado |
 
+### O que o professor cobra sobre elas
+
+Na prova, a pergunta não é só "para que serve". Ela cobra a **relação** entre as anotações e o que é **obrigatório**. Tudo abaixo foi conferido no projeto deste módulo.
+
+Analogia: `@Component` é o crachá de "funcionário". `@Controller`, `@Service` e `@Repository` são o mesmo crachá com o **setor** escrito. Todo mundo com crachá de setor também é funcionário.
+
+| Afirmação | V ou F | Por quê |
+| :--- | :--- | :--- |
+| `@Controller`, `@Service` e `@Repository` são especializações de `@Component` | **V** | Cada uma é marcada com `@Component` por dentro. O Spring cria e injeta todas do mesmo jeito; o que muda é o papel (a camada) |
+| `@Table` é obrigatória | F | Sem ela, a tabela leva o nome da classe (`Produto` vira `create table produto`). Ela só serve para escolher **outro** nome |
+| `@Entity` pode faltar se a classe tiver `@Id` | F | Sem `@Entity`, a aplicação **não sobe**: *Not a managed type* |
+| `@Id` pode faltar | F | Sem `@Id`, a aplicação **não sobe**: a entidade *has no identifier* |
+| O ID em `JpaRepository<Produto, ID>` pode ser `long` | F | Não compila: generics só aceitam classes. Use `Long` |
+| O Spring Boot precisa de um Tomcat instalado à parte | F | O Tomcat vem **embutido**: o log mostra *Tomcat initialized with port ...* |
+
+**Regra:** numa entidade, `@Entity` e `@Id` são obrigatórias; `@Table` e `@Column` são opcionais (só trocam nomes). E `@Controller`, `@Service` e `@Repository` são todas `@Component`.
+
 ### Sua vez
 Um atributo `int idade` com `@NotNull` faz sentido?
 
